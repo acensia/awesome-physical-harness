@@ -1,0 +1,1029 @@
+{
+  "Self-Improving Embodied Agents (EVA survey)": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "perception-tools",
+      "motion-tools",
+      "context",
+      "memory",
+      "skills",
+      "orchestration",
+      "verification",
+      "sim-in-loop"
+    ],
+    "kind": "survey",
+    "tag_confidence": "high"
+  },
+  "Towards Agentic Robots (MDEH survey)": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "orchestration",
+      "memory",
+      "verification",
+      "recovery",
+      "skills",
+      "extensibility",
+      "timing",
+      "data-flywheel",
+      "sim-in-loop"
+    ],
+    "kind": "survey",
+    "tag_confidence": "high"
+  },
+  "Towards Agentic Embodied Intelligence (AEI survey)": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "perception-tools",
+      "motion-tools",
+      "verification",
+      "recovery",
+      "safety",
+      "timing",
+      "extensibility",
+      "data-flywheel"
+    ],
+    "kind": "survey",
+    "tag_confidence": "medium"
+  },
+  "Agentic Robotics: A Functional Perspective": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "perception-tools",
+      "motion-tools",
+      "memory",
+      "verification",
+      "orchestration",
+      "world-model",
+      "timing"
+    ],
+    "kind": "survey",
+    "tag_confidence": "high"
+  },
+  "RoboAgentLab": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "memory",
+      "extensibility",
+      "observability"
+    ],
+    "kind": "survey",
+    "tag_confidence": "medium"
+  },
+  "When the World Is the Test Suite": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "verification",
+      "sim-in-loop",
+      "skills",
+      "context",
+      "memory",
+      "motion-tools",
+      "safety",
+      "data-flywheel"
+    ],
+    "kind": "survey",
+    "tag_confidence": "high"
+  },
+  "Envisioning Agentic Robotics": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "context",
+      "memory",
+      "verification",
+      "safety",
+      "timing",
+      "orchestration",
+      "skills",
+      "recovery"
+    ],
+    "kind": "position",
+    "tag_confidence": "high"
+  },
+  "Multimodal Embodied Agents (PAPAV survey)": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "verification",
+      "world-model",
+      "memory",
+      "orchestration"
+    ],
+    "kind": "survey",
+    "tag_confidence": "high"
+  },
+  "Where Thought Meets the World": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "context",
+      "orchestration",
+      "memory",
+      "skills",
+      "verification",
+      "safety",
+      "timing",
+      "embodiment-abstraction",
+      "data-flywheel"
+    ],
+    "kind": "survey",
+    "tag_confidence": "high"
+  },
+  "Beyond the Model (embodied harness survey)": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "orchestration",
+      "skills",
+      "memory",
+      "verification"
+    ],
+    "kind": "survey",
+    "tag_confidence": "medium"
+  },
+  "RSI for Embodied Agents (survey)": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "memory",
+      "skills",
+      "world-model",
+      "verification",
+      "data-flywheel"
+    ],
+    "kind": "survey",
+    "tag_confidence": "medium"
+  },
+  "Who Improves the Robot? (Physical RSI survey)": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "context",
+      "memory",
+      "skills",
+      "verification",
+      "safety",
+      "data-flywheel"
+    ],
+    "kind": "survey",
+    "tag_confidence": "high"
+  },
+  "Towards Embodied Agentic AI": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "extensibility",
+      "orchestration",
+      "memory",
+      "world-model"
+    ],
+    "kind": "survey",
+    "tag_confidence": "high"
+  },
+  "World-Action Models survey": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "world-model",
+      "timing"
+    ],
+    "kind": "survey",
+    "tag_confidence": "medium"
+  },
+  "VLA Safety survey": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "safety"
+    ],
+    "kind": "survey",
+    "tag_confidence": "medium"
+  },
+  "Beyond Static Policies (VLA deployment-time survey)": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "verification",
+      "memory",
+      "timing"
+    ],
+    "kind": "survey",
+    "tag_confidence": "medium"
+  },
+  "VLA survey (Ma et al.)": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "orchestration"
+    ],
+    "kind": "survey",
+    "tag_confidence": "medium"
+  },
+  "Weights or Skills?": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "skills",
+      "memory",
+      "recovery"
+    ],
+    "kind": "survey",
+    "tag_confidence": "medium"
+  },
+  "Harness Engineering (coding agents anatomy)": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "context",
+      "memory",
+      "safety",
+      "orchestration",
+      "extensibility"
+    ],
+    "kind": "study",
+    "tag_confidence": "high"
+  },
+  "Harness Engineering for Physical AI": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "safety",
+      "timing",
+      "recovery",
+      "extensibility",
+      "embodiment-abstraction"
+    ],
+    "kind": "position",
+    "tag_confidence": "high"
+  },
+  "Agentic Policies: A Tutorial": {
+    "form": "per-action",
+    "level": [
+      "cartesian"
+    ],
+    "hierarchy": "agent-only",
+    "coupling": "step",
+    "clock": "unknown",
+    "grounding": [],
+    "improvement_target": [
+      "context-memory"
+    ],
+    "improvement_depth": "persistent",
+    "subsystems": [
+      "perception-tools",
+      "motion-tools",
+      "context",
+      "memory",
+      "safety"
+    ],
+    "kind": "survey",
+    "tag_confidence": "low"
+  },
+  "Robot-Use Agents (essay)": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [],
+    "kind": "position",
+    "tag_confidence": "high"
+  },
+  "X-Harness study (Toward Agentic Robotics)": {
+    "form": "program",
+    "level": [
+      "skill",
+      "cartesian"
+    ],
+    "hierarchy": "agent-over-policy",
+    "coupling": "open-loop",
+    "clock": "paused",
+    "grounding": [
+      "raw-images",
+      "perception-tools",
+      "metric-3d"
+    ],
+    "improvement_target": [
+      "skill-library",
+      "harness"
+    ],
+    "improvement_depth": "persistent",
+    "subsystems": [
+      "perception-tools",
+      "motion-tools",
+      "context",
+      "skills",
+      "orchestration",
+      "verification",
+      "recovery",
+      "timing"
+    ],
+    "kind": "study",
+    "tag_confidence": "high"
+  },
+  "JustRUA": {
+    "form": "per-action",
+    "level": [
+      "cartesian"
+    ],
+    "hierarchy": "agent-only",
+    "coupling": "step",
+    "clock": "paused",
+    "grounding": [
+      "raw-images",
+      "metric-3d"
+    ],
+    "improvement_target": [],
+    "improvement_depth": "none",
+    "subsystems": [
+      "motion-tools",
+      "perception-tools",
+      "context",
+      "memory",
+      "skills"
+    ],
+    "kind": "study",
+    "tag_confidence": "high"
+  },
+  "Embo-Harness": {
+    "form": "per-action",
+    "level": [
+      "cartesian"
+    ],
+    "hierarchy": "agent-only",
+    "coupling": "step",
+    "clock": "paused",
+    "grounding": [
+      "raw-images"
+    ],
+    "improvement_target": [],
+    "improvement_depth": "none",
+    "subsystems": [
+      "motion-tools",
+      "perception-tools",
+      "context",
+      "timing",
+      "orchestration"
+    ],
+    "kind": "study",
+    "tag_confidence": "high"
+  },
+  "EBench profiling of GPT-6-Astra": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "motion-tools",
+      "orchestration"
+    ],
+    "kind": "study",
+    "tag_confidence": "medium"
+  },
+  "OpenCaP audit": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "perception-tools",
+      "verification"
+    ],
+    "kind": "study",
+    "tag_confidence": "medium"
+  },
+  "CaP-X / CaP-Gym / CaP-Bench": {
+    "form": "program",
+    "level": [
+      "cartesian",
+      "skill"
+    ],
+    "hierarchy": "agent-only",
+    "coupling": "checkpoint",
+    "clock": "paused",
+    "grounding": [
+      "perception-tools"
+    ],
+    "improvement_target": [
+      "skill-library",
+      "agent-weights"
+    ],
+    "improvement_depth": "persistent",
+    "subsystems": [
+      "perception-tools",
+      "motion-tools",
+      "context",
+      "skills",
+      "verification",
+      "sim-in-loop"
+    ],
+    "kind": "benchmark",
+    "tag_confidence": "medium"
+  },
+  "RUIBench": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "motion-tools",
+      "verification"
+    ],
+    "kind": "benchmark",
+    "tag_confidence": "high"
+  },
+  "RUABench": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "wall-clock",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "timing",
+      "embodiment-abstraction"
+    ],
+    "kind": "benchmark",
+    "tag_confidence": "medium"
+  },
+  "RoboRSIBench": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "memory",
+      "skills",
+      "verification",
+      "sim-in-loop"
+    ],
+    "kind": "benchmark",
+    "tag_confidence": "high"
+  },
+  "Flex-RSI": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "offline",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [
+      "harness"
+    ],
+    "improvement_depth": "meta",
+    "subsystems": [
+      "verification"
+    ],
+    "kind": "benchmark",
+    "tag_confidence": "low"
+  },
+  "Robot Daily Exam": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "memory",
+      "skills",
+      "verification",
+      "human-in-loop"
+    ],
+    "kind": "benchmark",
+    "tag_confidence": "medium"
+  },
+  "e2RUA": {
+    "form": "unknown",
+    "level": [],
+    "hierarchy": "unknown",
+    "coupling": "unknown",
+    "clock": "unknown",
+    "grounding": [
+      "raw-images"
+    ],
+    "improvement_target": [
+      "harness"
+    ],
+    "improvement_depth": "persistent",
+    "subsystems": [
+      "verification",
+      "perception-tools",
+      "recovery",
+      "observability"
+    ],
+    "kind": "benchmark",
+    "tag_confidence": "low"
+  },
+  "RobotWorld": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "verification",
+      "embodiment-abstraction"
+    ],
+    "kind": "benchmark",
+    "tag_confidence": "medium"
+  },
+  "Embodied Playground": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "verification"
+    ],
+    "kind": "benchmark",
+    "tag_confidence": "medium"
+  },
+  "Embodied First Exam": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "paused",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "timing",
+      "verification",
+      "embodiment-abstraction"
+    ],
+    "kind": "benchmark",
+    "tag_confidence": "medium"
+  },
+  "RobotAgentBench": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "verification",
+      "recovery",
+      "orchestration"
+    ],
+    "kind": "benchmark",
+    "tag_confidence": "medium"
+  },
+  "CodeActionBench": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "verification",
+      "motion-tools",
+      "perception-tools"
+    ],
+    "kind": "benchmark",
+    "tag_confidence": "medium"
+  },
+  "RoboDojo": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "memory"
+    ],
+    "kind": "benchmark",
+    "tag_confidence": "medium"
+  },
+  "RoboLab / RoboLab-120": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [],
+    "kind": "benchmark",
+    "tag_confidence": "medium"
+  },
+  "LIBERO": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "paused",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [],
+    "kind": "benchmark",
+    "tag_confidence": "medium"
+  },
+  "LIBERO-PRO": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "paused",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [],
+    "kind": "benchmark",
+    "tag_confidence": "medium"
+  },
+  "SIMPLER / SimplerEnv": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "paused",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [],
+    "kind": "benchmark",
+    "tag_confidence": "medium"
+  },
+  "RoboCasa365": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "paused",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [],
+    "kind": "benchmark",
+    "tag_confidence": "medium"
+  },
+  "BEHAVIOR-1K": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "paused",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [],
+    "kind": "benchmark",
+    "tag_confidence": "medium"
+  },
+  "VLABench": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "paused",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [],
+    "kind": "benchmark",
+    "tag_confidence": "medium"
+  },
+  "EmbodiedBench": {
+    "form": "per-action",
+    "level": [
+      "skill",
+      "cartesian"
+    ],
+    "hierarchy": "agent-only",
+    "coupling": "unknown",
+    "clock": "paused",
+    "grounding": [
+      "raw-images"
+    ],
+    "improvement_target": [],
+    "improvement_depth": "none",
+    "subsystems": [],
+    "kind": "benchmark",
+    "tag_confidence": "low"
+  },
+  "ERQA": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [],
+    "kind": "benchmark",
+    "tag_confidence": "high"
+  },
+  "RoboArena": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [],
+    "kind": "benchmark",
+    "tag_confidence": "medium"
+  },
+  "Awesome-LLM-Robotics": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "safety"
+    ],
+    "kind": "list",
+    "tag_confidence": "high"
+  },
+  "Awesome-Embodied-Robotics-and-Agent": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "orchestration",
+      "world-model"
+    ],
+    "kind": "list",
+    "tag_confidence": "high"
+  },
+  "awesome-rua-vla-wam": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "world-model"
+    ],
+    "kind": "list",
+    "tag_confidence": "high"
+  },
+  "Awesome Robot Use Agent (kairunwen)": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [],
+    "kind": "list",
+    "tag_confidence": "high"
+  },
+  "awesome-robot-use-agents (five-axis taxonomy)": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "motion-tools",
+      "perception-tools",
+      "orchestration",
+      "memory",
+      "context",
+      "skills"
+    ],
+    "kind": "list",
+    "tag_confidence": "high"
+  },
+  "awesome-rsi": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "context",
+      "memory",
+      "extensibility",
+      "verification",
+      "orchestration"
+    ],
+    "kind": "list",
+    "tag_confidence": "high"
+  },
+  "awesome-embodied-rsi": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "memory",
+      "skills"
+    ],
+    "kind": "list",
+    "tag_confidence": "high"
+  },
+  "awesome-code-as-x": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "memory",
+      "world-model"
+    ],
+    "kind": "list",
+    "tag_confidence": "high"
+  }
+}

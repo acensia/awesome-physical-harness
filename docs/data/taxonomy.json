@@ -1,0 +1,732 @@
+{
+  "title": "Awesome Physical Harness",
+  "subtitle": "A living survey of agentic harnesses for robot control",
+  "repo": "https://github.com/acensia/awesome-physical-harness",
+  "updated": "2026-12-29",
+  "report": {
+    "label": "Read the written survey: state of each line, the evidence, and the case for these axes",
+    "url": "https://github.com/acensia/awesome-physical-harness/blob/main/reports/Agentic%20harnesses%20for%20robot%20control.md"
+  },
+  "intro": [
+    "An agent is a model plus a harness. The harness is everything except the weights: the loop that calls the model, the tools it can use, what it sees and remembers, the checks that constrain it, and the machinery that lets the system get better over time. This survey collects work where a general LLM or VLM is connected to a robot through such a harness, and the benchmarks, studies and infrastructure around that.",
+    "CaP, RUA and RSI are kept as keywords, not as exclusive bins, because they are not three values of one axis. Each is anchored on a different axis. CaP says how the model's output becomes motion (it writes a program). RUA says the general model stays in the loop while the robot acts. RSI says the system changes itself across episodes. One system can be all three, and many late-2026 systems are. A fourth keyword, VLA-harness, covers the sibling that the largest harness study and several surveys treat as a peer: an agent placed over learned policies.",
+    "The axes below came out of the survey itself. The first draft had one field for what the model emits, one for the loop and one for improvement; every research lane reported the same collisions, so each was split in two. Form is separate from level, the moment the model is called is separate from whether the world waits for it, and what gets improved is separate from how deep the improvement loop goes."
+  ],
+  "keyword_map": [
+    {
+      "keyword": "CaP",
+      "axis": "form",
+      "defined_by": "The model writes code, or a plan as code, that then runs as the policy.",
+      "typical": [
+        "program"
+      ]
+    },
+    {
+      "keyword": "RUA",
+      "axis": "coupling",
+      "defined_by": "A general model stays in the loop while the robot acts. A region, not a single value: any form and any level.",
+      "typical": [
+        "checkpoint",
+        "step",
+        "async"
+      ]
+    },
+    {
+      "keyword": "RSI",
+      "axis": "improvement_depth",
+      "defined_by": "Something the system changed about itself is kept and used later. Strictly, only the meta level is recursive.",
+      "typical": [
+        "persistent",
+        "meta"
+      ]
+    },
+    {
+      "keyword": "VLA-harness",
+      "axis": "hierarchy",
+      "defined_by": "Learned policies do the moving and an agent plans for, calls or checks them.",
+      "typical": [
+        "agent-over-policy",
+        "policy-led"
+      ]
+    }
+  ],
+  "open_axes": [
+    {
+      "name": "Handback rule",
+      "values": "clock, call budget, policy signal, critic, agent poll, human",
+      "why": "In agent-over-policy stacks, who returns control to the agent mattered more than which planner was used.",
+      "from": "VLA-harness lane"
+    },
+    {
+      "name": "Policy coupling",
+      "values": "frozen, tool-aligned, co-trained, single model",
+      "why": "An ordinarily fine-tuned policy is a poor tool; training it for the handoff changes results with the same agent.",
+      "from": "VLA-harness lane"
+    },
+    {
+      "name": "Tool-free versus tool-augmented",
+      "values": "native pose, typed tool call, code cell, discrete unit",
+      "why": "The most argued design choice among robot-use agents; only partly captured by Form.",
+      "from": "RUA lane"
+    },
+    {
+      "name": "Safety mechanism",
+      "values": "constitution prompt, pre-execution gate, tool-call validator, formal shield, runtime monitor, allowlist, human approval, e-stop fallback, sim-first sandbox",
+      "why": "Most infrastructure entries carry the safety tag, so the tag alone no longer separates them.",
+      "from": "Infrastructure lane"
+    },
+    {
+      "name": "Integration surface",
+      "values": "framework-native agent, MCP server, agent plugin, CLI, skill pack, vendor API, device standard",
+      "why": "Separates bridges, protocols and skill packs that are all filed under Infra.",
+      "from": "Infrastructure lane"
+    },
+    {
+      "name": "Memory scope and placement",
+      "values": "in-episode or cross-episode; in the harness or trained into the model",
+      "why": "Opposite designs currently share one memory tag.",
+      "from": "VLA-harness lane"
+    },
+    {
+      "name": "Evidence depth",
+      "values": "full text, abstract only, project page, secondary source",
+      "why": "A single checked flag hides how much of each work was actually read.",
+      "from": "RUA lane"
+    },
+    {
+      "name": "Development-time versus run-time coupling",
+      "values": "agent iterates before the episode, then a frozen program runs; agent stays in the loop; both",
+      "why": "The central late-2026 split among code-writing agents, and the evidence on which wins is mixed and model-dependent.",
+      "from": "CaP lane"
+    },
+    {
+      "name": "What the code calls",
+      "values": "privileged skills, high-level skills, low-level primitives, native middleware, self-written perception",
+      "why": "Results at different abstraction tiers are not comparable; success falls as human-designed abstractions are removed.",
+      "from": "CaP lane"
+    },
+    {
+      "name": "Agent runtime",
+      "values": "reference harness, a general coding agent, a custom loop",
+      "why": "The same model scores differently in different agent runtimes, so the runtime should be recorded apart from the model.",
+      "from": "CaP lane"
+    },
+    {
+      "name": "Acceptance gate",
+      "values": "none, it runs, repairs the failure, gain on development tasks, no regression, held-out or paired validation, validation plus safety, human release",
+      "why": "The gate is what makes a self-improvement loop work: accepting every revision degrades the harness, and ungated upgrades activate unsafe versions.",
+      "from": "RSI lane"
+    },
+    {
+      "name": "Who edits",
+      "values": "the same agent, a separate agent, an offline coding agent, human-steered",
+      "why": "Human involvement during improvement changes how a system is graded on the published L0 to L5 scale.",
+      "from": "RSI lane"
+    },
+    {
+      "name": "Reuse scope",
+      "values": "same task, across tasks",
+      "why": "Persistent improvement hides this split, which is the difference between two levels of the L0 to L5 scale.",
+      "from": "RSI lane"
+    },
+    {
+      "name": "Process edit versus improver edit",
+      "values": "a fixed editor rewrites a process artifact (reward, training code, evaluator); the editor's own method is edited; that edit is verified against a frozen improver",
+      "why": "The meta value here is reserved for the second case, so it under-reports what some surveys call meta-level. No robot system has shown the third.",
+      "from": "RSI lane"
+    }
+  ],
+  "axes": [
+    {
+      "id": "paradigm",
+      "label": "Keyword",
+      "question": "Which research line does the work place itself in?",
+      "multi": true,
+      "open": true,
+      "values": [
+        {
+          "id": "CaP",
+          "label": "CaP",
+          "long": "Code as Policies",
+          "slot": 1,
+          "desc": "The model writes executable code over perception and control APIs, and that code is the robot policy."
+        },
+        {
+          "id": "RUA",
+          "label": "RUA",
+          "long": "Robot-Use Agent",
+          "slot": 2,
+          "desc": "A general VLM operates the robot through a multi-turn loop with tools, the robot analogue of a computer-use agent."
+        },
+        {
+          "id": "RSI",
+          "label": "RSI",
+          "long": "Recursive Self-Improvement",
+          "slot": 3,
+          "desc": "The agent, or a second agent, improves the system across episodes: memory, skills, harness, weights, or the improvement procedure itself."
+        },
+        {
+          "id": "VLA-harness",
+          "label": "VLA-harness",
+          "long": "Agent over learned policies",
+          "slot": 4,
+          "desc": "An agent plans for, calls, supervises or verifies learned low-level policies such as VLAs, world-action models or skill networks."
+        },
+        {
+          "id": "LLM-planner",
+          "label": "LLM-planner",
+          "long": "Plan-then-execute lineage",
+          "slot": 5,
+          "desc": "The earlier line where a language model produces a plan or picks skills, with little or no agent loop around it."
+        },
+        {
+          "id": "Infra",
+          "label": "Infra",
+          "long": "Infrastructure and safety",
+          "slot": 6,
+          "desc": "Middleware, protocols, safety layers and tooling that sit between an agent and a robot."
+        }
+      ]
+    },
+    {
+      "id": "form",
+      "label": "Form",
+      "question": "How does the model's output become motion?",
+      "multi": false,
+      "open": true,
+      "values": [
+        {
+          "id": "per-action",
+          "label": "Per action",
+          "desc": "The model issues each action or tool call itself, turn by turn."
+        },
+        {
+          "id": "program",
+          "label": "Program",
+          "desc": "The model writes code, or a plan as code, that then runs. This is what CaP means."
+        },
+        {
+          "id": "native",
+          "label": "Native",
+          "desc": "The model emits robot actions in its own output space with no tool layer: action tokens, latents, or tool-free pose text."
+        },
+        {
+          "id": "n/a",
+          "label": "Not applicable",
+          "muted": true,
+          "desc": "Surveys, benchmarks, protocols and other work with no agent of its own."
+        },
+        {
+          "id": "unknown",
+          "label": "Unknown",
+          "muted": true,
+          "desc": "Applies, but could not be told from what was read."
+        }
+      ]
+    },
+    {
+      "id": "level",
+      "label": "Control level",
+      "question": "At what abstraction does the model command the robot?",
+      "multi": true,
+      "open": false,
+      "values": [
+        {
+          "id": "joint",
+          "label": "Joint",
+          "desc": "Joint targets, torques or raw action chunks."
+        },
+        {
+          "id": "cartesian",
+          "label": "Cartesian",
+          "desc": "End-effector poses, gripper commands, waypoints and trajectories."
+        },
+        {
+          "id": "spatial-target",
+          "label": "Spatial target",
+          "desc": "Keypoints, masks, affordances, constraints or value maps handed to a planner or solver."
+        },
+        {
+          "id": "skill",
+          "label": "Skill",
+          "desc": "Named skills, motion primitives or language subtasks run by a controller or a learned policy."
+        },
+        {
+          "id": "artifact",
+          "label": "Artifact",
+          "desc": "Rewards, simulation environments, datasets, configs or training code. The output is not run as the policy."
+        }
+      ]
+    },
+    {
+      "id": "hierarchy",
+      "label": "Hierarchy",
+      "question": "Who actually moves the robot?",
+      "multi": false,
+      "open": true,
+      "values": [
+        {
+          "id": "agent-only",
+          "label": "Agent only",
+          "desc": "The agent drives classical controllers, planners and IK. No learned policy underneath."
+        },
+        {
+          "id": "agent-over-policy",
+          "label": "Agent over policy",
+          "desc": "The agent calls, supervises, interrupts or verifies learned policies as tools."
+        },
+        {
+          "id": "policy-led",
+          "label": "Policy-led",
+          "desc": "A learned policy is in charge and the reasoning model lives inside it or advises it: dual-system and trained hierarchies."
+        },
+        {
+          "id": "n/a",
+          "label": "Not applicable",
+          "muted": true
+        },
+        {
+          "id": "unknown",
+          "label": "Unknown",
+          "muted": true
+        }
+      ]
+    },
+    {
+      "id": "coupling",
+      "label": "Coupling",
+      "question": "When is the general model called, relative to execution?",
+      "multi": false,
+      "open": true,
+      "values": [
+        {
+          "id": "open-loop",
+          "label": "Open loop",
+          "desc": "Not called again during the episode. Its program may itself be closed-loop."
+        },
+        {
+          "id": "checkpoint",
+          "label": "Checkpoint",
+          "desc": "Called again at subtask boundaries, on a guard, or on failure."
+        },
+        {
+          "id": "step",
+          "label": "Every step",
+          "desc": "Called for every action turn."
+        },
+        {
+          "id": "async",
+          "label": "Async",
+          "desc": "Runs alongside a faster executor and can monitor or interrupt it."
+        },
+        {
+          "id": "offline",
+          "label": "Offline",
+          "desc": "Works between or outside episodes: designs rewards, trains, edits the harness."
+        },
+        {
+          "id": "n/a",
+          "label": "Not applicable",
+          "muted": true
+        },
+        {
+          "id": "unknown",
+          "label": "Unknown",
+          "muted": true
+        }
+      ]
+    },
+    {
+      "id": "clock",
+      "label": "Clock",
+      "question": "Does the world wait while the model thinks?",
+      "multi": false,
+      "open": false,
+      "values": [
+        {
+          "id": "paused",
+          "label": "Paused",
+          "desc": "Stop-and-go evaluation: the simulator steps only after the model answers, or the real scene is quasi-static so waiting costs nothing."
+        },
+        {
+          "id": "wall-clock",
+          "label": "Wall clock",
+          "desc": "The task evolves while the model thinks, so latency counts against it."
+        },
+        {
+          "id": "n/a",
+          "label": "Not applicable",
+          "muted": true
+        },
+        {
+          "id": "unknown",
+          "label": "Unknown",
+          "muted": true
+        }
+      ]
+    },
+    {
+      "id": "grounding",
+      "label": "Grounding",
+      "question": "What does the model perceive through?",
+      "multi": true,
+      "open": false,
+      "values": [
+        {
+          "id": "raw-images",
+          "label": "Raw images",
+          "desc": "Camera frames given to the model directly."
+        },
+        {
+          "id": "perception-tools",
+          "label": "Perception tools",
+          "desc": "Detectors, segmenters, trackers, pointing or VQA models called as tools."
+        },
+        {
+          "id": "metric-3d",
+          "label": "Metric 3D",
+          "desc": "Depth, calibrated back-projection, point clouds, object or gripper poses in metric units."
+        },
+        {
+          "id": "privileged-state",
+          "label": "Privileged state",
+          "desc": "Simulator ground truth or hand-given scene state."
+        },
+        {
+          "id": "touch",
+          "label": "Touch",
+          "desc": "Force, torque or tactile feedback."
+        }
+      ]
+    },
+    {
+      "id": "improvement_depth",
+      "label": "Improvement depth",
+      "question": "How far does the improvement loop go?",
+      "multi": false,
+      "open": true,
+      "values": [
+        {
+          "id": "none",
+          "label": "None",
+          "desc": "A static harness and a frozen model."
+        },
+        {
+          "id": "within-episode",
+          "label": "Within episode",
+          "desc": "Retry, reflection or replanning that does not outlive the episode."
+        },
+        {
+          "id": "persistent",
+          "label": "Persistent",
+          "desc": "Something is kept and used by later episodes."
+        },
+        {
+          "id": "meta",
+          "label": "Meta",
+          "desc": "The procedure that does the improving is itself improved. Recursive in the strict sense."
+        },
+        {
+          "id": "n/a",
+          "label": "Not applicable",
+          "muted": true
+        },
+        {
+          "id": "unknown",
+          "label": "Unknown",
+          "muted": true
+        }
+      ]
+    },
+    {
+      "id": "improvement_target",
+      "label": "Improvement target",
+      "question": "What is changed across episodes?",
+      "multi": true,
+      "open": false,
+      "values": [
+        {
+          "id": "context-memory",
+          "label": "Memory",
+          "desc": "Experience, facts or notes that persist."
+        },
+        {
+          "id": "skill-library",
+          "label": "Skill library",
+          "desc": "Saved reusable skills or code."
+        },
+        {
+          "id": "harness",
+          "label": "Harness",
+          "desc": "Prompts, tools or rules of the harness itself."
+        },
+        {
+          "id": "agent-weights",
+          "label": "Agent weights",
+          "desc": "The general model is fine-tuned: SFT, distillation or RL."
+        },
+        {
+          "id": "policy-weights",
+          "label": "Policy weights",
+          "desc": "Low-level policies are trained or fine-tuned, including through reward design or generated data."
+        },
+        {
+          "id": "environment",
+          "label": "Environment",
+          "desc": "Tasks, simulators or curricula are generated or changed."
+        },
+        {
+          "id": "embodiment",
+          "label": "Embodiment",
+          "desc": "The robot's hardware or morphology is changed."
+        }
+      ]
+    },
+    {
+      "id": "subsystems",
+      "label": "Harness subsystem",
+      "question": "Which part of the harness does the work contribute to, or measure?",
+      "multi": true,
+      "open": false,
+      "values": [
+        {
+          "id": "perception-tools",
+          "label": "Perception tools",
+          "desc": "Grounding, segmentation, depth, tracking and grasp proposals exposed as tools."
+        },
+        {
+          "id": "motion-tools",
+          "label": "Motion tools",
+          "desc": "Motion primitives, planners, IK and controllers exposed as tools."
+        },
+        {
+          "id": "context",
+          "label": "Context",
+          "desc": "Prompt assembly, image and token budgets, context compaction."
+        },
+        {
+          "id": "memory",
+          "label": "Memory",
+          "desc": "State kept across turns or episodes."
+        },
+        {
+          "id": "skills",
+          "label": "Skills",
+          "desc": "Skill formats, libraries and synthesis."
+        },
+        {
+          "id": "safety",
+          "label": "Safety and permissions",
+          "desc": "Shields, limits, permissions and isolation."
+        },
+        {
+          "id": "verification",
+          "label": "Verification",
+          "desc": "Success detection, failure monitors, critics and pre-execution checks."
+        },
+        {
+          "id": "recovery",
+          "label": "Recovery",
+          "desc": "What happens after a detected failure, including fallback controllers."
+        },
+        {
+          "id": "orchestration",
+          "label": "Orchestration",
+          "desc": "Sub-agents, planner and executor hierarchies, multi-robot coordination."
+        },
+        {
+          "id": "extensibility",
+          "label": "Extensibility",
+          "desc": "MCP, ROS bridges, plugin and device interfaces."
+        },
+        {
+          "id": "world-model",
+          "label": "World model",
+          "desc": "Imagination or rehearsal before acting."
+        },
+        {
+          "id": "sim-in-loop",
+          "label": "Simulation in the loop",
+          "desc": "A simulator or digital twin used at run time or for self-improvement."
+        },
+        {
+          "id": "timing",
+          "label": "Timing",
+          "desc": "Latency, asynchronous execution and real-time scheduling."
+        },
+        {
+          "id": "embodiment-abstraction",
+          "label": "Embodiment abstraction",
+          "desc": "Interfaces that carry across robots."
+        },
+        {
+          "id": "data-flywheel",
+          "label": "Data flywheel",
+          "desc": "Logged runs fed back into training."
+        },
+        {
+          "id": "human-in-loop",
+          "label": "Human in the loop",
+          "desc": "Hints, approval and takeover."
+        },
+        {
+          "id": "observability",
+          "label": "Observability",
+          "desc": "Traces, audit logs and replay."
+        }
+      ]
+    },
+    {
+      "id": "model_access",
+      "label": "Model",
+      "question": "What kind of model sits in the harness?",
+      "multi": true,
+      "open": false,
+      "values": [
+        {
+          "id": "closed-api",
+          "label": "Closed API",
+          "desc": "A proprietary frontier model behind an API."
+        },
+        {
+          "id": "open-weights",
+          "label": "Open weights",
+          "desc": "A model that can be run locally."
+        },
+        {
+          "id": "post-trained",
+          "label": "Post-trained",
+          "desc": "A model was fine-tuned for robot use."
+        },
+        {
+          "id": "n/a",
+          "label": "Not applicable",
+          "muted": true
+        }
+      ]
+    },
+    {
+      "id": "embodiment",
+      "label": "Embodiment",
+      "question": "Which robots is it shown on?",
+      "multi": true,
+      "open": false,
+      "values": [
+        {
+          "id": "arm",
+          "label": "Arm"
+        },
+        {
+          "id": "bimanual",
+          "label": "Bimanual"
+        },
+        {
+          "id": "mobile-manipulator",
+          "label": "Mobile manipulator"
+        },
+        {
+          "id": "humanoid",
+          "label": "Humanoid"
+        },
+        {
+          "id": "quadruped",
+          "label": "Quadruped"
+        },
+        {
+          "id": "dexterous-hand",
+          "label": "Dexterous hand"
+        },
+        {
+          "id": "drone",
+          "label": "Drone"
+        },
+        {
+          "id": "mobile-nav",
+          "label": "Mobile navigation"
+        },
+        {
+          "id": "multi-robot",
+          "label": "Multi-robot"
+        },
+        {
+          "id": "vehicle",
+          "label": "Vehicle"
+        },
+        {
+          "id": "other",
+          "label": "Other"
+        }
+      ]
+    },
+    {
+      "id": "eval",
+      "label": "Evaluation",
+      "question": "Where is it evaluated?",
+      "multi": true,
+      "open": false,
+      "values": [
+        {
+          "id": "sim",
+          "label": "Simulation"
+        },
+        {
+          "id": "real",
+          "label": "Real robot"
+        }
+      ]
+    },
+    {
+      "id": "kind",
+      "label": "Type",
+      "question": "What kind of work is it?",
+      "multi": false,
+      "open": false,
+      "values": [
+        {
+          "id": "method",
+          "label": "Method"
+        },
+        {
+          "id": "framework",
+          "label": "Framework"
+        },
+        {
+          "id": "benchmark",
+          "label": "Benchmark"
+        },
+        {
+          "id": "study",
+          "label": "Study"
+        },
+        {
+          "id": "survey",
+          "label": "Survey"
+        },
+        {
+          "id": "position",
+          "label": "Position"
+        },
+        {
+          "id": "standard",
+          "label": "Standard"
+        },
+        {
+          "id": "attack",
+          "label": "Attack"
+        },
+        {
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "id": "dataset",
+          "label": "Dataset"
+        },
+        {
+          "id": "list",
+          "label": "Curated list"
+        }
+      ]
+    }
+  ]
+}

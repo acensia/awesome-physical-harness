@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Awesome Physical Harness: agentic harnesses for robot control</title>
+<meta name="description" content="A living survey of agentic harnesses for robot control: Code as Policies, Robot-Use Agents and Recursive Self-Improvement, tagged along shared axes.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23191919%27/%3E%3Ccircle cx=%2710%27 cy=%2716%27 r=%274%27 fill=%27%23338ced%27/%3E%3Ccircle cx=%2722%27 cy=%2710%27 r=%274%27 fill=%27%23e76624%27/%3E%3Ccircle cx=%2722%27 cy=%2722%27 r=%274%27 fill=%27%2300a888%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+  // Apply a stored theme before first paint so the page does not flash.
+  try {
+    var t = localStorage.getItem('aph-theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="brand">
+    <h1 id="site-title">Awesome Physical Harness</h1>
+    <p id="site-sub">A living survey of agentic harnesses for robot control</p>
+  </div>
+  <nav class="tabs" aria-label="Views">
+    <button type="button" data-view="browse" aria-current="page">Browse</button>
+    <button type="button" data-view="matrix">Matrix</button>
+    <button type="button" data-view="timeline">Timeline</button>
+    <button type="button" data-view="taxonomy">Taxonomy</button>
+  </nav>
+  <div class="top-actions">
+    <a id="repo-link" class="ghost" href="#" target="_blank" rel="noopener">GitHub</a>
+    <button type="button" id="theme-toggle" class="ghost" aria-label="Switch colour theme">Theme</button>
+  </div>
+</header>
+
+<div class="layout" id="layout">
+  <aside class="facets" id="facets" aria-label="Filters"></aside>
+  <main id="main" tabindex="-1">
+    <p class="loading">Loading the survey…</p>
+  </main>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Entry details" hidden></aside>
+<div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+
+<noscript><p class="loading">This page needs JavaScript. The same list is in the repository README.</p></noscript>
+<script src="assets/app.js" type="module"></script>
+</body>
+</html>

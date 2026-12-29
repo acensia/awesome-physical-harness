@@ -1,0 +1,3251 @@
+[
+  {
+    "name": "VoLoAgent (VoLo)",
+    "title": "VoLo: A Physical Orchestrator for Open-Vocabulary Long-Horizon Manipulation",
+    "authors": "Siyi Chen et al.",
+    "org": [
+      "NVIDIA",
+      "University of Michigan"
+    ],
+    "date": "2026-06",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2606.07723",
+    "links": {
+      "paper": "https://arxiv.org/abs/2606.07723",
+      "project": "https://chicychen.github.io/VoLo/"
+    },
+    "summary": "A VLM 'physical orchestrator' that plans, monitors and recovers by composing an interruptible VLA/WAM with perception models and classical grasp/place primitives; also introduces the RoboVoLo benchmark (126 tasks, 4 suites).",
+    "harness": "Claude Opus 4.6 is the decision VLM. Tools: a VLA/WAM (pi0.5 in the full system), perception (SAM3, Molmo2) and grasp(target)/place(destination) primitives (GraspGen + IK). Robot motion runs asynchronously at 15 Hz while the VLM monitors at 0.2 Hz and picks continue / next_subgoal / recovery; it can halt an in-flight VLA rollout and switch tools. A fast 'monitor context' and a slower 'deliberation context' are kept separately, plus external memory of subgoals, goal and initial scene.",
+    "paradigm": [
+      "VLA-harness",
+      "RUA"
+    ],
+    "action_interface": [
+      "skill-call",
+      "language",
+      "tool-call"
+    ],
+    "loop": "async-dual",
+    "improvement": [
+      "in-context"
+    ],
+    "subsystems": [
+      "orchestration",
+      "verification",
+      "perception-tools",
+      "motion-tools",
+      "memory",
+      "timing"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [
+      "Claude Opus 4.6",
+      "pi0.5",
+      "SAM3",
+      "Molmo2",
+      "GraspGen",
+      "DreamZero (ablation)",
+      "GPT-5.5 (ablation)",
+      "Gemini-2.5-Flash (ablation)",
+      "Qwen3-VL-8B (ablation)"
+    ],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [
+      "RoboVoLo",
+      "RoboLab-Vague"
+    ],
+    "results": "RoboVoLo success, full VoLoAgent: Common Sense 54.44%, Memory 36.90%, Complex References 51.04%, World Knowledge 25.00%; cross-suite overall 41.80% vs 12.57% for pi0.5 alone and 34.97% for VoLoAgent with only the VLA tool; real Franka FR3 42.9% vs 14.3% for pi0.5 (14 tasks x 3 trials).",
+    "limitations": "Cloud VLM calls take about 1-5 s, so fast failures can be missed; completion monitoring is the main failure category; tested only on a single-arm parallel-jaw gripper.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2606.07723v1",
+    "notes": "Canonical 'VLA as an interruptible tool' paper. The authors contrast it with VLM-planner + VLA-executor systems that 'usually hard-wire this control flow'. Appendix (tool API, prompts) not read."
+  },
+  {
+    "name": "Hi-VLA study",
+    "title": "What Matters in Orchestrating Robot Policies: A Systematic Study of Hierarchical VLA Agents",
+    "authors": "Jiaheng Hu et al.",
+    "org": [
+      "Google DeepMind"
+    ],
+    "date": "2026-06",
+    "venue": "arXiv",
+    "kind": "study",
+    "arxiv": "2606.10267",
+    "links": {
+      "paper": "https://arxiv.org/abs/2606.10267",
+      "project": "https://jiahenghu.github.io/hi-vla"
+    },
+    "summary": "Controlled study of which design choices matter in a VLM-planner + VLA-executor hierarchy: planner thinking and size, executor size and fine-tuning, handback criteria, observation representation, and memory.",
+    "harness": "The planner emits one natural-language command meant to be doable in about 10 s; the executor VLA runs on the current observation plus that command until a termination function (fixed horizon, success detector, or VLM-predicted duration) hands control back. Planner input can be augmented with scene descriptions, bounding boxes and memory summaries.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "language"
+    ],
+    "loop": "replan",
+    "improvement": [
+      "memory"
+    ],
+    "subsystems": [
+      "orchestration",
+      "verification",
+      "memory",
+      "timing",
+      "perception-tools"
+    ],
+    "model_access": [
+      "closed-api",
+      "open-weights"
+    ],
+    "models": [
+      "Gemini 2.5 Flash-Lite",
+      "Gemini 2.5 Flash",
+      "Gemini 2.5 Pro",
+      "Gemini Robotics On-Device 1B/3B",
+      "Qwen3-VL 4B/8B/32B",
+      "pi0.5"
+    ],
+    "embodiment": [
+      "bimanual"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [
+      "MuJoCo ALOHA suite",
+      "LIBERO-Object-derived tasks"
+    ],
+    "results": "MuJoCo ALOHA success (short / long-horizon / reasoning): best hierarchy 78.22 / 67.08 / 80.89, naive hierarchy 69.57 / 40.56 / 66.49, flat VLA 69.63 / 25.30 / 50.90; real ALOHA 12/15 vs 9/15 vs 3/15.",
+    "limitations": "Static environments and latency assumed non-critical; main-experiment success detection uses privileged simulator state; real-robot and cross-stack results are small-scale.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2606.10267v2",
+    "notes": "Key findings: planner thinking helps (Flash-Lite long-horizon 48.73 -> 58.21); planner size matters little; a sim-fine-tuned executor loses steerability (long-horizon 52.36 -> 7.50); success-detector handback is best (57.39 long) but degrades sharply with false positives, VLM-predicted horizon is worst (43.50); a 4-8 s fixed horizon is recommended; in-episode history barely matters while summaries of previous episodes help (long 52.36 -> 60.00). Affiliation mapping on the page is not fully explicit (first author interned at Google DeepMind)."
+  },
+  {
+    "name": "VLAs-as-Tools (TAPT)",
+    "title": "Towards Long-horizon Embodied Agents with Tool-Aligned Vision-Language-Action Models",
+    "authors": "Zixing Lei et al.",
+    "org": [
+      "Shanghai Jiao Tong University",
+      "Zhongguancun Academy",
+      "Beihang University"
+    ],
+    "date": "2026-05",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2605.13119",
+    "links": {
+      "paper": "https://arxiv.org/abs/2605.13119"
+    },
+    "summary": "Makes a VLA callable through an explicit tool-family interface and post-trains it (Tool-Aligned Post-Training) so that it follows bounded local invocations and reports progress instead of acting as a stand-alone policy.",
+    "harness": "A VLM planner issues a call c = (g, z): a discrete tool-family label g (reach, grasp, pull, ...; implemented as low-rank residual adapters on a shared VLA backbone) plus a scene-grounded local instruction z. The VLA runs for a bounded horizon and returns a continuous progress signal p in [0,1] from an auxiliary head; a threshold monitor (example tau = 0.90) decides advance / continue / replan, so the VLM is re-invoked only on progress events.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "skill-call",
+      "language"
+    ],
+    "loop": "replan",
+    "improvement": [
+      "policy-training"
+    ],
+    "subsystems": [
+      "orchestration",
+      "verification",
+      "timing"
+    ],
+    "model_access": [
+      "closed-api",
+      "open-weights"
+    ],
+    "models": [
+      "Gemini 3 Flash",
+      "GPT 5.4",
+      "Qwen3.5-397B-A17B",
+      "Qwen3VL-235B-A22B",
+      "OpenVLA",
+      "OpenVLA-OFT",
+      "pi0.5"
+    ],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [
+      "LIBERO-Long",
+      "RoboTwin",
+      "CALVIN",
+      "RoboMemArena",
+      "RoboLab-120",
+      "LIBERO-IF"
+    ],
+    "results": "LIBERO-Long SR: pi0.5 92.4 -> 97.2, OpenVLA-OFT 92.0 -> 95.6; RoboTwin-SA: pi0.5 39.38 -> 62.50; real Franka average success 16.7% (10/60) -> 58.3% (35/60); runtime VLM calls per episode drop from 57.2 (direct monitoring every five steps) to 0.228 (progress-triggered replanning) for pi0.5.",
+    "limitations": "Progress is a learned temporal proxy, not a calibrated estimate of semantic completion; the real-world study covers one robot and three tabletop tasks; code announced but no URL on the page.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2605.13119v2",
+    "notes": "The policy (not the agent model) is the thing being post-trained here, which the schema's model_access field cannot express. A standard SFT policy dropped into a direct-planner setup lost 11.8 (OFT) and 12.0 (pi0.5) points on LIBERO-Long, the paper's argument for tool alignment."
+  },
+  {
+    "name": "Harness VLA",
+    "title": "Harness VLA: Steering Frozen VLAs into Reliable Manipulation Primitives via Memory-Guided Agents",
+    "authors": "Yixian Zhang et al.",
+    "org": [],
+    "date": "2026-07",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2607.08448",
+    "links": {
+      "paper": "https://arxiv.org/abs/2607.08448",
+      "code": "https://github.com/RLinf/RPent"
+    },
+    "summary": "Memory-augmented agent framework that treats a frozen VLA as a retryable contact-rich primitive and composes it with a small fixed set of analytic primitives; the harness learns how to use the fixed primitives from execution traces rather than growing a skill library.",
+    "harness": "A coding agent (Codex with GPT-5.5, or Claude Code) plans over a fixed JSON primitive vocabulary: analytic primitives (move_to, move_pose, navigate_to, rotate_wrist, set_gripper, release, move_base) plus vla_act(prompt, max_chunks, stop), which runs the frozen VLA until a stop predicate or the chunk budget. The planner stages the robot to a pre-contact pose, calls the VLA, observes the outcome and re-stages / retries. Task-Specific Memory stores verified primitive traces with symbolic perception queries; Global Memory stores reusable success rules and failure models.",
+    "paradigm": [
+      "VLA-harness",
+      "RUA"
+    ],
+    "action_interface": [
+      "tool-call",
+      "skill-call",
+      "language"
+    ],
+    "loop": "turn-based",
+    "improvement": [
+      "memory",
+      "in-context"
+    ],
+    "subsystems": [
+      "orchestration",
+      "memory",
+      "motion-tools",
+      "verification"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [
+      "Codex (GPT-5.5)",
+      "Claude Code",
+      "pi0.5 (RLinf checkpoint)",
+      "RLDX-1",
+      "LingBot-VLA"
+    ],
+    "embodiment": [
+      "arm",
+      "bimanual",
+      "mobile-manipulator"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [
+      "LIBERO",
+      "LIBERO-Pro",
+      "RoboCasa365",
+      "RoboTwin C2R"
+    ],
+    "results": "LIBERO-Pro overall 82.4% (Claude Code) / 72.1% (Codex) vs 43.8% RATS and 50.0% for the frozen pi0.5; RoboCasa365 57.2% (Codex) vs 30.0% RLDX-1; RoboTwin C2R 58.4% (Claude Code) vs 50.4% LingBot-VLA.",
+    "limitations": "Open feedback loop between planner and VLA (no mid-rollout intervention); average planner duration 529.23 s with high reasoning; real dual-Franka results are qualitative only.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2607.08448v5",
+    "notes": "Defines the harness as 'the runtime contract between the planner and the environment' (primitive schemas, JSON serialization, execution, logging, memory retrieval, reset and budget policies, benchmark checks). Affiliations were not captured from the page. The paper is internally inconsistent on RoboCasa365 (text 57.1% / 48.6% vs Table 4 57.2% / 48.8%). Baseline for PLAMI, BATON and Boundary-Aware Policy Learning."
+  },
+  {
+    "name": "PLAMI",
+    "title": "PLAMI: Efficient Robot Agents for Long-Horizon Manipulation",
+    "authors": "Sara Pieri et al.",
+    "org": [
+      "Inria",
+      "ENS-PSL / CNRS",
+      "CIIRC, Czech Technical University in Prague"
+    ],
+    "date": "2026-12",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2612.19034",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.19034",
+      "project": "https://www.di.ens.fr/willow/research/plami/"
+    },
+    "summary": "Agentic framework that PLAns, Monitors and Intervenes around a frozen VLA: it delegates subtasks to the policy, reads structured execution reports and compact visual summaries, and on failure either retries the policy or corrects by direct control.",
+    "harness": "The agent calls run_policy(instruction, steps); the VLA runs until the step budget (max 448-450) or a stagnation rule fires. Each call returns a structured report (steps, stop condition, timestamped gripper events, proprioception) and check_policy builds a low-resolution frame grid (one row per camera, 6-12 time-ordered frames). The agent then retries (up to two more times) or intervenes with move_to, set_gripper, navigate_to, query_depth, check_reach, stow_arm. All decisions use robot-accessible information only.",
+    "paradigm": [
+      "VLA-harness",
+      "RUA"
+    ],
+    "action_interface": [
+      "skill-call",
+      "language",
+      "tool-call"
+    ],
+    "loop": "turn-based",
+    "improvement": [
+      "in-context"
+    ],
+    "subsystems": [
+      "orchestration",
+      "verification",
+      "motion-tools",
+      "perception-tools",
+      "timing"
+    ],
+    "model_access": [
+      "closed-api",
+      "open-weights"
+    ],
+    "models": [
+      "Claude Opus 5.5",
+      "Claude Opus 4.6",
+      "GPT-6.2 Astra",
+      "Qwen3.8-27B",
+      "Xiaomi-Robotics-1",
+      "RLDX-1",
+      "GR00T N1.5",
+      "pi0.5"
+    ],
+    "embodiment": [
+      "arm",
+      "mobile-manipulator"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [
+      "RoboCasa365",
+      "RoboVoLo"
+    ],
+    "results": "RoboCasa365 (50 tasks) 71.4% vs 53.8% for the policy alone; RoboVoLo 55.6% vs 41.8% VoLoAgent and 12.6% pi0.5; real UR5 94.0% vs 12.0% for the fine-tuned policy alone (5 tasks x 10 trials); +16.7 points task success with 3.6x lower inference cost than an agent using basic observation and control tools.",
+    "limitations": "Monitoring happens when a policy call returns, not mid-rollout; agent inference is about 49% of real episode time (mean 6.5 min and $1.16 per episode); direct control has no collision avoidance in simulation.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2612.19034v1",
+    "notes": "An oracle-success ablation (privileged success feedback, run on an ablation subset) reaches 93.3%, which the authors attribute partly to privileged feedback rather than recovery ability. The appendix mentions five agent models; four were visible in the part of the page read."
+  },
+  {
+    "name": "BATON",
+    "title": "Don't Drop the BATON: Long-Horizon Robot Manipulation via Agentic Subtask Exploration and Transition-aware Memory",
+    "authors": "Bingxin Xu et al.",
+    "org": [],
+    "date": "2026-08",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2608.16889",
+    "links": {
+      "paper": "https://arxiv.org/abs/2608.16889"
+    },
+    "summary": "Extends the frozen-VLA + LLM-coding-agent recipe to long horizons by making the subtask the unit of test-time exploration and adding a transition-aware memory, so exploration cost grows linearly rather than exponentially with the number of stages.",
+    "harness": "An LLM coding agent plans in language, moves in free space with analytic primitives and invokes the frozen VLA only for contact-rich segments. Each subtask is explored separately and its solution stored in memory. A verifier agent gates the invocation transition (the VLA is called only after the wrist view confirms the scene is ready); handoff transitions restore the entry state and lookahead transitions pick a strategy the successor subtask can inherit.",
+    "paradigm": [
+      "VLA-harness",
+      "RUA"
+    ],
+    "action_interface": [
+      "tool-call",
+      "skill-call"
+    ],
+    "loop": "turn-based",
+    "improvement": [
+      "memory"
+    ],
+    "subsystems": [
+      "orchestration",
+      "memory",
+      "verification",
+      "motion-tools"
+    ],
+    "model_access": [],
+    "models": [],
+    "embodiment": [],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [
+      "RoboMemArena"
+    ],
+    "results": "RoboMemArena: task success +37.7% and cumulative success +29.7% over the SoTA.",
+    "limitations": "Only the abstract was read; agent model, VLA and embodiment are not recorded here.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2608.16889",
+    "notes": "Verified from the arXiv abstract page only. action_interface is inferred from the abstract's description ('LLM coding agent', 'analytic primitives', 'invokes the VLA'). States the cost argument explicitly: whole-task exploration needs on the order of T^K episodes for K stages versus KT per-subtask."
+  },
+  {
+    "name": "Observation-Guided Coordination",
+    "title": "Observation-Guided Coordination of Geometry and Local VLA Policies for Long-Horizon Manipulation",
+    "authors": "Huacong Xu et al.",
+    "org": [],
+    "date": "2026-12",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2612.12633",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.12633"
+    },
+    "summary": "A stateful agentic execution harness (built on HexaShell) in which one code-writing planner coordinates geometric tools and a local VLA policy through observation-guided handoffs.",
+    "harness": "A single code-writing planner chains target localization, geometric preparation, VLA contact and extraction, visual review, transport, placement and outcome verification. A visual Monitor inside the VLA tool separates candidate capture from verified extraction and checks placement readiness before release. Handoffs use RGB and proprioception rather than simulator contact truth; position memory and adapted task skills provide persistent context.",
+    "paradigm": [
+      "VLA-harness",
+      "CaP",
+      "RUA"
+    ],
+    "action_interface": [
+      "code",
+      "skill-call"
+    ],
+    "loop": "turn-based",
+    "improvement": [
+      "memory",
+      "skill-library"
+    ],
+    "subsystems": [
+      "orchestration",
+      "verification",
+      "memory",
+      "motion-tools"
+    ],
+    "model_access": [],
+    "models": [],
+    "embodiment": [],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [
+      "RoboCasa"
+    ],
+    "results": "50 RoboCasa tasks x 30 episodes: 85.60% success with adapted skills and 66.13% without task-specific notes; adapted skills reduce mean VLA calls by 15.5% and control steps by 11.1%.",
+    "limitations": "Simulation only; the authors themselves frame the results as evidence for the implemented coordination workflow and task-guidance package; only the abstract was read.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2612.12633",
+    "notes": "Verified from the arXiv abstract page only. Useful as an example where the verifier lives inside the VLA tool rather than in the top-level agent."
+  },
+  {
+    "name": "Boundary-Aware Policy Learning",
+    "title": "Boundary-Aware Policy Learning for Agent-Orchestrated Robot Manipulation",
+    "authors": "Kaipeng Fang et al.",
+    "org": [
+      "University of Electronic Science and Technology of China",
+      "Shanghai Artificial Intelligence Laboratory",
+      "Tongji University",
+      "Shanghai Innovation Institute"
+    ],
+    "date": "2026-11",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2611.32238",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.32238"
+    },
+    "summary": "Argues that agent + policy systems fail at the handoff, defines the policy's 'handoff boundary' (the start states from which it is reliable), and trains the policy so that this boundary is wide, well-defined and communicable to the agent.",
+    "harness": "A general agent (Claude Opus 5.5, Harness VLA setup) with perception (SAM 3, depth), motion, gripper and memory tools follows a handoff protocol written in its prompt: locate the target, make one planner motion to 8-12 cm above the grasp point, call the policy with a short command, run at most four 50-action chunks, then re-observe. The pi0.5 policy is fine-tuned on contact segments with diverse start poses (Boundary-Explicit Training) and then retrained on curated successful system rollouts so the agent can hand over earlier (Boundary-Expanding Self-Improvement).",
+    "paradigm": [
+      "VLA-harness",
+      "RUA",
+      "RSI"
+    ],
+    "action_interface": [
+      "skill-call",
+      "tool-call",
+      "language"
+    ],
+    "loop": "turn-based",
+    "improvement": [
+      "policy-training",
+      "memory"
+    ],
+    "subsystems": [
+      "orchestration",
+      "motion-tools",
+      "perception-tools",
+      "data-flywheel",
+      "memory"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [
+      "Claude Opus 5.5",
+      "pi0.5",
+      "SAM 3"
+    ],
+    "embodiment": [
+      "bimanual"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [
+      "RoboTwin 2.0",
+      "RoboDojo"
+    ],
+    "results": "RoboTwin 2.0 randomized scenes (C2R) 98.4% vs 72.0% Harness VLA and 40.0% pi0.5; RoboDojo average 69.2% vs 40.8% Harness VLA; self-improvement cuts API cost by 41.3% and execution time by 37.5%.",
+    "limitations": "The handoff boundary is conveyed only as prompt rules (the authors suggest a policy confidence score, as in SayCan, as future work); suboptimal rollout segments are discarded; real-robot results are in an appendix that was not read.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2611.32238",
+    "notes": "Clearest statement that the harness/model boundary itself should be engineered: 'the key to robust agent-policy orchestration lies not only in improving either component individually, but also in explicitly shaping the boundary between them'. RSI tag is weak (policy retrained on system rollouts). Ablation on C2R: Harness VLA 72.0, new policy only 93.0, protocol only 86.0, both 98.4."
+  },
+  {
+    "name": "SERA",
+    "title": "From VLM Planners to Robotic Agents: Self-Evolving Harnesses for History-Dependent Manipulation",
+    "authors": "Tingwen Du et al.",
+    "org": [
+      "University of Science and Technology of China",
+      "Shanghai Artificial Intelligence Laboratory",
+      "Shanghai Jiao Tong University",
+      "MBZUAI"
+    ],
+    "date": "2026-10",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2610.29560",
+    "links": {
+      "paper": "https://arxiv.org/abs/2610.29560"
+    },
+    "summary": "Organizes a high-level VLM as a robotic agent with an editable harness that maintains task context for history-dependent tasks, and lets the harness (not the weights) self-evolve from simulated rollouts while the VLA executor stays fixed.",
+    "harness": "Each round makes one planner call (GPT-5.6, high reasoning) and one VLA call (fixed pi0.5 executor), then executes up to 16 action steps. The harness supplies episode guidance, a round-updated task context (progress summary, decision-relevant facts, execution outcomes, uncertainty, stagnation state), recent observations, executor command candidates, programmatic output checks and execution-control rules. For self-evolution an analysis agent diagnoses failures and a revision agent proposes edits to planning guidance, assessment criteria and control rules; candidates are verified by environment rollouts and the chosen harness is frozen before held-out testing.",
+    "paradigm": [
+      "VLA-harness",
+      "RSI"
+    ],
+    "action_interface": [
+      "language",
+      "skill-call"
+    ],
+    "loop": "replan",
+    "improvement": [
+      "harness-edit"
+    ],
+    "subsystems": [
+      "orchestration",
+      "memory",
+      "verification",
+      "sim-in-loop",
+      "human-in-loop"
+    ],
+    "model_access": [
+      "closed-api",
+      "open-weights"
+    ],
+    "models": [
+      "GPT-5.6",
+      "Qwen3.5-4B",
+      "Qwen3.8-27B",
+      "pi0.5"
+    ],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [
+      "RoboMME"
+    ],
+    "results": "RoboMME overall success 51.38% with autonomous harness selection vs 44.38% without self-evolution (baselines: MemER 42.38, pi0.5 17.93); real Franka 85.4% (41/48) vs 58.3% without self-evolution and 8.3% for pi0.5.",
+    "limitations": "Planner calls dominate round time, limiting responsiveness in dynamic tasks; the real-robot 'self-evolution' was a single human-reviewed round of corrections.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2610.29560v2",
+    "notes": "Also belongs to the RSI lane (harness-edit). Explicit argument for 'agent' over 'planner': 'access to history therefore needs to be accompanied by an explicit process for maintaining decision-relevant task context'. Gains with small matched planners are less uniform (Qwen3.8-27B: 42.75% vs 41.38%)."
+  },
+  {
+    "name": "AdaHVLA",
+    "title": "AdaHVLA: Adaptive Harnesses for Long-Horizon Vision-Language-Action Execution",
+    "authors": "Junyi Tang et al.",
+    "org": [
+      "UNC",
+      "USTC",
+      "HKUST",
+      "CUHK"
+    ],
+    "date": "2026-09",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2609.29204",
+    "links": {
+      "paper": "https://arxiv.org/abs/2609.29204"
+    },
+    "summary": "Treats the harness around a frozen VLA as executable coordination code and adapts that code from robot experience with a decoupled multi-agent process (evidence analysis, revision, assessment) recorded in a revision graph.",
+    "harness": "At each decision boundary the harness (code plus a Qwen3.7-Flash reasoning agent) outputs an instruction, an observation context, an updated state and a termination flag; the frozen VLA produces the action sequence. Between rollouts an analysis agent, a revision agent (which records a hypothesis and predicted effect before the rollout) and an assessment agent in a fresh context revise the harness code; an attribution gate updates hypothesis support only if the modified mechanism was triggered before trajectories diverged.",
+    "paradigm": [
+      "VLA-harness",
+      "RSI"
+    ],
+    "action_interface": [
+      "language",
+      "code"
+    ],
+    "loop": "replan",
+    "improvement": [
+      "harness-edit",
+      "memory"
+    ],
+    "subsystems": [
+      "orchestration",
+      "memory",
+      "verification"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [
+      "Qwen3.7-Flash",
+      "GPT-5.6-sol Max",
+      "Kimi K3",
+      "Qwen3.7-Max",
+      "NaVILA",
+      "SmolVLA",
+      "OpenVLA-OFT",
+      "pi0.5"
+    ],
+    "embodiment": [
+      "quadruped",
+      "arm"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [
+      "NaVILA-LH",
+      "VLA-Arena Long Horizon"
+    ],
+    "results": "NaVILA-LH test SR: single VLA 2.5%, initial harness 22.5%, adapted harness up to 57.5%; VLA-Arena Long Horizon L1 with pi0.5: 20.0 -> 25.0 -> 55.8 (single -> initial -> adapted).",
+    "limitations": "Gains vary with the adaptation model and task; only harness code is edited (VLA weights fixed); real-world evidence is a single Unitree Go2 episode.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2609.29204v1",
+    "notes": "Also belongs to the RSI lane. 'code' in action_interface refers to the adaptation agent writing harness code, not robot-policy code; the run-time agent emits language instructions. Gives a usable definition of a VLA task harness: it decides what state persists, what instruction and observation context the VLA receives, when a stage advances, and when recovery or completion logic applies."
+  },
+  {
+    "name": "RoboHarness",
+    "title": "RoboHarness: A Memory-Augmented Policy Harness for Vision-Language-Action Model Robustness via In-Context Adaptation",
+    "authors": "Zhuoran Li et al.",
+    "org": [
+      "Shanghai Jiao Tong University",
+      "Shanghai Syslong Information Technology"
+    ],
+    "date": "2026-03",
+    "venue": "IROS 2026",
+    "kind": "method",
+    "arxiv": "2603.24060",
+    "links": {
+      "paper": "https://arxiv.org/abs/2603.24060",
+      "code": "https://github.com/LZY-1021/RoboHarness"
+    },
+    "summary": "A 'policy harness' that improves frozen VLA policies without touching their weights: retrieval-grounded failure diagnosis by an MLLM orchestrator plus tool-mediated perception/language interventions exposed over MCP.",
+    "harness": "A Qwen3-VL-32B orchestrator retrieves success entries (positive guidance) and failure entries with attributions (negative evidence) from a contrastive dual memory (CLIP retrieval over initial observation + instruction), then applies MCP tools: Paint-to-Action (visual overlays via SAM3 masks), Eraser (distractor inpainting), Prompt-Refiner, Chaining-Step (split long tasks) and Encore (roll back and retry from a keyframe on stagnation). Orchestration runs once per task before rollout; an offline consolidation workflow distills traces into the memory.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "tool-call",
+      "language"
+    ],
+    "loop": "replan",
+    "improvement": [
+      "memory",
+      "in-context"
+    ],
+    "subsystems": [
+      "memory",
+      "orchestration",
+      "perception-tools",
+      "extensibility",
+      "verification"
+    ],
+    "model_access": [
+      "open-weights"
+    ],
+    "models": [
+      "Qwen3-VL-32B",
+      "pi0",
+      "pi0.5",
+      "SmolVLA",
+      "SAM3",
+      "CLIP"
+    ],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [
+      "LIBERO-PRO",
+      "LIBERO-RoboHarness"
+    ],
+    "results": "Average absolute success-rate gain of 56.6% and 89.1% absolute improvement in long-horizon task chaining (abstract); LIBERO-PRO Pos with pi0.5: 2.33% -> 57.2%; average turns-to-success 7.40 (no memory) vs 1.07 (dual memory).",
+    "limitations": "Simulation only; interventions are applied mostly before rollout rather than per step; no formal limitations section.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2603.24060v3",
+    "notes": "Reported overhead: VLM orchestration 7.20 ms/step amortized over 1000 LIBERO steps vs 15.31 ms/step baseline rollout. The introduction gives per-suite gains (59.3% and 54.5%) that differ from the abstract's combined 56.6%. A search snippet referred to this arXiv id under the name SOMA (possibly an earlier version title); not verified."
+  },
+  {
+    "name": "AGM",
+    "title": "AGM: Achievement-Grounded Memory for Closed-Loop Agents with Frozen VLA Policies",
+    "authors": "Hongbo Gao et al.",
+    "org": [],
+    "date": "2026-08",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2608.29537",
+    "links": {
+      "paper": "https://arxiv.org/abs/2608.29537"
+    },
+    "summary": "Shows that external memory for frozen VLA policies can hurt if attempted actions are logged as completed progress, and proposes a memory whose progress pointer advances only on physically verified achievements.",
+    "harness": "A fixed subgoal sequence is tracked with a progress pointer. Gripper-load cues trigger verification; point tracking checks grasps and a single trained 2.43M-parameter head checks placements. The frozen VLA is conditioned on the current verified subgoal.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "language"
+    ],
+    "loop": "replan",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "memory",
+      "verification"
+    ],
+    "model_access": [],
+    "models": [],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [
+      "RoboMME (Counting)"
+    ],
+    "results": "RoboMME Counting: 100.0% on PickXTimes and 84.0% on BinFill; 100.0% and 82.0% on a physical robot.",
+    "limitations": "Fixed subgoal sequence and counting-style tasks; only the abstract page was read.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2608.29537",
+    "notes": "Verified from the arXiv abstract page only (models not recorded). Headline claim: reliable embodied memory depends more on disciplined state updates than on memory capacity. action_interface/loop tags inferred from the abstract."
+  },
+  {
+    "name": "HiMe",
+    "title": "HiMe: Hierarchical Embodied Memory for Long-Horizon Vision-Language-Action Control",
+    "authors": "Li Ji et al.",
+    "org": [
+      "Fudan University",
+      "Shanghai Innovation Institute",
+      "East China Normal University"
+    ],
+    "date": "2026-07",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2607.03449",
+    "links": {
+      "paper": "https://arxiv.org/abs/2607.03449"
+    },
+    "summary": "Three-tier hierarchy (fast VLA Executor, lightweight VLM Sentry, heavy VLM Planner) with an actively managed multimodal memory, aimed at the 'frequency-competence paradox' of slow strong reasoners versus fast weak ones.",
+    "harness": "Executor: fine-tuned pi0.5 (10-action chunks, 5 executed). Sentry: local Qwen3-VL-8B that judges done / not_done from the last 8 frames every 5-10 executor steps. Planner: GPT-4o, invoked only on a Sentry handover (plus a fixed-interval fallback), returns an updated plan whose next active subgoal conditions the Executor. Memory: working (8-frame window), contextual episodic key-value records (tags, description, image path; cosine retrieval) with Add / Update / Delete operations, and a procedural subgoal list.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "language"
+    ],
+    "loop": "async-dual",
+    "improvement": [
+      "memory"
+    ],
+    "subsystems": [
+      "memory",
+      "orchestration",
+      "verification",
+      "timing"
+    ],
+    "model_access": [
+      "closed-api",
+      "open-weights"
+    ],
+    "models": [
+      "GPT-4o",
+      "Qwen3-VL-8B",
+      "Qwen3-VL-30B",
+      "pi0.5"
+    ],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "real"
+    ],
+    "benchmarks": [],
+    "results": "Real WidowX-250s, average task progress 90% (Object Search 92%, Counting 92%, Rearrangement 87%) vs 65% for flat memory and 68% without the Sentry; planner API calls per subtask 1.8 / 2.6 / 1.4 vs 5.4 / 4.8 / 6.2 for flat memory.",
+    "limitations": "The Sentry is conservative (about 82% precision but about 35% recall with an 8-frame window), so completion events are often missed; three simple real-robot tasks and no standard simulation benchmark.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2607.03449v1",
+    "notes": "Memory-management ablation: FIFO 68%, no management 86%, HiMe 90%. The paper reports task progress although the conclusion says '90% average success rate'; Sentry query interval is given as 10 steps in Sec. 4.1 and 5 in Sec. 3.4."
+  },
+  {
+    "name": "Critic in the Loop",
+    "title": "Critic in the Loop: A Tri-System VLA Framework for Robust Long-Horizon Manipulation",
+    "authors": "Pengfei Yi et al.",
+    "org": [
+      "Institute of Automation, Chinese Academy of Sciences",
+      "University of Chinese Academy of Sciences"
+    ],
+    "date": "2026-03",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2603.05185",
+    "links": {
+      "paper": "https://arxiv.org/abs/2603.05185"
+    },
+    "summary": "Adds a third system, a lightweight visual Critic, between a VLM 'brain' and a VLA 'cerebellum'; the Critic monitors the workspace and decides which component has control, so the VLM is only invoked on stagnation, anomaly or completion.",
+    "harness": "Brain: a pi0.5-derived VLM that outputs subtask text. Cerebellum: the pi0.5 flow-matching action expert. Critic: Florence-2-base (about 0.2B parameters) fine-tuned as VQA to output one of 101 progress bins or an <aci> anomaly token, running asynchronously at about 20 Hz. Triggers (anomaly, completion threshold, or no new progress maximum for 180 frames) flush the action buffer and re-query the Brain; stagnation additionally forces a physical reset (arm retraction) to break retry loops.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "language"
+    ],
+    "loop": "async-dual",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "verification",
+      "orchestration",
+      "timing"
+    ],
+    "model_access": [
+      "open-weights",
+      "post-trained"
+    ],
+    "models": [
+      "pi0.5",
+      "Florence-2-base",
+      "PaliGemma"
+    ],
+    "embodiment": [
+      "bimanual"
+    ],
+    "eval": [
+      "real"
+    ],
+    "benchmarks": [],
+    "results": "Real Cobot Magic ALOHA, successes out of 10: scattered cups 9 (tri-system) vs 6 (dual-system pi0.5) vs 0 (single-system pi0.5); Tidy-up-the-Desk overall 4/10 vs 0/10 vs 0/10.",
+    "limitations": "Ten trials per condition on one platform; no Critic accuracy, false-positive rate or latency numbers; baselines are the authors' own pi0.5 variants.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2603.05185v1",
+    "notes": "Good example of a dedicated small critic as the interrupt authority. The authors conclude the VLM planner, not the VLA, is the bottleneck in the OOD case (3/10 with planner-generated structured prompt vs 9/10 with ground-truth prompt)."
+  },
+  {
+    "name": "CycleVLA",
+    "title": "CycleVLA: Proactive Self-Correcting Vision-Language-Action Models via Subtask Backtracking and Minimum Bayes Risk Decoding",
+    "authors": "Chenyang Ma et al.",
+    "org": [
+      "University of Oxford",
+      "University of Cambridge"
+    ],
+    "date": "2026-01",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2601.02295",
+    "links": {
+      "paper": "https://arxiv.org/abs/2601.02295",
+      "project": "https://dannymcy.github.io/cyclevla/"
+    },
+    "summary": "Gives VLAs proactive self-correction: a progress-aware VLA flags subtask transition points, a VLM failure predictor decides whether to proceed or backtrack, and retries use Minimum Bayes Risk decoding.",
+    "harness": "The VLA (pi0.5 or OpenVLA-OFT) action is extended with a stop signal and a subtask progress value. When predicted progress reaches 0.9, a VLM (GPT-5.2) sees third-person and wrist views plus the subtask list and chooses 'transit' or 'backtrack'. Backtracking reverse-executes recorded delta actions to the start of the target subtask; the retry samples 8 action-chunk hypotheses and picks the one closest to the others.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "tool-call"
+    ],
+    "loop": "replan",
+    "improvement": [
+      "in-context"
+    ],
+    "subsystems": [
+      "verification",
+      "orchestration"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [
+      "GPT-5.2",
+      "GPT-4.1",
+      "pi0.5",
+      "OpenVLA-OFT"
+    ],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [
+      "LIBERO",
+      "LIBERO-Plus"
+    ],
+    "results": "LIBERO average success 98.5 vs 96.9 for pi0.5; LIBERO-Plus 86.0 vs 65.0; real robot 91% average success on three tasks; corrects about 80% of injected failures in stress tests.",
+    "limitations": "Backtracking assumes reversible robot state transitions; MBR needs multiple forward passes; ending episodes on VLM-predicted failure dropped success by about 10%, attributed to VLM sycophancy.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2601.02295",
+    "notes": "The VLM's output is a binary transit / backtrack decision; 'tool-call' is the closest schema value. The policy's own progress head, not the VLM, decides when the VLM is consulted."
+  },
+  {
+    "name": "Goal2Skill",
+    "title": "Goal2Skill: Long-Horizon Manipulation with Adaptive Planning and Reflection",
+    "authors": "Zhen Liu et al.",
+    "org": [],
+    "date": "2026-04",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2604.13942",
+    "links": {
+      "paper": "https://arxiv.org/abs/2604.13942"
+    },
+    "summary": "Dual-system framework for memory-dependent long-horizon manipulation: a VLM-based agentic planner with structured task memory, outcome verification and error-driven correction on top of a VLA-based diffusion executor.",
+    "harness": "The high-level VLM module maintains structured task memory and performs goal decomposition, outcome verification and error-driven correction; the low-level VLA executes each sub-task by diffusion-based action generation on geometry-preserving filtered observations, forming a closed planning-execution loop.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "language"
+    ],
+    "loop": "replan",
+    "improvement": [
+      "in-context"
+    ],
+    "subsystems": [
+      "memory",
+      "verification",
+      "orchestration",
+      "perception-tools"
+    ],
+    "model_access": [],
+    "models": [],
+    "embodiment": [],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [
+      "RMBench"
+    ],
+    "results": "RMBench: 32.4% average success rate vs 9.8% for the strongest baseline.",
+    "limitations": "Only the abstract was read; absolute success remains low (32.4%).",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2604.13942",
+    "notes": "Verified from the arXiv abstract page only. Abstract states that ablations confirm the importance of structured memory and closed-loop recovery."
+  },
+  {
+    "name": "LoHo-Manip",
+    "title": "Long-Horizon Manipulation via Trace-Conditioned VLA Planning",
+    "authors": "Isabella Liu et al.",
+    "org": [],
+    "date": "2026-04",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2604.21924",
+    "links": {
+      "paper": "https://arxiv.org/abs/2604.21924",
+      "project": "https://www.liuisabella.com/LoHoManip"
+    },
+    "summary": "Modular framework that scales a short-horizon VLA to long-horizon tasks with a dedicated task-management VLM whose output is both a progress-aware remaining plan and a 2D visual trace for the executor.",
+    "harness": "The manager VLM is invoked in a receding-horizon manner: from the current observation it predicts a subtask sequence with an explicit done + remaining split (lightweight language memory) and a compact 2D keypoint trajectory. The executor VLA is adapted to condition on the rendered trace. Because the remaining plan is re-predicted at each step, failed steps persist in later outputs, giving implicit re-planning without hand-crafted recovery logic.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "language",
+      "spatial"
+    ],
+    "loop": "replan",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "orchestration",
+      "memory",
+      "verification"
+    ],
+    "model_access": [
+      "post-trained"
+    ],
+    "models": [],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "No headline number in the abstract; both the manager VLM and the executor VLA are trained/adapted, so it is not a drop-in harness for a frozen policy.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2604.21924",
+    "notes": "Verified from the arXiv abstract page only. A search snippet attributes it to UC San Diego and NVIDIA (not confirmed on the page read)."
+  },
+  {
+    "name": "tau0-VLA",
+    "title": "$\\tau_0$-VLA: a Hierarchical Robot Foundation Model with World-Model-Guided Test-Time Computation",
+    "authors": "Xiaowei Cai et al.",
+    "org": [
+      "Shanghai Innovation Institute",
+      "AgiBot Finch",
+      "The Chinese University of Hong Kong"
+    ],
+    "date": "2026-08",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2608.16885",
+    "links": {
+      "paper": "https://arxiv.org/abs/2608.16885",
+      "project": "https://tau0-vla.github.io/"
+    },
+    "summary": "Hierarchical robot foundation model that treats high-level subtask generation as a compute-scalable inference problem: when uncertain, the high-level policy searches over subtask alternatives with a world model and a value model before committing.",
+    "harness": "High level = proposal model (keeps an execution memory), world model (predicts each candidate subtask's terminal head-camera image), value model (5-level VQA score) and reflective model (writes the final subtask, not constrained to the candidates). Beam search over candidate subtasks is triggered by a router when token confidence is low. The chosen language subtask goes to a flow-matching low-level VLA with a unified 40-dim action space.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "language"
+    ],
+    "loop": "replan",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "world-model",
+      "verification",
+      "memory",
+      "orchestration",
+      "timing"
+    ],
+    "model_access": [
+      "post-trained"
+    ],
+    "models": [
+      "Qwen3.5-9B",
+      "Qwen3.5-2B",
+      "Step1X-Edit (world-model init)"
+    ],
+    "embodiment": [
+      "bimanual",
+      "mobile-manipulator"
+    ],
+    "eval": [
+      "real"
+    ],
+    "benchmarks": [],
+    "results": "Long-horizon average over four tasks x 10 trials: hierarchical 'Plan Once' 45.0% SR vs 27.5% direct execution vs 22.5% for pi0.5; test-time computation raises Book Organization 6/10 -> 9/10; OOD next-subtask accuracy 74.0% (TTC) vs 57.5% (Best-of-N) vs 50.0% (Plan Once).",
+    "limitations": "Ten trials per setting; gains from extra compute saturate; latency of the search is not quantified in the part of the paper read.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2608.16885v1",
+    "notes": "All components are trained (40,115 hours of data), so this sits on the 'model' side of the boundary, but the test-time search wrapper is the contribution. Embodiments: AGIBOT G1, ARX AC One, bimanual Franka Research 3."
+  },
+  {
+    "name": "Gemini Robotics 1.5 (agentic framework)",
+    "title": "Gemini Robotics 1.5: Pushing the Frontier of Generalist Robots with Advanced Embodied Reasoning, Thinking, and Motion Transfer",
+    "authors": "Gemini Robotics Team",
+    "org": [
+      "Google DeepMind"
+    ],
+    "date": "2025-10",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2510.03342",
+    "links": {
+      "paper": "https://arxiv.org/abs/2510.03342"
+    },
+    "summary": "Introduces the Gemini Robotics 1.5 VLA (multi-embodiment, 'thinks' in language before acting) and the Gemini Robotics-ER 1.5 embodied reasoning model, and combines them in an agentic system where the ER model orchestrates the VLA.",
+    "harness": "The GR-ER 1.5 orchestrator plans, can call digital tools (e.g. web search, user-specified tools) and calls the VLA, which is 'made available to the orchestrator as a specialized tool' that takes short open-vocabulary natural-language instructions. The orchestrator 'performs success detection to decide when to switch to the next step'. Separately, the Thinking VLA emits natural-language thought traces before each action.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "skill-call",
+      "language",
+      "tool-call"
+    ],
+    "loop": "replan",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "orchestration",
+      "verification",
+      "embodiment-abstraction"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [
+      "Gemini Robotics-ER 1.5",
+      "Gemini Robotics 1.5",
+      "Gemini 2.5 Flash (baseline orchestrator)"
+    ],
+    "embodiment": [
+      "bimanual",
+      "humanoid"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [],
+    "results": "Long-horizon tasks on ALOHA and bi-arm Franka: the agent (GR-ER 1.5 + GR 1.5) 'frequently achieves scores near 80%' progress vs up to 44 percent for the Thinking VLA alone; total failure rate 22% vs 44.5% with Gemini 2.5 Flash as orchestrator (planning failures 9% vs 25.5%, success-detection failures 4% vs 6%).",
+    "limitations": "No agent-loop latency is reported, and the paper notes ER models 'often require long inference time making real-time usage challenging'; over 90% of development evaluation episodes were in simulation.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2510.03342v3",
+    "notes": "The first industry tech report to describe the VLA explicitly as a tool of an orchestrating reasoning model. Authors conclude that pairing an off-the-shelf VLM like Gemini 2.5 Flash with an advanced VLA 'fails to achieve reliable end-to-end success'. Only the first half of the HTML was read."
+  },
+  {
+    "name": "Gemini Robotics-ER 1.6",
+    "title": "Gemini Robotics-ER 1.6: Powering real-world robotics tasks through enhanced embodied reasoning",
+    "authors": "Laura Graesser and Peng Xu",
+    "org": [
+      "Google DeepMind"
+    ],
+    "date": "2026-04",
+    "venue": "Google DeepMind blog",
+    "kind": "product",
+    "arxiv": null,
+    "links": {
+      "blog": "https://deepmind.google/blog/gemini-robotics-er-1-6",
+      "docs": "https://ai.google.dev/gemini-api/docs/robotics-overview"
+    },
+    "summary": "Upgrade of DeepMind's embodied-reasoning model, positioned as the high-level reasoning model of a robot that natively calls tools including VLAs; adds stronger multi-view success detection and instrument reading via 'agentic vision'.",
+    "harness": "The model 'acts as the high-level reasoning model for a robot' and executes tasks by natively calling tools such as Google Search, VLAs and third-party user-defined functions. Multi-view success detection (overhead + wrist cameras) lets the agent decide whether to retry or move on; instrument reading combines visual reasoning with code execution (zoom, point, compute).",
+    "paradigm": [
+      "VLA-harness",
+      "RUA"
+    ],
+    "action_interface": [
+      "tool-call",
+      "skill-call",
+      "spatial"
+    ],
+    "loop": "replan",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "orchestration",
+      "verification",
+      "perception-tools",
+      "safety"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [
+      "gemini-robotics-er-1.6-preview",
+      "Gemini Robotics-ER 1.5 (baseline)",
+      "Gemini 3.0 Flash (baseline)"
+    ],
+    "embodiment": [
+      "quadruped"
+    ],
+    "eval": [
+      "real"
+    ],
+    "benchmarks": [],
+    "results": "Instrument-reading success: Gemini Robotics-ER 1.5 23%, Gemini 3.0 Flash 67%, Gemini Robotics-ER 1.6 86%, ER 1.6 with agentic vision 93%.",
+    "limitations": "Success-detection, pointing and safety results are shown only as charts; no VLA-orchestration numbers are given in the text.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://deepmind.google/blog/gemini-robotics-er-1-6",
+    "notes": "Blog dated April 14, 2026. Instrument reading was developed with Boston Dynamics for facility inspection (hence the 'quadruped' tag)."
+  },
+  {
+    "name": "Gemini Robotics ER 2",
+    "title": "Introducing Gemini Robotics ER 2",
+    "authors": "Steven Hansen and Peng Xu",
+    "org": [
+      "Google DeepMind"
+    ],
+    "date": "2026-07",
+    "venue": "Google blog (The Keyword)",
+    "kind": "product",
+    "arxiv": null,
+    "links": {
+      "blog": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-robotics-er-2/"
+    },
+    "summary": "Next-generation embodied-reasoning model described as 'a high-level brain for robots' that plans and then hands motor execution to any lower-level VLA declared as a tool, with streaming input so it can think while the robot acts.",
+    "harness": "Developers declare VLA models or navigation APIs as tools and stream video, audio or text into the model through the Gemini Live API (bidirectional streaming). The model can think about the next step while the robot is acting, performs success detection on raw video, classifies task progress into five 20% bands, finds moments in video, and can adjust or retry a failed step without restarting the workflow.",
+    "paradigm": [
+      "VLA-harness",
+      "RUA"
+    ],
+    "action_interface": [
+      "tool-call",
+      "skill-call"
+    ],
+    "loop": "async-dual",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "orchestration",
+      "verification",
+      "timing",
+      "safety",
+      "extensibility"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [
+      "gemini-robotics-er-2-preview",
+      "Gemini Robotics-ER 1.6 (baseline)"
+    ],
+    "embodiment": [
+      "quadruped",
+      "humanoid",
+      "bimanual",
+      "multi-robot"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [
+      "safe-VLA-orchestrator benchmark"
+    ],
+    "results": "Progress classification 57.4% accuracy (five bands); moment finding 91.3% accuracy with 0.96 s mean absolute distance; 'consistently outperforms ER 1.6' for tool orchestration across real VLA, simulated VLA and human tele-op control (exact numbers only in charts).",
+    "limitations": "No memory mechanism is described; orchestration and safety numbers are given only as charts; the '4x the execution speed' claim has no named baseline.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-robotics-er-2/",
+    "notes": "Blog dated Jul 30, 2026. loop tagged async-dual because of the streaming 'think while acting' design; sub-second latency is claimed only for moment finding. Demos: Boston Dynamics Spot (navigation + manipulator APIs as tools), Apptronik Apollo 2, Franka F3 Duo. A separate safety technical report is linked from the post (not read)."
+  },
+  {
+    "name": "Agentic GR00T 2",
+    "title": "GR00T 2: Scaling Robot Foundation Models for Generalization, Dexterity, and Adaptation",
+    "authors": "NVIDIA",
+    "org": [
+      "NVIDIA"
+    ],
+    "date": "2026-11",
+    "venue": "NVIDIA whitepaper",
+    "kind": "product",
+    "arxiv": null,
+    "links": {
+      "project": "https://research.nvidia.com/labs/gear/gr00t-2",
+      "paper": "https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf"
+    },
+    "summary": "GR00T 2 is a foundation world-action model (one diffusion transformer denoises future video and robot actions together). Its 'Agentic GR00T 2' setup puts a frontier reasoning agent on top as System 2, which controls GR00T 2 as a tool through a WAM API.",
+    "harness": "The agent 'runs as System 2 (S2)' in an observe-reason-act-verify loop. It calls tools for camera images, robot state and code-as-policy (CaP) skills, and 'through the WAM API, the agent can control GR00T 2 as a tool and steer it by marking targets on its camera view' (grasp and release points, coloured by arm) plus step instructions. After each step the planner looks again and decides whether to continue, retry or stop; when a part drops or progress stalls it repairs the scene with a CaP skill learned with ASPIRE and hands control back.",
+    "paradigm": [
+      "VLA-harness",
+      "RUA",
+      "CaP"
+    ],
+    "action_interface": [
+      "skill-call",
+      "language",
+      "spatial",
+      "code"
+    ],
+    "loop": "replan",
+    "improvement": [
+      "policy-training"
+    ],
+    "subsystems": [
+      "orchestration",
+      "verification",
+      "world-model",
+      "sim-in-loop"
+    ],
+    "model_access": [],
+    "models": [
+      "GR00T 2",
+      "GR00T 2 Lightning",
+      "SONIC"
+    ],
+    "embodiment": [
+      "bimanual",
+      "humanoid"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [],
+    "results": "Agentic YAM toy assembly: 98, 97 and 97 of 100 trials (292/300) with the agent, vs 71-84 for the same policy without the agent and 23-69 with supervised post-training alone; visual steering lifts YAM short-horizon instruction success from 40% to 92%.",
+    "limitations": "The reasoning agent's model is not named and no agent-loop latency or memory mechanism is reported; the page says 'Code Available in December'.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://research.nvidia.com/labs/gear/gr00t-2",
+    "notes": "Page dated November 2026; the whitepaper PDF itself was too large to fetch, so details come from the project page. model_access left empty because the agent model is unnamed. Timing given for the humanoid stack: GR00T 2 Lightning plans about 1.6 s action chunks roughly once per second, SONIC executes motion tokens at 50 Hz, joint PD control at 1 kHz. NVIDIA's developer page says GR00T 2 was previewed at GTC 2026 and is based on DreamZero research (arXiv 2602.15922)."
+  },
+  {
+    "name": "Hi Robot",
+    "title": "Hi Robot: Open-Ended Instruction Following with Hierarchical Vision-Language-Action Models",
+    "authors": "Lucy Xiaoyang Shi et al.",
+    "org": [
+      "Physical Intelligence",
+      "Stanford University",
+      "UC Berkeley"
+    ],
+    "date": "2025-02",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2502.19417",
+    "links": {
+      "paper": "https://arxiv.org/abs/2502.19417"
+    },
+    "summary": "Hierarchical system in which a high-level VLM reasons over open-ended prompts and real-time user interjections and emits low-level language commands for the pi0 VLA.",
+    "harness": "High-level policy: a VLM fine-tuned from PaliGemma-3B that takes camera images and the open-ended prompt and outputs an 'atomic command' (typically a 1-3 s skill) plus an optional spoken utterance. Low-level policy: pi0. High-level inference reruns 'when one second has elapsed, or when a new interaction with the user takes place'; the low level runs with action chunking at 50 Hz. The high level is trained on synthetic prompts / interjections generated by a large VLM over labelled teleoperation data.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "language"
+    ],
+    "loop": "async-dual",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "orchestration",
+      "human-in-loop",
+      "data-flywheel"
+    ],
+    "model_access": [
+      "post-trained"
+    ],
+    "models": [
+      "PaliGemma-3B",
+      "pi0",
+      "GPT-4o (baseline high-level)"
+    ],
+    "embodiment": [
+      "arm",
+      "bimanual",
+      "mobile-manipulator"
+    ],
+    "eval": [
+      "real"
+    ],
+    "benchmarks": [],
+    "results": "Hi Robot 'averages over 40% higher instruction accuracy than GPT-4o' as the high-level policy (Figure 5 caption); per-task numbers are in figures.",
+    "limitations": "No memory, so the high level struggles with long-context reasoning; the two layers are decoupled and unaware of each other's capabilities except through training examples.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2502.19417v2",
+    "notes": "Canonical trained-hierarchy reference. Future-work statement relevant to the harness/model boundary: the authors expect the two systems to be merged into one model, with the fast/slow split made only at inference time. With expert human high-level commands the low level executes 'nearly flawlessly', i.e. failures were mostly reasoning failures."
+  },
+  {
+    "name": "pi0.7",
+    "title": "$\\pi_{0.7}$: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities",
+    "authors": "Physical Intelligence",
+    "org": [
+      "Physical Intelligence"
+    ],
+    "date": "2026-04",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2604.15483",
+    "links": {
+      "paper": "https://arxiv.org/abs/2604.15483",
+      "project": "https://pi.website/pi07"
+    },
+    "summary": "A VLA trained with diverse context conditioning (subtask language, subgoal images, episode metadata, control mode) so that it can be steered at run time by an external high-level policy, a world model, or a human coach.",
+    "harness": "The prompt has four droppable slots: subtask language, multi-view subgoal images, episode metadata (speed, quality, mistake flag) and control mode. At run time a high-level policy on the same architecture writes subtask instructions and a lightweight world model (initialized from BAGEL, 14B) generates subgoal images; both run in separate threads and the VLA uses the latest outputs, with subgoals refreshed when the subtask changes or after 4 seconds. A human can supply the subtasks instead (language coaching), and coaching logs can fine-tune the high-level policy.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "language",
+      "other:subgoal images"
+    ],
+    "loop": "async-dual",
+    "improvement": [
+      "policy-training"
+    ],
+    "subsystems": [
+      "orchestration",
+      "world-model",
+      "human-in-loop",
+      "memory",
+      "timing"
+    ],
+    "model_access": [
+      "post-trained"
+    ],
+    "models": [
+      "pi0.7",
+      "BAGEL (world-model init)"
+    ],
+    "embodiment": [
+      "bimanual",
+      "mobile-manipulator",
+      "arm"
+    ],
+    "eval": [
+      "real"
+    ],
+    "benchmarks": [],
+    "results": "Cross-embodiment UR5e shirt folding: 85.6% task progress and 80% success vs 90.9% and 80.6% for expert human teleoperators; unseen tasks or task-robot combinations 'have success rates in the 60-80% range' vs often above 90% for seen tasks.",
+    "limitations": "Zero-shot success is below in-distribution success; no latency or frequency is given for the high-level policy or the world model.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2604.15483v2",
+    "notes": "Included because the model is explicitly designed around slots that an external high-level system fills (the model-side half of the harness interface). The vision encoder follows the MEM video-history design (up to six history frames per camera at 1 s stride). Only the first two thirds of the HTML were read."
+  },
+  {
+    "name": "MEM",
+    "title": "MEM: Multi-Scale Embodied Memory for Vision Language Action Models",
+    "authors": "Marcel Torne et al.",
+    "org": [
+      "Physical Intelligence",
+      "Stanford University",
+      "UC Berkeley",
+      "MIT"
+    ],
+    "date": "2026-03",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2603.03596",
+    "links": {
+      "paper": "https://arxiv.org/abs/2603.03596",
+      "project": "https://pi.website/research/memory"
+    },
+    "summary": "Gives a VLA two memories that are trained into the model: short-term video memory through a video encoder and long-term language memory that the high-level policy writes alongside its subtask prediction.",
+    "harness": "Short-term: a ViT extended with causal temporal attention every 4th layer, six observations at a one-second stride in pre-training and up to 18 frames (54 s) in post-training. Long-term: the high-level policy predicts the next subtask and an updated, compressed language memory from the previous memory and current observations (training labels come from an off-the-shelf LLM). Built on pi0.6 (Gemma3-4B backbone, 860M action expert).",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "language"
+    ],
+    "loop": "async-dual",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "memory"
+    ],
+    "model_access": [
+      "post-trained"
+    ],
+    "models": [
+      "pi0.6",
+      "Gemma3-4B"
+    ],
+    "embodiment": [
+      "bimanual",
+      "mobile-manipulator"
+    ],
+    "eval": [
+      "real"
+    ],
+    "benchmarks": [],
+    "results": "Recipe setup and kitchen cleanup require memory for 'up to fifteen minutes'; the no-memory pi0.6 baseline gets 25% on the find-object drawer task and 50% on the coffee-scoop task (most MEM results are shown only in charts).",
+    "limitations": "Memory spans a single episode; extending it to weeks or months of deployment is left to future work.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2603.03596v2",
+    "notes": "Key data point for the harness/model boundary: memory is learned, not an external store. Ablations: removing either memory hurts long-horizon tasks, and 'naive' uncompressed language memory is significantly worse because of train-inference distribution shift. loop tag is a guess (the paper mentions real-time chunking for asynchronous inference but the high-level cadence was not seen)."
+  },
+  {
+    "name": "pi1",
+    "title": "π1: Action-native pre-training for long-horizon reasoning and dexterous control",
+    "authors": "Physical Intelligence",
+    "org": [
+      "Physical Intelligence"
+    ],
+    "date": "2026-12",
+    "venue": "company blog / technical paper",
+    "kind": "product",
+    "arxiv": null,
+    "links": {
+      "blog": "https://www.pi.website/blog/pi1"
+    },
+    "summary": "Physical Intelligence's December 2026 model; per secondary coverage it treats actions as a pre-training modality and performs multi-level reasoning (task-level subgoal selection and motion-level planning) with a written plan and text memory inside the model.",
+    "harness": "As reported second-hand: task-level reasoning checks progress and selects the next subgoal (example rate every 1-2 s), motion-level reasoning plans the next few seconds (about every 250 ms); the two levels run asynchronously and action generation uses the latest outputs. A value expert produces advantage estimates.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "language"
+    ],
+    "loop": "async-dual",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "memory",
+      "orchestration",
+      "timing"
+    ],
+    "model_access": [
+      "post-trained"
+    ],
+    "models": [
+      "pi1"
+    ],
+    "embodiment": [],
+    "eval": [
+      "real"
+    ],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "Per secondary coverage the company says multi-hour autonomy still needs continual learning, richer long-horizon memory and robust recovery.",
+    "relevance": 2,
+    "verified": false,
+    "source_url": "https://www.unite.ai/pi-1-puts-robot-actions-at-the-center-of-foundation-model-training/",
+    "notes": "NOT VERIFIED: pi.website returned HTTP 429 / a bot checkpoint, so neither the blog (pi.website/blog/pi1) nor the paper PDF was opened. Title, date (reported as December 16, 2026) and all claims come from a secondary article (unite.ai) and search snippets; the title is as given by a secondary source. Secondary sources report a 'physical task horizon' of 6 min 53 s for pi1 vs 39 s for pi0.7 and 8 s for pi0.5. Relevant as evidence that hierarchical reasoning and memory are moving into the model."
+  },
+  {
+    "name": "pi0.5",
+    "title": "$\\pi_{0.5}$: a Vision-Language-Action Model with Open-World Generalization",
+    "authors": "Physical Intelligence",
+    "org": [
+      "Physical Intelligence"
+    ],
+    "date": "2025-04",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2504.16054",
+    "links": {
+      "paper": "https://arxiv.org/abs/2504.16054"
+    },
+    "summary": "A VLA co-trained on heterogeneous data that performs hierarchical inference inside one model: it first predicts a text subtask and then the low-level action chunk conditioned on it.",
+    "harness": "Each step runs two stages with 'the same exact model for both high-level and low-level inference': predict a semantic subtask such as 'pick up the plate', then an action chunk via a flow-matching action expert (10 denoising steps, 50 Hz control). High-level inference 'still runs at a lower frequency than low-level action inference'.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "language",
+      "low-level"
+    ],
+    "loop": "async-dual",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "orchestration"
+    ],
+    "model_access": [
+      "post-trained"
+    ],
+    "models": [
+      "pi0.5",
+      "GPT-4 (baseline high-level)"
+    ],
+    "embodiment": [
+      "mobile-manipulator"
+    ],
+    "eval": [
+      "real"
+    ],
+    "benchmarks": [],
+    "results": "The full model with its own high-level inference 'outperforms even the human HL oracle baseline', while a zero-shot GPT-4 high-level policy 'attains the worst performance' (numbers only in Figure 13).",
+    "limitations": "High-level subtask inference 'is easily distracted' in some cases (e.g. repeatedly opening and closing a drawer); modest context and simple prompts.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2504.16054v1",
+    "notes": "Reference point for the hierarchy being trained into the model rather than provided by a harness. The 'implicit HL' ablation (subtask data in training but no run-time high-level inference) is second best, i.e. much of the benefit comes from training on subtask prediction."
+  },
+  {
+    "name": "GR00T N1",
+    "title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots",
+    "authors": "NVIDIA (Johan Bjorck et al.)",
+    "org": [
+      "NVIDIA"
+    ],
+    "date": "2025-03",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2503.14734",
+    "links": {
+      "paper": "https://arxiv.org/abs/2503.14734",
+      "code": "https://github.com/NVIDIA/Isaac-GR00T"
+    },
+    "summary": "Open humanoid foundation model with a dual-system VLA architecture: a VLM (System 2) interprets vision and language, and a diffusion transformer (System 1) generates motor actions; both are jointly trained end to end.",
+    "harness": "System 2 is the Eagle-2 VLM, which 'runs at 10Hz on an NVIDIA L40 GPU'; System 1 is a flow-matching DiT that 'generates closed-loop motor actions at a higher frequency (120Hz)'. The interface is cross-attention from the DiT to the VLM's vision-language token embeddings (taken from the 12th LLM layer). There is no language-level planner: the coupling is latent.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "other:latent VLM embeddings"
+    ],
+    "loop": "async-dual",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "timing",
+      "embodiment-abstraction"
+    ],
+    "model_access": [
+      "open-weights"
+    ],
+    "models": [
+      "Eagle-2",
+      "GR00T-N1-2B"
+    ],
+    "embodiment": [
+      "humanoid",
+      "bimanual"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [],
+    "results": "Sampling a chunk of 16 actions takes 63.9 ms on an L40 GPU (bf16); System 2 at 10 Hz and System 1 at 120 Hz.",
+    "limitations": "The paper 'focuses primarily on short-horizon tabletop manipulation tasks'; long-horizon loco-manipulation is left to future work.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2503.14734v2",
+    "notes": "An in-model dual system, not an agent harness; included as the reference dual-system design. Later versions per NVIDIA's developer page (https://developer.nvidia.com/isaac/gr00t/llm-info.md): N1.5 (May 2025), N1.6 (December 2025, Eagle 2.5 backbone), N1.7 (Cosmos-Reason2-2B backbone, 32-layer flow-matching 'Action Cascade' head; about 36 Hz on H100 and 10.7 Hz on Jetson AGX Thor with TensorRT). That page gives July 2026 for the Isaac GR00T 1.7 platform release while a search summary of NVIDIA's March 2026 announcement says N1.7 was in early access then."
+  },
+  {
+    "name": "Helix",
+    "title": "Helix: A Vision-Language-Action Model for Generalist Humanoid Control",
+    "authors": "Figure AI",
+    "org": [
+      "Figure AI"
+    ],
+    "date": "2025-02",
+    "venue": "Figure blog",
+    "kind": "product",
+    "arxiv": null,
+    "links": {
+      "blog": "https://www.figure.ai/news/helix"
+    },
+    "summary": "Figure's on-board dual-system VLA for humanoid upper-body control: a slow VLM (S2) conditions a fast visuomotor policy (S1) through a latent vector.",
+    "harness": "S2 is 'an onboard internet-pretrained VLM operating at 7-9 Hz' (7B parameters); S1 is an 80M-parameter transformer at 200 Hz. S2 'distills all semantic task-relevant information into a single continuous latent vector, passed to S1'. S2 runs as a background process writing its latest latent to shared memory while S1 keeps the 200 Hz loop; a temporal offset between S1 and S2 inputs is added in training to match the inference latency gap. Each system runs on its own embedded GPU.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "other:latent vector"
+    ],
+    "loop": "async-dual",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "timing"
+    ],
+    "model_access": [
+      "post-trained"
+    ],
+    "models": [
+      "Helix S2 (7B VLM)",
+      "Helix S1 (80M)"
+    ],
+    "embodiment": [
+      "humanoid",
+      "dexterous-hand",
+      "multi-robot"
+    ],
+    "eval": [
+      "real"
+    ],
+    "benchmarks": [],
+    "results": "S2 at 7-9 Hz and S1 at 200 Hz; about 500 hours of teleoperated data; one set of weights runs on two robots simultaneously.",
+    "limitations": "Company blog with demos only; no benchmark numbers, explicit memory or verification component.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://www.figure.ai/news/helix",
+    "notes": "Blog dated February 20, 2025. In-model dual system rather than an agent harness; the source of the 'System 1 / System 2' vocabulary reused by OpenHelix and others."
+  },
+  {
+    "name": "Helix 02",
+    "title": "Introducing Helix 02: Full-Body Autonomy",
+    "authors": "Figure AI",
+    "org": [
+      "Figure AI"
+    ],
+    "date": "2026-01",
+    "venue": "Figure blog",
+    "kind": "product",
+    "arxiv": null,
+    "links": {
+      "blog": "https://www.figure.ai/news/helix-02"
+    },
+    "summary": "Extends Helix to full-body autonomy with a third, learned whole-body layer: S2 (scene and language) -> S1 (200 Hz visuomotor policy over the whole body) -> S0 (1 kHz whole-body controller).",
+    "harness": "S2 produces a sequence of semantic latents; 'S1 remains a transformer conditioned on System 2 latents' and outputs full-body joint targets at 200 Hz from head and palm cameras, fingertip tactile sensors and proprioception; S0 is a 10M-parameter network at 1 kHz trained on over 1,000 hours of retargeted human motion in simulation.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "other:latent vector"
+    ],
+    "loop": "async-dual",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "timing"
+    ],
+    "model_access": [
+      "post-trained"
+    ],
+    "models": [
+      "Helix 02 (S2 / S1 / S0)"
+    ],
+    "embodiment": [
+      "humanoid",
+      "dexterous-hand"
+    ],
+    "eval": [
+      "real"
+    ],
+    "benchmarks": [],
+    "results": "A four-minute dishwasher unload/reload with 61 loco-manipulation actions, end to end with no resets and no human intervention.",
+    "limitations": "No explicit memory or recovery module is described (only 'implicit error recovery' and 'maintains task state across minutes of execution'); the S2 rate is not stated.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://www.figure.ai/news/helix-02",
+    "notes": "Blog dated January 27, 2026. Shows the industry trend of adding layers below the VLM (S0) rather than an agent above it."
+  },
+  {
+    "name": "Skild Brain",
+    "title": "Building the general-purpose robotic brain",
+    "authors": "Skild AI",
+    "org": [
+      "Skild AI"
+    ],
+    "date": "2025-07",
+    "venue": "Skild AI blog",
+    "kind": "product",
+    "arxiv": null,
+    "links": {
+      "blog": "https://skild.ai/blogs/building-the-general-purpose-robotic-brain"
+    },
+    "summary": "Skild's omni-bodied foundation model follows a hierarchical architecture: a low-frequency high-level manipulation and navigation policy feeding a high-frequency low-level action policy.",
+    "harness": "The high-level policy supplies commands to a low-level policy that 'translates high level commands into precise joint angles and motor torques'. No rates, interface format, memory or verification components are given. The post argues against building on a VLM with little robot data, saying such models lack 'grounded actionable information'.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "other:unspecified high-level commands"
+    ],
+    "loop": "async-dual",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "embodiment-abstraction"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [
+      "Skild Brain"
+    ],
+    "embodiment": [
+      "quadruped",
+      "humanoid",
+      "arm",
+      "mobile-manipulator"
+    ],
+    "eval": [
+      "real"
+    ],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "No technical detail on the interface or timing; no LLM/VLM agent in the described stack.",
+    "relevance": 1,
+    "verified": true,
+    "source_url": "https://skild.ai/blogs/building-the-general-purpose-robotic-brain",
+    "notes": "Blog dated 29 July 2025. Peripheral: a learned two-level policy stack, explicitly not an LLM harness."
+  },
+  {
+    "name": "RoboOS",
+    "title": "RoboOS: A Hierarchical Embodied Framework for Cross-Embodiment and Multi-Agent Collaboration",
+    "authors": "Huajie Tan et al.",
+    "org": [
+      "Peking University",
+      "Beijing Academy of Artificial Intelligence (BAAI)"
+    ],
+    "date": "2025-05",
+    "venue": "arXiv",
+    "kind": "framework",
+    "arxiv": "2505.03673",
+    "links": {
+      "paper": "https://arxiv.org/abs/2505.03673",
+      "code": "https://github.com/FlagOpen/RoboOS"
+    },
+    "summary": "Open-source brain-cerebellum framework: an embodied brain MLLM (RoboBrain) plans and schedules across robots, a plug-and-play Cerebellum Skill Library executes, and a Real-Time Shared Memory synchronizes multi-agent state.",
+    "harness": "The cloud brain (RoboBrain-1.5-OS, built on Qwen2.5-VL-7B) produces a subtask DAG; each subtask gets a Robotic Agent that selects tools from the skill library using prior feedback, tool-calling history and partial spatial memory. The library holds expert tools and VLA-based tools (OpenVLA, RDT-1B, Octo, pi0) plus navigation tools. Shared memory has spatial (scene graph), temporal (task history, feedback, tool-calling logs) and robotic (joint states, battery) parts.",
+    "paradigm": [
+      "VLA-harness",
+      "Infra"
+    ],
+    "action_interface": [
+      "skill-call",
+      "tool-call"
+    ],
+    "loop": "replan",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "orchestration",
+      "memory",
+      "embodiment-abstraction",
+      "extensibility"
+    ],
+    "model_access": [
+      "open-weights",
+      "post-trained"
+    ],
+    "models": [
+      "RoboBrain-1.5-OS (Qwen2.5-VL-7B)",
+      "OpenVLA",
+      "RDT-1B",
+      "Octo",
+      "pi0"
+    ],
+    "embodiment": [
+      "multi-robot",
+      "humanoid",
+      "bimanual",
+      "mobile-manipulator"
+    ],
+    "eval": [
+      "real"
+    ],
+    "benchmarks": [],
+    "results": "Multi-robot planning average 81.74 for RoboBrain-1.5-OS vs 53.60 for Qwen2.5-VL-7B and 76.21 for DeepSeek-V3-685B.",
+    "limitations": "Only restaurant, household and supermarket scenes and two-to-three-robot collaborations were demonstrated; no formal skill-call schema is specified.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2505.03673v2",
+    "notes": "Overlaps with the middleware/infrastructure lane. No end-to-end task success rates were found in the part read. No 'RoboOS-NeXT' or 'RoboBrain-X' was found in search."
+  },
+  {
+    "name": "RoboBrain 2.5",
+    "title": "RoboBrain 2.5: Depth in Sight, Time in Mind",
+    "authors": "Huajie Tan et al.",
+    "org": [],
+    "date": "2026-01",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2601.14352",
+    "links": {
+      "paper": "https://arxiv.org/abs/2601.14352",
+      "project": "https://superrobobrain.github.io"
+    },
+    "summary": "Embodied 'brain' foundation model that adds precise 3D spatial reasoning (manipulation traces as ordered keypoint sequences) and dense temporal value estimation (step-aware progress prediction) to RoboBrain 2.0.",
+    "harness": "Not a harness itself but a brain model for one: it outputs depth-aware 3D keypoint traces for downstream controllers and dense progress / execution-state estimates across viewpoints that can serve as feedback signals (a learned critic) for a brain-cerebellum stack such as RoboOS.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "spatial",
+      "language"
+    ],
+    "loop": "replan",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "verification",
+      "perception-tools"
+    ],
+    "model_access": [
+      "open-weights",
+      "post-trained"
+    ],
+    "models": [
+      "RoboBrain 2.5"
+    ],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "Technical report on the reasoning model; no closed-loop agent evaluation was seen in the abstract.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2601.14352",
+    "notes": "Verified from the arXiv abstract page only. Predecessors: RoboBrain (arXiv 2502.21257) and RoboBrain 2.0 Technical Report (arXiv 2507.02029, BAAI RoboBrain Team), both id/title-checked via the arXiv API."
+  },
+  {
+    "name": "Cosmos-Reason1",
+    "title": "Cosmos-Reason1: From Physical Common Sense To Embodied Reasoning",
+    "authors": "NVIDIA (Alisson Azzolini et al.)",
+    "org": [
+      "NVIDIA"
+    ],
+    "date": "2025-03",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2503.15558",
+    "links": {
+      "paper": "https://arxiv.org/abs/2503.15558",
+      "code": "https://github.com/nvidia-cosmos/cosmos-reason1"
+    },
+    "summary": "Physical-AI reasoning VLMs (Cosmos-Reason1-7B and -56B) that produce embodied decisions such as the next-step action in natural language through long chain-of-thought, trained with Physical AI SFT and RL.",
+    "harness": "A candidate System 2 / planner / critic model rather than a harness: it emits next-step decisions in natural language for a downstream policy. Its successor Cosmos-Reason2-2B is the VLM backbone of GR00T N1.7 according to NVIDIA's developer page, i.e. the reasoner was absorbed into the dual-system model.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "language"
+    ],
+    "loop": "replan",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "orchestration",
+      "verification"
+    ],
+    "model_access": [
+      "open-weights",
+      "post-trained"
+    ],
+    "models": [
+      "Cosmos-Reason1-7B",
+      "Cosmos-Reason1-56B"
+    ],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "Evaluated on reasoning benchmarks built from the paper's ontologies, not as a closed-loop robot agent.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2503.15558",
+    "notes": "Verified from the arXiv abstract page. No NVIDIA source was found describing Cosmos Reason as an external planner that calls GR00T N1.x; the agentic pattern appears instead in the GR00T 2 whitepaper."
+  },
+  {
+    "name": "MemER",
+    "title": "MemER: Scaling Up Memory for Robot Control via Experience Retrieval",
+    "authors": "Ajay Sridhar et al.",
+    "org": [
+      "Stanford University"
+    ],
+    "date": "2025-10",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2510.20328",
+    "links": {
+      "paper": "https://arxiv.org/abs/2510.20328",
+      "project": "https://jen-pan.github.io/memer/"
+    },
+    "summary": "Hierarchical policy in which the high-level VLM is trained to select and track task-relevant keyframes from its experience and uses them, with recent frames, to generate text instructions for a low-level VLA.",
+    "harness": "High level: fine-tuned Qwen2.5-VL-7B-Instruct that sees the last 8 frames per camera, the task instruction and up to 8 previously selected keyframes, and outputs the current subtask plus candidate keyframes (merged by 1D clustering). Low level: pi0.5 fine-tuned from the DROID checkpoint. The high level runs at roughly 1 Hz and the low level at roughly 2 Hz, asynchronously.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "language"
+    ],
+    "loop": "async-dual",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "memory",
+      "orchestration"
+    ],
+    "model_access": [
+      "open-weights",
+      "post-trained"
+    ],
+    "models": [
+      "Qwen2.5-VL-7B-Instruct",
+      "pi0.5",
+      "GPT-5 (baseline)",
+      "Gemini Robotics-ER 1.5 (baseline)"
+    ],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "real"
+    ],
+    "benchmarks": [],
+    "results": "Counting Scoops, wrong scoops over 20 trials: MemER 1 vs 61 (no history), 26 (short history), 12 (long history); offline high-level trajectory accuracy on Object Search 0.80 (MemER) vs 0.15 (GPT-5) vs 0.21 (Gemini Robotics-ER 1.5).",
+    "limitations": "No mechanism to discard keyframes as they accumulate; memory is visual only; single embodiment.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2510.20328v1",
+    "notes": "Evidence that memory matters and that latency rules out API models in a tight hierarchy: GPT-5 / Gemini Robotics-ER API latency was 10-15 seconds, 'which caused complete failures in closed-loop deployment'. The Long History baseline is on average 34% worse than MemER. Reused as a baseline by SERA (RoboMME)."
+  },
+  {
+    "name": "Agentic Robot",
+    "title": "Agentic Robot: A Brain-Inspired Framework for Vision-Language-Action Models in Embodied Agents",
+    "authors": "Zhejian Yang et al.",
+    "org": [],
+    "date": "2025-05",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2505.23450",
+    "links": {
+      "paper": "https://arxiv.org/abs/2505.23450",
+      "project": "https://agentic-robot.github.io"
+    },
+    "summary": "Coordinates a large reasoning model, a VLA executor and a temporal verifier through a Standardized Action Procedure (SAP), a protocol for planning, execution and verification phases.",
+    "harness": "A large reasoning model decomposes the instruction into subgoals; a VLA executor produces continuous control from real-time visual input; a temporal verifier assesses subgoal completion to allow autonomous progression and error recovery.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "language"
+    ],
+    "loop": "replan",
+    "improvement": [
+      "in-context"
+    ],
+    "subsystems": [
+      "orchestration",
+      "verification"
+    ],
+    "model_access": [],
+    "models": [],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [
+      "LIBERO"
+    ],
+    "results": "LIBERO average success rate 79.6%, outperforming SpatialVLA by 6.1% and OpenVLA by 7.4% on long-horizon tasks.",
+    "limitations": "Simulation only (LIBERO); only the abstract was read.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2505.23450",
+    "notes": "Verified from the arXiv abstract page only (model names not recorded). An early planner / executor / verifier triad around a VLA."
+  },
+  {
+    "name": "VLA^2",
+    "title": "VLA^2: Empowering Vision-Language-Action Models with an Agentic Framework for Unseen Concept Manipulation",
+    "authors": "Han Zhao et al.",
+    "org": [],
+    "date": "2025-10",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2510.14902",
+    "links": {
+      "paper": "https://arxiv.org/abs/2510.14902",
+      "project": "https://vla-2.github.io"
+    },
+    "summary": "Agentic framework around OpenVLA that uses external modules such as web retrieval and object detection to supply visual and textual knowledge about out-of-distribution object concepts to the VLA.",
+    "harness": "OpenVLA is the execution backbone; agent modules retrieve web knowledge about unseen objects and run detection, then pass visual and textual information about the target to the VLA so that it can act on concepts outside its training data.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "language"
+    ],
+    "loop": "replan",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "perception-tools",
+      "orchestration"
+    ],
+    "model_access": [
+      "open-weights"
+    ],
+    "models": [
+      "OpenVLA"
+    ],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [
+      "LIBERO (custom unseen-concept variants)"
+    ],
+    "results": "44.2% improvement in success rate over standalone OpenVLA on the hard-level benchmark and an average improvement of 20.2% in all customized environments.",
+    "limitations": "Evaluated only in customized LIBERO simulation; only the abstract was read.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2510.14902",
+    "notes": "Verified from the arXiv abstract page only; the loop tag is uncertain (the abstract does not say whether the modules run once before execution or repeatedly). Example of the 'agent prepares the VLA's inputs' pattern later used by RoboHarness."
+  },
+  {
+    "name": "RoboChemist",
+    "title": "RoboChemist: Long-Horizon and Safety-Compliant Robotic Chemical Experimentation",
+    "authors": "Zongzheng Zhang et al.",
+    "org": [],
+    "date": "2025-09",
+    "venue": "CoRL 2025",
+    "kind": "method",
+    "arxiv": "2509.08820",
+    "links": {
+      "paper": "https://arxiv.org/abs/2509.08820"
+    },
+    "summary": "Dual-loop framework that integrates a VLM with VLA models for chemistry lab protocols; the VLM acts as planner, visual-prompt generator for the VLA, and monitor of success and regulatory compliance.",
+    "harness": "The VLM (1) decomposes tasks into primitive actions, (2) generates image-based visual targets that a VLA interface accepts for goal-conditioned control, and (3) monitors task success and compliance with experimental norms, closing an outer loop around the VLA.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "language",
+      "spatial"
+    ],
+    "loop": "replan",
+    "improvement": [
+      "in-context"
+    ],
+    "subsystems": [
+      "orchestration",
+      "verification",
+      "safety",
+      "perception-tools"
+    ],
+    "model_access": [],
+    "models": [],
+    "embodiment": [],
+    "eval": [
+      "real"
+    ],
+    "benchmarks": [],
+    "results": "23.57% higher average success rate and a 0.298 average increase in compliance rate over state-of-the-art VLA baselines.",
+    "limitations": "Domain-specific (chemistry labware); only the abstract was read.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2509.08820",
+    "notes": "Verified from the arXiv abstract page only. One of the few systems where the VLM monitor checks norm compliance, not just success."
+  },
+  {
+    "name": "Being-0",
+    "title": "Being-0: A Humanoid Robotic Agent with Vision-Language Models and Modular Skills",
+    "authors": "Haoqi Yuan et al.",
+    "org": [],
+    "date": "2025-03",
+    "venue": "arXiv",
+    "kind": "framework",
+    "arxiv": "2503.12533",
+    "links": {
+      "paper": "https://arxiv.org/abs/2503.12533",
+      "project": "https://beingbeyond.github.io/Being-0"
+    },
+    "summary": "Hierarchical agent framework for a full-sized humanoid: a foundation model for planning and reasoning, a modular skill library for locomotion and dexterous manipulation, and a lightweight on-board VLM 'Connector' that bridges them.",
+    "harness": "The cloud foundation model handles instruction understanding, task planning and reasoning. The Connector (a lightweight VLM on on-board compute) translates language plans into actionable skill commands and coordinates locomotion and manipulation; the skill library provides the learned low-level skills. All components except the foundation model run on low-cost on-board devices.",
+    "paradigm": [
+      "VLA-harness",
+      "LLM-planner"
+    ],
+    "action_interface": [
+      "skill-call",
+      "language"
+    ],
+    "loop": "replan",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "orchestration",
+      "timing"
+    ],
+    "model_access": [
+      "closed-api",
+      "post-trained"
+    ],
+    "models": [],
+    "embodiment": [
+      "humanoid",
+      "dexterous-hand"
+    ],
+    "eval": [
+      "real"
+    ],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "No quantitative result in the abstract; the motivation is that directly combining FM and skills is not robust because of compounding errors and module latency.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2503.12533",
+    "notes": "Verified from the arXiv abstract page only; model_access is inferred (cloud FM + trained Connector) and the loop tag is uncertain. An early three-tier design (slow FM / mid-rate VLM / skills) that anticipates HiMe and Critic in the Loop."
+  },
+  {
+    "name": "Robix",
+    "title": "Robix: A Unified Model for Robot Interaction, Reasoning and Planning",
+    "authors": "Huang Fang et al.",
+    "org": [],
+    "date": "2025-09",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2509.01106",
+    "links": {
+      "paper": "https://arxiv.org/abs/2509.01106"
+    },
+    "summary": "A single vision-language model that serves as the high-level cognitive layer of a hierarchical robot system, generating atomic commands for the low-level controller and verbal responses for the user, with interruption handling.",
+    "harness": "Robix emits atomic commands to a low-level controller and speech to the human within one reasoning-action sequence, using chain-of-thought; it is trained in three stages (continued pretraining, supervised finetuning, reinforcement learning for reasoning-action consistency).",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "language"
+    ],
+    "loop": "replan",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "orchestration",
+      "human-in-loop"
+    ],
+    "model_access": [
+      "post-trained"
+    ],
+    "models": [
+      "Robix",
+      "GPT-4o (baseline)",
+      "Gemini 2.5 Pro (baseline)"
+    ],
+    "embodiment": [],
+    "eval": [
+      "real"
+    ],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "No numbers in the abstract; the high-level model is purpose-trained, so this is the 'train the System 2' route rather than a harness around a general model.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2509.01106",
+    "notes": "Verified from the arXiv abstract page only. Same role as Hi Robot's high-level policy; the abstract claims it outperforms GPT-4o and Gemini 2.5 Pro in interactive task execution."
+  },
+  {
+    "name": "Cortex",
+    "title": "Cortex: A Bidirectionally Aligned Embodied Agent Framework for Long-horizon Manipulation",
+    "authors": "Jiaqi Peng et al.",
+    "org": [],
+    "date": "2026-07",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2607.05377",
+    "links": {
+      "paper": "https://arxiv.org/abs/2607.05377",
+      "project": "https://steinate.github.io/cortex.github.io/"
+    },
+    "summary": "Aligns a high-level VLM and a low-level VLA on subtask executability through a planning interface with 32 standardized skill primitives, and uses the pipeline to annotate large video corpora.",
+    "harness": "The high-level VLM passes executable subtask plans expressed with 32 skill primitives to a low-level VLA; the same primitive vocabulary is used to annotate over 4k hours of open-source video and generate 30 hours of simulation data so that both levels are trained on a shared interface.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "skill-call",
+      "language"
+    ],
+    "loop": "replan",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "orchestration",
+      "data-flywheel"
+    ],
+    "model_access": [
+      "post-trained"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [
+      "LIBERO-Long",
+      "RoboTwin"
+    ],
+    "results": "Gains over monolithic baselines of 3.1% on Libero-long and 4.1% on RoboTwin.",
+    "limitations": "Modest benchmark gains; both levels are trained, so it is a co-trained hierarchy rather than a harness over a frozen policy; only the abstract page was read.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2607.05377",
+    "notes": "Verified from the arXiv abstract page only. The abstract also claims zero-shot handling of unseen real-world multi-stage chemistry experiments when the generalist VLM is paired with a fine-tuned VLA."
+  },
+  {
+    "name": "HELM",
+    "title": "HELM: Harness-Enhanced Long-horizon Memory for Vision-Language-Action Manipulation",
+    "authors": "Zijian Zeng et al.",
+    "org": [
+      "Tsinghua University",
+      "Alibaba Group",
+      "Bengbu University"
+    ],
+    "date": "2026-04",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2604.18791",
+    "links": {
+      "paper": "https://arxiv.org/abs/2604.18791"
+    },
+    "summary": "Argues that long-horizon VLA failures come from three execution-loop gaps (memory, verification, recovery) that longer context does not fix, and wraps a frozen VLA with an episodic memory, a learned pre-execution state verifier and a rollback controller.",
+    "harness": "Episodic Memory Module: CLIP ViT-B/32 keyframe store with top-3 retrieval, written on subgoal completion, detected failure and every 20 steps. State Verifier: a 3-layer MLP predicting failure within 5 steps from (observation, action, subgoal) before execution (proceed if p_fail <= 0.65). Harness Controller: subgoal stack, learned completion detector, rollback to the latest memory checkpoint with up to 3 recovery attempts. Loop: retrieve -> propose -> verify -> execute-or-recover. No separate LLM/VLM agent is in the loop.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "language"
+    ],
+    "loop": "replan",
+    "improvement": [
+      "in-context"
+    ],
+    "subsystems": [
+      "memory",
+      "verification",
+      "orchestration"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [
+      "OpenVLA-7B",
+      "Octo-Base",
+      "CLIP ViT-B/32"
+    ],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [
+      "LIBERO-LONG",
+      "CALVIN",
+      "LIBERO-Recovery"
+    ],
+    "results": "LIBERO-LONG task success 58.4% (OpenVLA) -> 81.5% (HELM); extending OpenVLA's history to H=32 gives 63.8%; recovery success rate 12.3% -> 54.2%; CALVIN average chain length 3.02 -> 3.58.",
+    "limitations": "The verifier needs about 50K rollout steps per environment; rollback assumes reversible actions; all experiments are simulated.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2604.18791v1",
+    "notes": "Uses the word 'harness' but contains no general LLM/VLM agent (the controller is learned / rule-based and the VLA itself is prompted to decompose the task), hence relevance 2. Reported overhead is about 12 ms per step (about 15%) on an A100."
+  },
+  {
+    "name": "RoboMonkey",
+    "title": "RoboMonkey: Scaling Test-Time Sampling and Verification for Vision-Language-Action Models",
+    "authors": "Jacky Kwok et al.",
+    "org": [],
+    "date": "2025-06",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2506.17811",
+    "links": {
+      "paper": "https://arxiv.org/abs/2506.17811"
+    },
+    "summary": "Test-time scaling for VLAs through sampling and verification: sample a few actions, expand them into a proposal distribution, and let a trained VLM-based verifier select the action to execute.",
+    "harness": "At deployment the framework samples a small set of actions from a VLA, applies Gaussian perturbation and majority voting to construct an action proposal distribution, and uses a VLM-based action verifier (trained on synthetic data) to pick the best action at each step.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "other:selection among sampled low-level actions"
+    ],
+    "loop": "realtime",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "verification"
+    ],
+    "model_access": [
+      "post-trained"
+    ],
+    "models": [],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [],
+    "results": "25% absolute improvement on out-of-distribution tasks and 9% on in-distribution tasks when pairing existing VLAs with RoboMonkey.",
+    "limitations": "Requires training a dedicated verifier; extra sampling and verification compute at every control step.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2506.17811",
+    "notes": "Verified from the arXiv abstract page. Canonical 'VLM as per-step action verifier' reference; the loop tag reflects that the verifier sits inside the control loop."
+  },
+  {
+    "name": "V-GPS",
+    "title": "Steering Your Generalists: Improving Robotic Foundation Models via Value Guidance",
+    "authors": "Mitsuhiko Nakamoto et al.",
+    "org": [],
+    "date": "2024-10",
+    "venue": "CoRL 2024",
+    "kind": "method",
+    "arxiv": "2410.13816",
+    "links": {
+      "paper": "https://arxiv.org/abs/2410.13816",
+      "project": "https://nakamotoo.github.io/V-GPS"
+    },
+    "summary": "Value-Guided Policy Steering: improves generalist robot policies at deployment time by re-ranking their sampled actions with a value function learned via offline RL, without fine-tuning or accessing policy weights.",
+    "harness": "Sample several actions from a black-box generalist policy, score them with an offline-RL value function, and execute the best one; the same value function is reused across different policies.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "other:selection among sampled low-level actions"
+    ],
+    "loop": "realtime",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "verification"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [],
+    "results": "The same value function improves five different state-of-the-art policies across a total of 12 tasks.",
+    "limitations": "A critic for action ranking only; no language-level reasoning or recovery.",
+    "relevance": 1,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2410.13816",
+    "notes": "Verified from the arXiv abstract page. Precursor of value-function / world-model based test-time action selection (RoboMonkey, DREAMSTEER, EmbodiedSkills)."
+  },
+  {
+    "name": "FOREWARN",
+    "title": "From Foresight to Forethought: VLM-In-the-Loop Policy Steering via Latent Alignment",
+    "authors": "Yilin Wu et al.",
+    "org": [],
+    "date": "2025-02",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2502.01828",
+    "links": {
+      "paper": "https://arxiv.org/abs/2502.01828",
+      "project": "https://yilin-wu98.github.io/forewarn/"
+    },
+    "summary": "Uses a VLM as an open-vocabulary verifier for run-time policy steering by decoupling foresight (a latent world model imagines outcomes of candidate action plans) from forethought (a VLM aligned to those latents evaluates them in language).",
+    "harness": "A generative policy proposes diverse low-level action plans; a latent world model predicts future latent states for each; a VLM aligned with these latents reasons about the consequences in natural language and filters the plans.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "other:selection among sampled action plans"
+    ],
+    "loop": "replan",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "verification",
+      "world-model"
+    ],
+    "model_access": [
+      "post-trained"
+    ],
+    "models": [],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "real"
+    ],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "No headline number in the abstract; the VLM must be aligned to the world model's latent space.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2502.01828",
+    "notes": "Verified from the arXiv abstract page. Canonical 'world model + VLM critic before execution' design; cited as such by tau0-VLA and DREAM-Chunk related work."
+  },
+  {
+    "name": "DREAMSTEER",
+    "title": "DREAMSTEER: Latent World Models Can Steer VLA Policies During Deployment Without Any Finetuning",
+    "authors": "Hanchen Cui et al.",
+    "org": [],
+    "date": "2026-07",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2607.02865",
+    "links": {
+      "paper": "https://arxiv.org/abs/2607.02865"
+    },
+    "summary": "Deployment-time steering of a pretrained VLA without parameter changes: candidate action chunks are imagined with an action-conditioned latent world model and ranked by a language-conditioned value model.",
+    "harness": "Candidates come from the VLA policy and from predefined motion primitives; the latent world model rolls each out and the value model ranks the imagined trajectories before one is executed.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "other:selection among sampled action chunks"
+    ],
+    "loop": "realtime",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "world-model",
+      "verification"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "real"
+    ],
+    "benchmarks": [],
+    "results": "Across four real-world manipulation benchmarks with unseen objects, task success rises from 23.75% to 66.25% and instruction-following accuracy from 38.75% to 56.25% over the base VLA.",
+    "limitations": "The scorer is a learned value model rather than a general VLM; only the abstract was read.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2607.02865",
+    "notes": "Verified from the arXiv abstract page. A harness component (rehearsal before execution) with no agent in it."
+  },
+  {
+    "name": "EmbodiedSkills",
+    "title": "EmbodiedSkills: World Action Model-augmented Cascaded Skills for Vision-Language-Action Agent",
+    "authors": "Wei Wang et al.",
+    "org": [
+      "Zhejiang University",
+      "DEEP Robotics",
+      "Nanjing University of Aeronautics and Astronautics",
+      "Universal Ubiquitous AI"
+    ],
+    "date": "2026-09",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2609.01281",
+    "links": {
+      "paper": "https://arxiv.org/abs/2609.01281"
+    },
+    "summary": "Skill-structured framework that augments a frozen VLA policy with an ensemble of world action models for consequence-aware action selection (Observe, Propose, Predict, Select, Execute).",
+    "harness": "At each decision point the frozen policy supplies five candidates; three WAMs (frozen V-JEPA 2 and MiniLM encoders) predict a latent consequence and outcome score for each; scores are aggregated with a disagreement penalty and a learned comparator; the chosen chunk or primitive is executed. Selection is a fixed rule plus a small learned head, not an LLM/VLM agent.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "other:selection among candidate action chunks"
+    ],
+    "loop": "realtime",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "world-model",
+      "verification"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [
+      "pi0.5",
+      "CLIPort",
+      "FLOWER",
+      "V-JEPA 2",
+      "MiniLM"
+    ],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [
+      "MetaWorld MT50",
+      "CLIPort",
+      "CALVIN"
+    ],
+    "results": "MetaWorld MT50 with frozen pi0.5: 76.28% -> 78.64%; CLIPort 33.94% -> 36.83%; CALVIN SR5 77.10% -> 77.90%; the decision module takes 11.33 ms on an A100-80GB.",
+    "limitations": "Small gains (the MT50 bootstrap interval spans zero); simulation only; no general LLM/VLM in the loop.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2609.01281v2",
+    "notes": "A search snippet described this arXiv id as 'A Unified Framework for Orchestrating, Training, and Deploying VLA Agents' with skill selection, bounded VLA execution and post-action verification; the v2 page that was actually read has a different title and describes WAM-based candidate selection instead. Treat the 'agent' framing with caution."
+  },
+  {
+    "name": "Sentinel",
+    "title": "Unpacking Failure Modes of Generative Policies: Runtime Monitoring of Consistency and Progress",
+    "authors": "Christopher Agia et al.",
+    "org": [],
+    "date": "2024-10",
+    "venue": "CoRL 2024",
+    "kind": "method",
+    "arxiv": "2410.04640",
+    "links": {
+      "paper": "https://arxiv.org/abs/2410.04640",
+      "project": "https://sites.google.com/stanford.edu/sentinel"
+    },
+    "summary": "Runtime monitoring framework that splits failure detection into erratic failures, caught with statistical measures of temporal action consistency, and task-progression failures, caught by a VLM.",
+    "harness": "A cheap temporal-consistency statistic over the generative policy's action distributions runs continuously, while VLMs are used only for the less time-sensitive check of whether the policy is confidently doing something that does not solve the task.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "other:failure flag"
+    ],
+    "loop": "async-dual",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "verification",
+      "timing"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [],
+    "embodiment": [
+      "mobile-manipulator"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [],
+    "results": "Detects 18% more failures than using either of the two detectors alone.",
+    "limitations": "Detection only; what happens after a detected failure is out of scope.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2410.04640",
+    "notes": "Verified from the arXiv abstract page. Canonical statement of the 'fast statistical monitor + slow VLM monitor' split that later systems (Critic in the Loop, HiMe) turn into control authority."
+  },
+  {
+    "name": "SAFE",
+    "title": "SAFE: Multitask Failure Detection for Vision-Language-Action Models",
+    "authors": "Qiao Gu et al.",
+    "org": [],
+    "date": "2025-06",
+    "venue": "NeurIPS 2025",
+    "kind": "method",
+    "arxiv": "2506.09937",
+    "links": {
+      "paper": "https://arxiv.org/abs/2506.09937",
+      "project": "https://vla-safe.github.io/"
+    },
+    "summary": "Failure detector for generalist VLAs that learns from the VLA's internal features and predicts a single scalar likelihood of task failure, evaluated on unseen tasks.",
+    "harness": "A small head on VLA internal features outputs a failure score, calibrated with conformal prediction, to give a timely alert 'such that the robot can stop, backtrack, or ask for help'.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "other:failure score"
+    ],
+    "loop": "realtime",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "verification"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [
+      "OpenVLA",
+      "pi0",
+      "pi0-FAST"
+    ],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "Detection only; needs access to policy internals and both successful and failed rollouts for training.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2506.09937",
+    "notes": "Verified from the arXiv abstract page (claims state-of-the-art failure detection and the best accuracy / detection-time trade-off; no single headline number)."
+  },
+  {
+    "name": "FAIL-Detect",
+    "title": "Can We Detect Failures Without Failure Data? Uncertainty-Aware Runtime Failure Detection for Imitation Learning Policies",
+    "authors": "Chen Xu et al.",
+    "org": [],
+    "date": "2025-03",
+    "venue": "RSS 2025",
+    "kind": "method",
+    "arxiv": "2503.08558",
+    "links": {
+      "paper": "https://arxiv.org/abs/2503.08558"
+    },
+    "summary": "Two-stage runtime failure detection trained on successful data only: distill policy inputs/outputs into scalar signals that correlate with failure, then threshold them with conformal prediction.",
+    "harness": "Frames failure detection as sequential out-of-distribution detection; learned scalar signals (notably a flow-based density estimator) are monitored during policy inference with statistically calibrated thresholds.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "other:failure flag"
+    ],
+    "loop": "realtime",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "verification"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "Detection only; evaluated on diffusion / flow imitation policies rather than agent stacks.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2503.08558",
+    "notes": "Verified from the arXiv abstract page. Canonical 'no failure data' monitor."
+  },
+  {
+    "name": "Hide-and-Seek",
+    "title": "Hide-and-Seek in Trajectories: Discovering Failure Signals for VLA Runtime Monitoring",
+    "authors": "Seongheon Park et al.",
+    "org": [],
+    "date": "2026-05",
+    "venue": "NeurIPS 2026",
+    "kind": "method",
+    "arxiv": "2605.30834",
+    "links": {
+      "paper": "https://arxiv.org/abs/2605.30834"
+    },
+    "summary": "Formulates VLA failure detection as coarsely supervised learning: contrastive objectives localize failure-indicative actions from trajectory-level labels alone, without action resampling or external models.",
+    "harness": "A lightweight learned detector runs alongside the VLA and outputs temporally structured failure signals, calibrated with conformal prediction for an accuracy-timeliness trade-off.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "other:failure score"
+    ],
+    "loop": "realtime",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "verification"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [
+      "OpenVLA",
+      "pi0",
+      "pi0.5"
+    ],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [
+      "LIBERO",
+      "VLABench"
+    ],
+    "results": null,
+    "limitations": "Detection only; no recovery policy.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2605.30834",
+    "notes": "Verified from the arXiv abstract page. A search snippet of the paper's HTML says it outperforms a VLM-based runtime monitor by +13.1% in accuracy while operating at over 2,000x higher speed (not checked on the page), which is the main argument against using a big VLM as the per-step monitor."
+  },
+  {
+    "name": "AHA",
+    "title": "AHA: A Vision-Language-Model for Detecting and Reasoning Over Failures in Robotic Manipulation",
+    "authors": "Jiafei Duan et al.",
+    "org": [],
+    "date": "2024-10",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2410.00371",
+    "links": {
+      "paper": "https://arxiv.org/abs/2410.00371"
+    },
+    "summary": "An open-source VLM fine-tuned to detect manipulation failures and explain them in natural language, trained on failures procedurally generated by perturbing successful simulated demonstrations (FailGen).",
+    "harness": "Used as a plug-in critic: its failure feedback is integrated into three LLM/VLM manipulation frameworks (reward design for RL, task and motion planning, zero-shot trajectory generation) to refine rewards, plans and sub-task verification.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "language"
+    ],
+    "loop": "replan",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "verification"
+    ],
+    "model_access": [
+      "open-weights",
+      "post-trained"
+    ],
+    "models": [
+      "AHA",
+      "GPT-4o (baseline)"
+    ],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [],
+    "results": "Surpasses the second-best model (GPT-4o in-context learning) by 10.3% and boosts task success rates by an average of 21.4% across three manipulation frameworks compared to GPT-4 models.",
+    "limitations": "A failure-reasoning model, not a closed-loop system on its own.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2410.00371",
+    "notes": "Verified from the arXiv abstract page. Canonical fine-tuned VLM failure critic."
+  },
+  {
+    "name": "Code-as-Monitor",
+    "title": "Code-as-Monitor: Constraint-aware Visual Programming for Reactive and Proactive Robotic Failure Detection",
+    "authors": "Enshen Zhou et al.",
+    "org": [],
+    "date": "2024-12",
+    "venue": "CVPR 2025",
+    "kind": "method",
+    "arxiv": "2412.04455",
+    "links": {
+      "paper": "https://arxiv.org/abs/2412.04455"
+    },
+    "summary": "Uses a VLM to write monitoring code: reactive and proactive failure detection are both cast as spatio-temporal constraint satisfaction problems evaluated by VLM-generated code in real time.",
+    "harness": "The VLM generates code over 'constraint elements' (compact geometric abstractions of task-relevant entities, tracked visually); the code runs as a real-time monitor and can be attached to open-loop control policies to form closed-loop systems.",
+    "paradigm": [
+      "VLA-harness",
+      "CaP"
+    ],
+    "action_interface": [
+      "code"
+    ],
+    "loop": "realtime",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "verification",
+      "perception-tools"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [],
+    "results": "28.7% higher success rate and 31.8% lower execution time under severe disturbances compared to baselines across three simulators and a real-world setting.",
+    "limitations": "Monitors geometric constraints; semantic failures that are not expressible as such constraints are out of scope.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2412.04455",
+    "notes": "Verified from the arXiv abstract page. Shows how to keep the VLM out of the fast loop: it writes the monitor once and code runs it."
+  },
+  {
+    "name": "MemoryVLA",
+    "title": "MemoryVLA: Perceptual-Cognitive Memory in Vision-Language-Action Models for Robotic Manipulation",
+    "authors": "Hao Shi et al.",
+    "org": [],
+    "date": "2025-08",
+    "venue": "ICLR 2026",
+    "kind": "method",
+    "arxiv": "2508.19236",
+    "links": {
+      "paper": "https://arxiv.org/abs/2508.19236",
+      "project": "https://shihao1895.github.io/MemoryVLA"
+    },
+    "summary": "A Cognition-Memory-Action VLA with a learned Perceptual-Cognitive Memory Bank: working-memory tokens retrieve and fuse entries from the bank, which is updated by merging redundancies, and condition a diffusion action expert.",
+    "harness": "Memory is inside the policy: a pretrained VLM encodes observations into perceptual and cognitive tokens (working memory); the memory bank stores low-level details and high-level semantics; retrieval, fusion and consolidation are learned modules feeding a memory-conditioned action expert. There is no external agent.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "low-level"
+    ],
+    "loop": "realtime",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "memory"
+    ],
+    "model_access": [
+      "post-trained"
+    ],
+    "models": [
+      "MemoryVLA",
+      "CogACT (baseline)",
+      "pi0 (baseline)"
+    ],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [
+      "SimplerEnv-Bridge",
+      "SimplerEnv-Fractal",
+      "LIBERO",
+      "Mikasa-Robo"
+    ],
+    "results": "SimplerEnv-Bridge 71.9%, Fractal 72.7%, LIBERO-5 suites 96.5%, Mikasa-Robo 41.2%; 84.0% on 12 real-world tasks with a +26 improvement on long-horizon tasks.",
+    "limitations": "Memory is latent and episode-scoped; not inspectable or editable by an agent.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2508.19236",
+    "notes": "Verified from the arXiv abstract page. Boundary case: the memory subsystem is trained into the VLA instead of living in a harness."
+  },
+  {
+    "name": "OneTwoVLA",
+    "title": "OneTwoVLA: A Unified Vision-Language-Action Model with Adaptive Reasoning",
+    "authors": "Fanqi Lin et al.",
+    "org": [],
+    "date": "2025-05",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2505.11917",
+    "links": {
+      "paper": "https://arxiv.org/abs/2505.11917"
+    },
+    "summary": "A single VLA that performs both acting (System One) and reasoning (System Two) and adaptively switches between explicit reasoning at critical moments and action generation from the most recent reasoning.",
+    "harness": "Motivated by dual-system problems ('limited mutual understanding of capabilities between systems and latency issues'): one model decides when to reason in text and when to act, co-trained on synthesized embodied-reasoning vision-language data.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "language",
+      "low-level"
+    ],
+    "loop": "replan",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "orchestration",
+      "verification"
+    ],
+    "model_access": [
+      "post-trained"
+    ],
+    "models": [
+      "OneTwoVLA"
+    ],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "real"
+    ],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "No numbers in the abstract; reasoning quality is tied to the size of a VLA backbone rather than a frontier model.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2505.11917",
+    "notes": "Verified from the arXiv abstract page. The clearest counter-position to an external harness: planning, error detection and recovery, and human interaction are claimed as capabilities of the unified model."
+  },
+  {
+    "name": "SayCan",
+    "title": "Do As I Can, Not As I Say: Grounding Language in Robotic Affordances",
+    "authors": "Michael Ahn et al.",
+    "org": [],
+    "date": "2022-04",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2204.01691",
+    "links": {
+      "paper": "https://arxiv.org/abs/2204.01691"
+    },
+    "summary": "Precursor: an LLM proposes natural-language skills and pretrained skills with value functions ground it, so that the chosen action is both useful for the instruction and feasible in the current state.",
+    "harness": "The LLM scores candidate skills from a fixed library; each learned skill's value function supplies an affordance score; the product selects the next skill, repeated step by step.",
+    "paradigm": [
+      "LLM-planner"
+    ],
+    "action_interface": [
+      "skill-call"
+    ],
+    "loop": "replan",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "orchestration",
+      "verification"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [
+      "PaLM"
+    ],
+    "embodiment": [
+      "mobile-manipulator"
+    ],
+    "eval": [
+      "real"
+    ],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "Fixed skill library and no perception by the LLM itself.",
+    "relevance": 1,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2204.01691",
+    "notes": "Precursor (kept brief). Verified from the arXiv abstract page (affiliations not read; a Google robotics paper). Its policy-side affordance / confidence signal is what Boundary-Aware Policy Learning (2026) proposes to bring back for VLA handoffs."
+  },
+  {
+    "name": "Inner Monologue",
+    "title": "Inner Monologue: Embodied Reasoning through Planning with Language Models",
+    "authors": "Wenlong Huang et al.",
+    "org": [],
+    "date": "2022-07",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2207.05608",
+    "links": {
+      "paper": "https://arxiv.org/abs/2207.05608"
+    },
+    "summary": "Precursor: closes the loop for LLM planners by feeding environment feedback (success detection, scene description, human interaction) back as language so the LLM can re-plan.",
+    "harness": "An LLM plans over learned skills and receives textual feedback from success detectors, scene descriptors and humans after each step, forming an 'inner monologue'.",
+    "paradigm": [
+      "LLM-planner"
+    ],
+    "action_interface": [
+      "skill-call",
+      "language"
+    ],
+    "loop": "replan",
+    "improvement": [
+      "in-context"
+    ],
+    "subsystems": [
+      "verification",
+      "human-in-loop",
+      "orchestration"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [],
+    "embodiment": [
+      "arm",
+      "mobile-manipulator"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "Relies on separate perception models to verbalize feedback.",
+    "relevance": 1,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2207.05608",
+    "notes": "Precursor (kept brief). Verified from the arXiv abstract page (affiliations not read; a Google robotics paper). The planner / success-detector / re-plan triad reappears in Gemini Robotics 1.5 and most 2026 harnesses."
+  },
+  {
+    "name": "OpenHelix",
+    "title": "OpenHelix: A Short Survey, Empirical Analysis, and Open-Source Dual-System VLA Model for Robotic Manipulation",
+    "authors": "Can Cui et al.",
+    "org": [],
+    "date": "2025-05",
+    "venue": "arXiv",
+    "kind": "study",
+    "arxiv": "2505.03912",
+    "links": {
+      "paper": "https://arxiv.org/abs/2505.03912",
+      "project": "https://openhelix-robot.github.io/"
+    },
+    "summary": "Summarizes and compares the structural designs of dual-system VLA architectures, runs empirical evaluations of their core design elements, and releases a low-cost open-source dual-system model.",
+    "harness": "Studies in-model dual systems (large VLM as slow system, small policy as fast system, latent conditioning between them) rather than agent harnesses.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "other:latent embeddings"
+    ],
+    "loop": "async-dual",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "timing"
+    ],
+    "model_access": [
+      "open-weights"
+    ],
+    "models": [],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "The abstract gives no results and describes the project as continuously updated.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2505.03912",
+    "notes": "Verified from the arXiv abstract page only. Context for the dual-system (latent-interface) family; tags are approximate."
+  },
+  {
+    "name": "Envisioning Agentic Robotics",
+    "title": "Envisioning Agentic Robotics: A New Era of Robotic Systems",
+    "authors": "Grid Robotics (Qingfeng Lan et al.)",
+    "org": [
+      "Grid Robotics"
+    ],
+    "date": "2026-11",
+    "venue": "arXiv",
+    "kind": "position",
+    "arxiv": "2611.18359",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.18359"
+    },
+    "summary": "Position paper arguing that 'Embodied System 2', realized by a foundation model together with an embodied harness, is the decision-making core of agentic robotics; proposes an evaluation framework and a roadmap toward sustained autonomy.",
+    "harness": "Harness = 'the components outside the foundation model that assemble the context for S2': five core parts (context manager, tool interface, planner, memory, verifier) plus three augmentations (safety gate, budget control, self-improvement). S1 holds learned policies (VLAs), perception layers, motion planners and generated programs as callable skills; S0 is the embodiment-specific real-time control layer; a separate real-time event monitor can trigger protective stops.",
+    "paradigm": [
+      "VLA-harness",
+      "RUA"
+    ],
+    "action_interface": [
+      "tool-call",
+      "skill-call"
+    ],
+    "loop": "turn-based",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "orchestration",
+      "memory",
+      "verification",
+      "safety",
+      "timing"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [
+      "GPT-6 Astra"
+    ],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [
+      "RoboDojo"
+    ],
+    "results": "Reports that Astra's RoboDojo success rates range from 22% to 85% depending on harness and protocol.",
+    "limitations": "Position paper; only the first part of a very long HTML page was read (evaluation details and roadmap partly unseen).",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2611.18359",
+    "notes": "Likely also covered by the surveys / positions lane. Most explicit treatment of the model-vs-harness split found: knowledge, understanding and reasoning are assigned to the model; tool use, memory, cross-embodiment, safety and efficiency arise from model and harness together; hard force and speed limits are enforced below the harness. Introduces 'capped scaling' (capability within a fixed decision deadline) and four autonomy levels L1-L4."
+  },
+  {
+    "name": "World-Action Models survey",
+    "title": "World-Action Models for Robot Learning and Control: A Survey",
+    "authors": "Zuxing Lu et al.",
+    "org": [],
+    "date": "2026-09",
+    "venue": "arXiv",
+    "kind": "survey",
+    "arxiv": "2609.16074",
+    "links": {
+      "paper": "https://arxiv.org/abs/2609.16074",
+      "project": "https://rcl-robotics.github.io/Awesome-World-Action-Models"
+    },
+    "summary": "Robotics-oriented survey of World-Action Models, which couple future world prediction with executable action generation; covers representations, transition modeling, action interfaces, architectures, training, data and scaling.",
+    "harness": "Context only: WAMs are the other kind of learned low-level tool (besides VLAs) that 2026 harnesses call, e.g. VoLoAgent with DreamZero and Agentic GR00T 2.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "low-level"
+    ],
+    "loop": "offline",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "world-model"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "Survey of models, not of agent harnesses.",
+    "relevance": 1,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2609.16074",
+    "notes": "Verified from the arXiv abstract page. Paradigm / interface / loop tags are placeholders because the schema requires values; a survey has no loop. Lists long-horizon memory and efficient inference among open challenges."
+  }
+]

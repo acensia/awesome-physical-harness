@@ -1,0 +1,2610 @@
+[
+  {
+    "name": "Physical AI Harness (Projection / Isolation / Transfer)",
+    "title": "Harness Engineering for Physical AI: Robot Middleware Is the Harness Layer",
+    "authors": "Sanghoon Lee et al.",
+    "org": [
+      "DGIST"
+    ],
+    "date": "2026-06",
+    "venue": "arXiv",
+    "kind": "position",
+    "arxiv": "2606.09416",
+    "links": {
+      "paper": "https://arxiv.org/abs/2606.09416"
+    },
+    "summary": "Position paper arguing that robot middleware is the harness layer for Physical AI: unlike a software harness that mediates at tool-call boundaries, it must mediate control, computing and communication at once. It names three missing enforcement functions (Projection, Isolation, Transfer) and sketches a 'ROS 2 Harness Profile'.",
+    "harness": "A YAML manifest kept beside the launch description declares model_node/output_topic, an allowed output_region, max_staleness_ms, an inference_budget (wcet_ms, rate_hz), a transport_budget (max_payload_bytes, deadline_ms), an operating_regime (bound on an OOD score) and a fallback_node. Projection gates each output at publication, Isolation reserves a compute slot plus a communication window, Transfer hands authority to a pre-staged verified baseline; enforcement would span ROS 2, DDS and Zenoh.",
+    "paradigm": [
+      "Infra"
+    ],
+    "action_interface": [
+      "other:any model output published on a ROS 2 topic"
+    ],
+    "loop": "other:n/a",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "safety",
+      "timing"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "No implementation or experiments; 'The Profile is only a declaration', certifying the declared bounds is out of scope, and per-sample checking cost at a 1 kHz control rate is listed as open.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2606.09416v1",
+    "notes": "arXiv comment: 'Big Ideas track submission to the 27th ACM/IFIP International Middleware Conference (Middleware 2026)'; acceptance was not confirmed. Its main target is learned policies/VLAs on the control path, not tool-calling LLM agents; it cites RAI (ROS 2 as a tool registry) and Qin et al. 2604.07833. Table 2 maps harness components Role/Stage/State/Contract/Adapter/Recovery onto ROS 2 surfaces. 'subsystems' would also need a fallback-controller value."
+  },
+  {
+    "name": "Harness Engineering (coding-agent source-code study)",
+    "title": "Harness Engineering: Anatomy, Architecture, and Evolution of Coding Agents -- A Source-Code Study of Eleven Systems",
+    "authors": "Paul Barbaste et al.",
+    "org": [
+      "Inclusive Brains",
+      "Wavestone AI Lab"
+    ],
+    "date": "2026-07",
+    "venue": "arXiv",
+    "kind": "study",
+    "arxiv": "2609.00006",
+    "links": {
+      "paper": "https://arxiv.org/abs/2609.00006"
+    },
+    "summary": "Source-code anatomy of eleven production coding harnesses (Claude Code, Codex CLI, Gemini CLI, Mistral Vibe, OpenHands, Aider, Mini-SWE-Agent, Hermes, Pi, OpenCode, OpenClaw) plus the meta-harness Omnigent. Defines a harness as 'everything except the model' and maps seven canonical subsystems.",
+    "harness": "Seven canonical subsystems (Table 1): agent loop; LLM integration; tools & actions; memory & context; safety & permissions; orchestration; extensibility (configuration, hooks, skills, plugins, MCP).",
+    "paradigm": [
+      "other:coding-agent harness (context only)"
+    ],
+    "action_interface": [
+      "other:n/a"
+    ],
+    "loop": "other:n/a",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "safety",
+      "orchestration",
+      "extensibility",
+      "memory"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": "SKILL.md skills lead MCP in adoption (9/11 vs. 8/11); ACP ships in six systems; 13 cross-cutting observations and a catalog of 29 recurring design patterns.",
+    "limitations": "Coding agents only; the fetched text does not mention robots or physical AI.",
+    "relevance": 1,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2609.00006v1",
+    "notes": "Context entry: gives the reference subsystem list against which the survey's 'subsystems' axis can be checked. Second, expanded edition of an April 2026 study (per arXiv comment)."
+  },
+  {
+    "name": "Runtime Governance Layer (Qin et al.)",
+    "title": "Harnessing Embodied Agents: Runtime Governance for Policy-Constrained Execution",
+    "authors": "Xue Qin et al.",
+    "org": [
+      "Harbin Institute of Technology",
+      "Heriot-Watt University Malaysia",
+      "Fraunhofer FIT",
+      "Soochow University"
+    ],
+    "date": "2026-04",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2604.07833",
+    "links": {
+      "paper": "https://arxiv.org/abs/2604.07833"
+    },
+    "summary": "Separates agent cognition from execution oversight with a dedicated runtime governance layer between the agent and the execution substrate (ROS 2, simulators, actuators). Unlike pre-execution-only guardrails it adds continuous runtime detection and structured recovery.",
+    "harness": "Four strata: agent cognition, capability packages, runtime governance layer, execution substrate. The governance layer has six components (capability admission, policy guard, execution watcher, recovery and rollback manager, human override interface, audit and telemetry). Every capability invocation passes Admit then Check; policies are 'if phi then delta' rules with delta in allow/modify/deny/escalate; the substrate accepts commands only from the governance layer.",
+    "paradigm": [
+      "Infra"
+    ],
+    "action_interface": [
+      "skill-call",
+      "tool-call"
+    ],
+    "loop": "other:n/a (governs each capability invocation)",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "safety",
+      "verification",
+      "human-in-loop"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [],
+    "results": "Over 1000 randomized trials: 96.2% +/- 2.7% interception of unauthorized actions; unsafe continuation under runtime drift reduced from 100% to 22.2% +/- 3.1%; 90.7% +/- 3.0% recovery success; runtime violation detection RVDR = 61.3% vs. 0% for five baselines (incl. AutoRT-style constitution filtering and RoboGuard-style two-stage guardrails).",
+    "limitations": "Simulation only and single-agent; it checks discrete capability invocations, so it does not reach end-to-end models that emit continuous actions (as Lee et al. 2606.09416 point out).",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2604.07833v4",
+    "notes": "The paper states that 'harness' in its title means the act of harnessing (constraining) agents, not a separate technical concept. No code link on the arXiv page. Same group: ICAN-Deploy (2605.28097, identity-stable canary deployment for LLM-driven robots) and Federated Trust (2609.00404)."
+  },
+  {
+    "name": "Federated Trust (capability marketplaces)",
+    "title": "Federated Trust for Embodied Robot Capability Marketplaces",
+    "authors": "Xue Qin et al.",
+    "org": [],
+    "date": "2026-07",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2609.00404",
+    "links": {
+      "paper": "https://arxiv.org/abs/2609.00404",
+      "code": "https://github.com/s20sc/embodied-federated-trust"
+    },
+    "summary": "Supply-chain trust model for installable robot capabilities (skills): each deployed robot bridge keeps its own local directory of trusted signers, and install-time verification is a local membership check on a detached Ed25519 signature rather than a call to a certificate authority.",
+    "harness": "Implemented in a runtime governance layer with a five-subcommand CLI, a registry server and a per-bridge install gate; the same registry stream yields different install verdicts on bridges with different trust directories.",
+    "paradigm": [
+      "Infra"
+    ],
+    "action_interface": [
+      "other:n/a"
+    ],
+    "loop": "other:n/a (install-time gate)",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "safety",
+      "extensibility"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": "Across 5000 adversarial trials, the strict-mode gate rejects 100% of rogue-publisher, tampered, forged, and revoked-signer attacks, and 96.6% of downgrade attempts under a minimum-version pin extension.",
+    "limitations": "Software-only evaluation of the install gate; no robot task evaluation reported in the abstract.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2609.00404",
+    "notes": "Affiliations not shown on the abs page (same first authors as 2604.07833). GitHub API metadata read 2026-12-29: s20sc/embodied-federated-trust has 0 stars, last push 2026-09-24. Relevant because 2026 harnesses distribute robot skills through registries (skills.sh, npm, Hugging Face Hub)."
+  },
+  {
+    "name": "Modular Safety Guardrails (position)",
+    "title": "Modular Safety Guardrails Are Necessary for Foundation-Model-Enabled Robots in the Real World",
+    "authors": "Joonkyung Kim et al.",
+    "org": [],
+    "date": "2026-02",
+    "venue": "arXiv",
+    "kind": "position",
+    "arxiv": "2602.04056",
+    "links": {
+      "paper": "https://arxiv.org/abs/2602.04056"
+    },
+    "summary": "Position paper defining three safety dimensions for foundation-model-enabled robots (action safety, decision safety, human-centered safety) and arguing for modular guardrails made of monitoring and intervention layers across the autonomy stack.",
+    "harness": "Guardrails are external modules: a monitoring (evaluation) layer and an intervention layer, co-designed across layers through representation alignment and conservatism allocation.",
+    "paradigm": [
+      "Infra"
+    ],
+    "action_interface": [
+      "other:n/a"
+    ],
+    "loop": "other:n/a",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "safety",
+      "verification"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "Position paper; the abstract reports no experiments.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2602.04056",
+    "notes": "12 authors; categories eess.SY and cs.RO. Affiliations not shown on the abs page."
+  },
+  {
+    "name": "Runtime Action Authorization review",
+    "title": "Silent Failures in Physical AI: A Literature Review of Runtime Action Authorization for Autonomous Systems",
+    "authors": "Barak Or",
+    "org": [],
+    "date": "2026-05",
+    "venue": "arXiv",
+    "kind": "survey",
+    "arxiv": "2606.00090",
+    "links": {
+      "paper": "https://arxiv.org/abs/2606.00090"
+    },
+    "summary": "Literature review framing safety of Physical AI as a runtime authorization boundary between black-box models and physical execution; defines 'silent physical-action failure' and gives a taxonomy of runtime guardrail functions and evaluation requirements.",
+    "harness": "Treats the guardrail as a decision interface that authorizes or blocks each physically consequential action before downstream hardware controllers see a violation.",
+    "paradigm": [
+      "Infra"
+    ],
+    "action_interface": [
+      "other:n/a"
+    ],
+    "loop": "other:n/a",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "safety",
+      "verification"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "Review only; concludes that 'no single stream surveyed in this review supplies a complete runtime authorization boundary'.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2606.00090",
+    "notes": "Single author, 23 pages. Note the 2606 identifier with a 23 May 2026 submission date, as shown on the arXiv page."
+  },
+  {
+    "name": "RCP",
+    "title": "Robot Context Protocol (RCP): A Runtime-Agnostic Interface for Agent-Aware Robot Control",
+    "authors": "Lambert Lee et al.",
+    "org": [],
+    "date": "2025-06",
+    "venue": "arXiv",
+    "kind": "other:protocol-proposal",
+    "arxiv": "2506.11650",
+    "links": {
+      "paper": "https://arxiv.org/abs/2506.11650"
+    },
+    "summary": "Proposal for a lightweight, middleware-agnostic protocol between robots, users and autonomous agents that separates client-facing operations from backend implementations (physical robots, cloud orchestrators, simulators).",
+    "harness": "Runs over HTTP and WebSocket with a schema-driven message format and read, write, execute and subscribe operations; includes runtime introspection, asynchronous feedback, multi-tenant namespace isolation and strict type validation; backends are integrated through adapters.",
+    "paradigm": [
+      "Infra"
+    ],
+    "action_interface": [
+      "tool-call"
+    ],
+    "loop": "other:n/a",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "extensibility",
+      "embodiment-abstraction"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "No quantitative results and no code link on the arXiv page.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2506.11650",
+    "notes": "Two authors (Lambert Lee, Joshua Lau). An MCP-like competitor that did not show visible adoption in the 2026 sources read for this survey."
+  },
+  {
+    "name": "RoboNeuron",
+    "title": "RoboNeuron: A Middle-Layer Infrastructure for Agent-Driven Orchestration in Embodied AI",
+    "authors": "Weifan Guan et al.",
+    "org": [],
+    "date": "2025-12",
+    "venue": "arXiv",
+    "kind": "framework",
+    "arxiv": "2512.10394",
+    "links": {
+      "paper": "https://arxiv.org/abs/2512.10394",
+      "code": "https://github.com/guanweifan/RoboNeuron"
+    },
+    "summary": "Middleware layer that connects the Model Context Protocol for LLM agents with robot middleware such as ROS 2, deriving agent-callable tools directly from ROS schemas.",
+    "harness": "Tools are generated from ROS message/service schemas; a unified execution abstraction supports direct commands and modular composition; backend, runtime and acceleration-preset changes stay behind a stable inference boundary so VLA backends can be swapped without rewiring.",
+    "paradigm": [
+      "Infra",
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "tool-call",
+      "skill-call"
+    ],
+    "loop": "other:not stated",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "extensibility",
+      "embodiment-abstraction",
+      "orchestration"
+    ],
+    "model_access": [],
+    "models": [],
+    "embodiment": [
+      "mobile-nav",
+      "arm"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "The abstract reports no numerical results.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2512.10394",
+    "notes": "GitHub API metadata read 2026-12-29: 48 stars, last push 2026-04-24, MIT. v2 revised 2026-04-01. Evaluations cover multi-platform base control, arm motion and VLA-based grasping."
+  },
+  {
+    "name": "ROSClaw",
+    "title": "ROSClaw: An OpenClaw ROS 2 Framework for Agentic Robot Control and Interaction",
+    "authors": "Irvin Steve Cardenas et al.",
+    "org": [
+      "Kent State University",
+      "OpenDive Technologies",
+      "PlaiPin Inc"
+    ],
+    "date": "2026-03",
+    "venue": "arXiv",
+    "kind": "framework",
+    "arxiv": "2603.26997",
+    "links": {
+      "paper": "https://arxiv.org/abs/2603.26997"
+    },
+    "summary": "Model-agnostic executive layer that integrates the OpenClaw agent runtime with ROS 2, formalising the cognition-actuation boundary as a contract (tool-schema registry, observation normalizer, pre-execution validator, audit logger). It uses this fixed substrate to compare foundation models and to run a parity comparison against ROSA.",
+    "harness": "Four tiers: user interfaces, OpenClaw runtime, ROSClaw plugin, robot ROS 2 graph. Eight tools: ros2_publish, ros2_subscribe, ros2_service, ros2_action, ros2_param_get, ros2_param_set, ros2_list_topics, ros2_camera. A capability manifest from dynamic discovery is injected into the system prompt. A before_tool_call hook validates every call (velocity bounds, interface allowlist, optional LiDAR proximity guard), an independent /estop bypasses the agent, and blocked attempts are audit-logged. Transports: local DDS, rosbridge WebSocket, WebRTC.",
+    "paradigm": [
+      "Infra",
+      "RUA"
+    ],
+    "action_interface": [
+      "tool-call"
+    ],
+    "loop": "turn-based",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "extensibility",
+      "safety",
+      "embodiment-abstraction",
+      "perception-tools",
+      "motion-tools"
+    ],
+    "model_access": [
+      "closed-api",
+      "open-weights"
+    ],
+    "models": [
+      "Claude Opus 4.6",
+      "GPT-5.2",
+      "Gemini 3.1 Pro",
+      "Llama 4 Maverick"
+    ],
+    "embodiment": [
+      "mobile-nav",
+      "quadruped",
+      "humanoid"
+    ],
+    "eval": [
+      "real"
+    ],
+    "benchmarks": [],
+    "results": "Up to 4.8x differences in out-of-policy action proposal rates across models (3.4x among frontier models alone). TurtleBot3 structured-task completion: Claude 86.5%, GPT-5.2 82.3%, Gemini 79.0%, Llama 4 66.8%. ROSA parity (GPT-5.2): ROSClaw 84.0% completion vs. ROSA 75.5%.",
+    "limitations": "Validator enforces velocity bounds only ('enforced invariants, not formal safety certificates'); N = 10 trials per condition; no automatic loop-breaker; LLM inference of 1-3 s confines it to deliberative, task-level control.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2603.26997v1",
+    "notes": "Robots: TurtleBot3 Waffle Pi, Unitree Go2 Pro, Unitree G1; the sim/real split of trials was not checked. Transport latencies stated in the paper: DDS <1 ms, rosbridge 5-10 ms, WebRTC 20-100 ms. The paper links only an anonymised artifact; PlaiPin/rosclaw on GitHub ('ROS2 meets OpenClaw', 614 stars, last push 2026-03-03) is probably related but this was not confirmed. Do not confuse with ros-claw/rosclaw (a different project) or arXiv 2604.04664 (a different paper also called ROSClaw)."
+  },
+  {
+    "name": "XR-Harness (Robot Agent Protocol)",
+    "title": "XR-Harness: Unified Embodiment Primitives for Physical Foundation Models",
+    "authors": "Heiro Lin et al.",
+    "org": [
+      "X Square Robot"
+    ],
+    "date": "2026-12",
+    "venue": "arXiv",
+    "kind": "framework",
+    "arxiv": "2612.26417",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.26417",
+      "code": "https://github.com/X-Square-Robot/xr-harness",
+      "project": "https://x2robot.com/pages/xr-harness"
+    },
+    "summary": "Open harness whose Robot Agent Protocol (RAP) treats embodiment as runtime-discoverable context rather than a hard-coded assumption, so the same harness and RAP-compatible tools run across simulators and real multi-arm hardware without code changes.",
+    "harness": "RAP exposes embodiment primitives for discovery; an asynchronous runtime coordinates multi-rate reasoning, continuous control, grounded verification and reversible human intervention, and records interactions as provenance-tracked experience.",
+    "paradigm": [
+      "RUA",
+      "Infra"
+    ],
+    "action_interface": [
+      "tool-call"
+    ],
+    "loop": "async-dual",
+    "improvement": [
+      "memory"
+    ],
+    "subsystems": [
+      "embodiment-abstraction",
+      "extensibility",
+      "timing",
+      "verification",
+      "human-in-loop"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [
+      "GPT-6-Astra",
+      "GPT-6.3-Astra",
+      "DeepSeek-V4.1-Flash-1214"
+    ],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [
+      "RoboDojo"
+    ],
+    "results": "On RoboDojo, four-dimension average scores of 75.5 with GPT-6-Astra (69.3% success), 93.9 with GPT-6.3-Astra (92.2% success), and 45.9 with DeepSeek-V4.1-Flash-1214 (37.7% success).",
+    "limitations": null,
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2612.26417",
+    "notes": "Probably also catalogued by the RUA / VLA-harness lanes; kept here for the protocol (RAP). Only the abstract was read, so the paradigm, loop and improvement tags are provisional; 'real multi-arm hardware' is tagged as arm. 35 authors. GitHub API metadata read 2026-12-29: 136 stars, last push 2026-12-25, MIT."
+  },
+  {
+    "name": "Model Hardware Standard (MHS)",
+    "title": "Previewing the Model Hardware Standard",
+    "authors": "Anthropic",
+    "org": [
+      "Anthropic",
+      "HHMI Janelia Research Campus",
+      "Arm"
+    ],
+    "date": "2026-08",
+    "venue": "Anthropic announcement (research preview)",
+    "kind": "product",
+    "arxiv": null,
+    "links": {
+      "project": "https://www.anthropic.com/news/model-hardware-standard-research-preview",
+      "update": "https://www.anthropic.com/news/model-hardware-standard-arm"
+    },
+    "summary": "A shared specification for AI agents to safely operate physical devices (microscopes, liquid handlers, robotic arms, sensors), in research preview since 2026-08-27 and extended with Arm on 2026-12-16 from single devices to networked fleets and constrained chips. The parties say they are preparing to open-source it.",
+    "harness": "A standardized driver with basic read and write primitives makes each device discoverable in a standard format and produces a reference file of what the device can measure and adjust and which safety limits apply. Agents reach devices through MCP, a command-line interface or code files, and can bundle driver commands into code so multi-step operations run without reasoning at each step. Safety limits are set per device; only authorized agents can find and operate devices across a network.",
+    "paradigm": [
+      "Infra"
+    ],
+    "action_interface": [
+      "tool-call",
+      "code"
+    ],
+    "loop": "other:n/a",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "extensibility",
+      "embodiment-abstraction",
+      "safety"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [
+      "arm",
+      "other:lab instruments, cameras, sensors"
+    ],
+    "eval": [
+      "real"
+    ],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "Research preview by waitlist; no public specification or repository yet; 'doesn't yet work with hardware that lacks a programming interface'; the page notes limits of Claude's spatial reasoning that need expert oversight.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://www.anthropic.com/news/model-hardware-standard-research-preview",
+    "notes": "kind is really a protocol/standard, not a product. Described as model-agnostic. Partners named on the Anthropic pages include Universal Robots, Doosan Robotics, AWS (Strands Robots), Hugging Face (LeRobot), Raspberry Pi, Infineon, NXP and Oracle. Press coverage says Arm contributed its Device Connect technology and that more detail is expected in the first half of 2027; the Arm newsroom page itself was not opened."
+  },
+  {
+    "name": "OSRA Physical AI SIG - Embodied Agentic AI WG",
+    "title": "Embodied Agentic AI Working Group (OSRA TGC Special Interest Group for Physical AI)",
+    "authors": "Coordinator: Adam Dabrowski (Robotec.ai)",
+    "org": [
+      "OSRA",
+      "Robotec.ai"
+    ],
+    "date": null,
+    "venue": "physical-ai.ros.org",
+    "kind": "other:standards working group",
+    "arxiv": null,
+    "links": {
+      "project": "https://physical-ai.ros.org/working-groups/embodied-agentic-ai/"
+    },
+    "summary": "One of five working groups of the ROS community's Physical AI SIG; its charter is to 'Develop standards, best practices and reference applications for flexible skill composition', where reasoning models orchestrate existing stacks and learned policies through tool use.",
+    "harness": "No interface specification published yet: roadmap, priorities and member list all read 'to be added'. The page points to RAI and ROSA as open-source frameworks and to the Embodied AI Community Group.",
+    "paradigm": [
+      "Infra"
+    ],
+    "action_interface": [
+      "other:n/a"
+    ],
+    "loop": "other:n/a",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "extensibility",
+      "orchestration"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "No deliverables, MCP profile or agent-interface standard were visible on the page as of 2026-12-29.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://physical-ai.ros.org/working-groups/embodied-agentic-ai/",
+    "notes": "Founding date not stated on the pages read, hence date null. The other four working groups are Standardized Interfaces & Messages (Ekumen), Data Collection Pipeline (Huawei), Training & Execution Pipeline (BMW) and Reference Platform & Applications (Ekumen)."
+  },
+  {
+    "name": "OpenRoIS",
+    "title": "OpenRoIS: A Community-Driven Open-Source Middleware Implementing the Robotic Interaction Service (RoIS) Framework for Physical Robots, Virtual Avatars, and Digital Services",
+    "authors": "Sebastian Carrera Villalobos et al.",
+    "org": [],
+    "date": "2026-09",
+    "venue": "IEEE/SICE SII 2027 (accepted)",
+    "kind": "framework",
+    "arxiv": "2609.21178",
+    "links": {
+      "paper": "https://arxiv.org/abs/2609.21178",
+      "project": "https://openrois.org/"
+    },
+    "summary": "Open-source implementation of the OMG-standardized Robotic Interaction Service (RoIS) Framework 2.0 that also ships a Model Context Protocol server, so an AI agent can act as a RoIS Service Application.",
+    "harness": "The RoIS method catalog over JSON-RPC 2.0 and WebSocket is the only interface at every hop; client SDKs for JavaScript, Python and Unity, a component SDK, a browser inspector and an MCP server for AI agents.",
+    "paradigm": [
+      "Infra"
+    ],
+    "action_interface": [
+      "tool-call"
+    ],
+    "loop": "other:n/a",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "extensibility",
+      "embodiment-abstraction"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [
+      "mobile-nav",
+      "other:desktop social robot"
+    ],
+    "eval": [
+      "real"
+    ],
+    "benchmarks": [],
+    "results": "Functional validation only: an AI agent and the browser inspector controlled two robots from different vendors (a Reachy Mini and a Kachaka) through one gateway.",
+    "limitations": "No performance benchmarks in the abstract.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2609.21178",
+    "notes": "Example of a pre-existing standards body interface (OMG RoIS) being exposed to agents through MCP. Apache-2.0 per the abstract."
+  },
+  {
+    "name": "ROSA",
+    "title": "Enabling Novel Mission Operations and Interactions with ROSA: The Robot Operating System Agent",
+    "authors": "Rob Royce et al.",
+    "org": [
+      "NASA JPL"
+    ],
+    "date": "2024-10",
+    "venue": "IEEE Aerospace Conference 2025",
+    "kind": "framework",
+    "arxiv": "2410.06472",
+    "links": {
+      "paper": "https://arxiv.org/abs/2410.06472",
+      "code": "https://github.com/nasa-jpl/rosa"
+    },
+    "summary": "AI agent that links ROS 1 and ROS 2 systems to natural-language interfaces by translating queries into actions through defined tools; the canonical open-source 'LLM agent for ROS'.",
+    "harness": "Built on the LangChain framework. Custom agents subclass ROSA or pass parameters; tools are LangChain @tool functions given through 'tools' or 'tool_packages', and prompts through RobotSystemPrompts (e.g. embodiment_and_persona). The paper states safety mechanisms such as parameter validation and constraint enforcement.",
+    "paradigm": [
+      "Infra",
+      "RUA"
+    ],
+    "action_interface": [
+      "tool-call"
+    ],
+    "loop": "turn-based",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "extensibility",
+      "motion-tools",
+      "perception-tools",
+      "safety"
+    ],
+    "model_access": [],
+    "models": [],
+    "embodiment": [
+      "quadruped",
+      "other:simulated turtle (TurtleSim)"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "The abstract reports no quantitative results; README and wiki pages read list no concrete tool inventory or permission model.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://github.com/nasa-jpl/rosa",
+    "notes": "GitHub API metadata read 2026-12-29: 1716 stars, last push 2026-11-18, Apache-2.0, not archived. pip package jpl-rosa; badges list ROS 1 Noetic and ROS 2 Humble, Iron, Jazzy. Demos: TurtleSim, NeBula-Spot in JPL's Mars Yard; an Isaac Sim extension is listed as 'Coming Soon'. Supported LLMs are not named in the README (model_access left empty). Used as the comparison baseline in ROSClaw (2603.26997)."
+  },
+  {
+    "name": "RAI",
+    "title": "RAI: Flexible Agent Framework for Embodied AI",
+    "authors": "Kajetan Rachwal et al.",
+    "org": [
+      "Robotec.ai"
+    ],
+    "date": "2025-05",
+    "venue": "arXiv (submitted to PAAMS 2025)",
+    "kind": "framework",
+    "arxiv": "2505.07532",
+    "links": {
+      "paper": "https://arxiv.org/abs/2505.07532",
+      "code": "https://github.com/RobotecAI/rai",
+      "project": "https://robotecai.github.io/rai/"
+    },
+    "summary": "Vendor-agnostic framework for building embodied multi-agent systems, with out-of-the-box ROS 2 integration and connectors to LLMs and simulators.",
+    "harness": "Packages: rai core (multi-agent system, human-robot interaction, multi-modality), rai whoami (extracts embodiment information from documentation, images and URDFs), rai_asr / rai_tts, rai_sim (simulator connectors), rai_bench (benchmarks agents, models, tools, simulators), rai_perception (open-set detection); rai_finetune is listed but not complete.",
+    "paradigm": [
+      "Infra",
+      "RUA"
+    ],
+    "action_interface": [
+      "tool-call"
+    ],
+    "loop": "turn-based",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "extensibility",
+      "orchestration",
+      "perception-tools",
+      "sim-in-loop",
+      "embodiment-abstraction"
+    ],
+    "model_access": [],
+    "models": [],
+    "embodiment": [
+      "mobile-nav",
+      "arm",
+      "mobile-manipulator",
+      "other:autonomous tractor"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "The abstract reports no quantitative results.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://github.com/RobotecAI/rai",
+    "notes": "GitHub API metadata read 2026-12-29: 654 stars, last push 2026-12-28, Apache-2.0. README requirements: Ubuntu 24.04, Python 3.12, ROS 2 Jazzy. Paper evaluation: one physical robot (Husarion ROSbot XL with digital twin) and two simulations (arm manipulator, tractor). MCP/A2A support and the exact ROS 2 tool list were not found on the pages read. The OSRA Embodied Agentic AI WG is coordinated from Robotec.ai. Cited by Lee et al. (2606.09416) as using ROS 2 as a tool registry."
+  },
+  {
+    "name": "ROS-LLM",
+    "title": "ROS-LLM: A ROS framework for embodied AI with task feedback and structured reasoning",
+    "authors": "Christopher E. Mower et al.",
+    "org": [
+      "Huawei Noah's Ark Lab"
+    ],
+    "date": "2024-06",
+    "venue": "Nature Machine Intelligence 2026",
+    "kind": "framework",
+    "arxiv": "2406.19741",
+    "links": {
+      "paper": "https://arxiv.org/abs/2406.19741",
+      "code": "https://github.com/huawei-noah/HEBO/tree/master/ROSLLM"
+    },
+    "summary": "Framework for robot programming by non-experts: a chat interface and an AI agent connect ROS to open-source and commercial LLMs, extract behaviours from LLM output and execute ROS actions and services.",
+    "harness": "Three behaviour modes (sequence, behaviour tree, state machine); imitation learning adds new robot actions to the action library; LLM reflection through human and environment feedback.",
+    "paradigm": [
+      "Infra",
+      "LLM-planner"
+    ],
+    "action_interface": [
+      "skill-call"
+    ],
+    "loop": "replan",
+    "improvement": [
+      "skill-library",
+      "in-context"
+    ],
+    "subsystems": [
+      "extensibility",
+      "motion-tools",
+      "human-in-loop"
+    ],
+    "model_access": [
+      "closed-api",
+      "open-weights"
+    ],
+    "models": [],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "The abstract gives no numeric results.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2406.19741",
+    "notes": "Journal reference on arXiv: Nature Machine Intelligence 8, 313-325 (2026). 23 authors; the org is inferred from the huawei-noah repository path. Sim/real split not checked, so eval is left empty. Not the same project as Auromix/ROS-LLM on GitHub (835 stars, created 2023-06, last push 2023-07-10, i.e. unmaintained), an earlier ROS 2 + LLM function-calling framework with the same name."
+  },
+  {
+    "name": "ros-mcp-server",
+    "title": "ROS MCP Server",
+    "authors": "robotmcp contributors",
+    "org": [
+      "robotmcp",
+      "Contoro"
+    ],
+    "date": "2025-04",
+    "venue": "GitHub",
+    "kind": "framework",
+    "arxiv": null,
+    "links": {
+      "code": "https://github.com/robotmcp/ros-mcp-server"
+    },
+    "summary": "MCP server that connects LLM clients (Claude, GPT, Gemini) to ROS 1 and ROS 2 robots with no change to robot source code: add a rosbridge node and the model can discover, read and command the ROS graph.",
+    "harness": "FastMCP server talking to the rosbridge WebSocket. docs/architecture.md states 31 tools in eight groups (topics, services, actions, parameters, nodes, connection, images, robot_config), e.g. get_topics, subscribe_once, publish_once, publish_for_durations, call_service, send_action_goal, cancel_action_goal, set_parameter, connect_to_robot, ping_robots, plus MCP resources (ROS metadata, robot specs) and prompts.",
+    "paradigm": [
+      "Infra",
+      "RUA"
+    ],
+    "action_interface": [
+      "tool-call"
+    ],
+    "loop": "turn-based",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "extensibility",
+      "motion-tools",
+      "perception-tools"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [
+      "Claude",
+      "GPT",
+      "Gemini"
+    ],
+    "embodiment": [
+      "mobile-nav",
+      "quadruped",
+      "mobile-manipulator"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "The README describes no permission or safety features; 'Permissions' appears only as a wanted contribution area. Any tool can publish to any topic.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://github.com/robotmcp/ros-mcp-server",
+    "notes": "GitHub API metadata read 2026-12-29: 1616 stars, created 2025-04-11, last push 2026-12-28, Apache-2.0. Listed clients: Claude Code, Codex CLI, Gemini CLI, Claude Desktop, ChatGPT, Cursor. Examples in the repo: turtlesim, LIMO mobile robot, Unitree Go2 (Isaac Sim and real), TurtleBot3. docs/governance.md describes a Technical Steering Committee and says Contoro may offer commercial services on top. The tool count was cross-checked by listing the public functions in ros_mcp/tools (31). Used as the communication layer in arXiv 2609.27340."
+  },
+  {
+    "name": "ROS2 MCP (WiseVision)",
+    "title": "ROS2 MCP",
+    "authors": "WiseVision",
+    "org": [
+      "WiseVision"
+    ],
+    "date": "2025-04",
+    "venue": "GitHub",
+    "kind": "framework",
+    "arxiv": null,
+    "links": {
+      "code": "https://github.com/wise-vision/ros2_mcp"
+    },
+    "summary": "MCP server that lets AI agents see, understand and operate a live ROS 2 robot directly through rclpy, with no rosbridge and no changes to the robot.",
+    "harness": "24 tools: discovery (topics, services, actions, interface types, message fields), topic subscribe/publish, service calls, action goals/results/feedback/cancel, perception helpers (occupancy grid to PNG, point cloud to bird's-eye PNG), history queries against an InfluxDB-based data store, and a viewer app. Mutating tools are marked; a read-only mode (ROS2_MCP_READONLY=1 / --read-only) does not register them at all and 'fails closed'. Transports: stdio, Streamable HTTP, SSE (deprecated).",
+    "paradigm": [
+      "Infra",
+      "RUA"
+    ],
+    "action_interface": [
+      "tool-call"
+    ],
+    "loop": "turn-based",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "extensibility",
+      "perception-tools",
+      "motion-tools",
+      "safety"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "No authentication on Streamable HTTP ('Anyone who can reach the port can use every tool, including publishing to topics'); only Jazzy and Humble are tested; ROS 1 unsupported.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://github.com/wise-vision/ros2_mcp",
+    "notes": "GitHub API metadata read 2026-12-29: 104 stars, created 2025-04-14, last push 2026-12-10, MPL-2.0. The clearest example found of a tool-level permission model in a robot MCP server (read-only mode plus agent guidance to confirm with a human before mutating tools)."
+  },
+  {
+    "name": "Corebrum Synapse (formerly AgenticROS)",
+    "title": "Corebrum Synapse: Physical AI Agents for ROS Robots",
+    "authors": "Chris Matthieu et al.",
+    "org": [
+      "Corebrum"
+    ],
+    "date": "2026-03",
+    "venue": "GitHub",
+    "kind": "framework",
+    "arxiv": null,
+    "links": {
+      "code": "https://github.com/Corebrum/corebrum-synapse",
+      "project": "https://discourse.openrobotics.org/t/agenticros-connects-ros-with-openclaw-claude-code-desktop-dispatch-and-google-gemini/53699"
+    },
+    "summary": "Adapter layer that adds ROS 2 robot control to existing agent products (OpenClaw, NemoClaw, Claude Code/Desktop/Dispatch, Codex CLI, Hermes, Antigravity CLI, Gemini CLI) rather than shipping its own agent loop.",
+    "harness": "A platform-agnostic core handles ROS 2 transport (Zenoh, rosbridge, local DDS, WebRTC), a capability/mission runtime and shared memory; adapters expose it as an OpenClaw plugin, one MCP server and a Gemini CLI. Tools include ros2_list_capabilities, drive_base, take_snapshot, measure_depth, find_object, follow_person, run_mission, mission_cancel, ros2_list_robots, ros2_discover_robots, ros2_find_robots_for, ros2_publish and memory_remember/recall/forget/status. Optional skill packages (follow-me, find, navigate-to, start-slam, explore, moveit-pick) load at gateway start.",
+    "paradigm": [
+      "Infra",
+      "RUA"
+    ],
+    "action_interface": [
+      "tool-call",
+      "skill-call"
+    ],
+    "loop": "turn-based",
+    "improvement": [
+      "memory"
+    ],
+    "subsystems": [
+      "extensibility",
+      "motion-tools",
+      "perception-tools",
+      "memory",
+      "orchestration"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "The only safeguard described in the announcement is an estop command ('emergency stop (bypasses AI)'); the README text read mentions no velocity limits or allowlists, and a forum question about validating model output on real devices was unanswered.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://github.com/Corebrum/corebrum-synapse",
+    "notes": "GitHub API metadata read 2026-12-29: 181 stars, created 2026-03-01, last push 2026-12-07, Apache-2.0. github.com/agenticros/agenticros now resolves to Corebrum/corebrum-synapse and the README says 'This project was previously known as AgenticROS'. Announced on Open Robotics Discourse on 2026-03-31. Robots and evaluation are not documented on the pages read, so embodiment and eval are empty."
+  },
+  {
+    "name": "DimOS",
+    "title": "Dimensional (DimOS): the agentic operating system for physical space",
+    "authors": "Dimensional",
+    "org": [
+      "Dimensional"
+    ],
+    "date": "2024-10",
+    "venue": "GitHub",
+    "kind": "framework",
+    "arxiv": null,
+    "links": {
+      "code": "https://github.com/dimensionalOS/dimos"
+    },
+    "summary": "Open-source robotics runtime and SDK ('the open-source operating system for general robotics') in which robot primitives are exposed as skills that LLM agents, and external coding agents through MCP, can call.",
+    "harness": "Modules communicate over typed streams (In[]/Out[] ports, @rpc methods); blueprints wire modules with autoconnect(); transports (Zenoh, LCM, DDS, ROS 2) can be overridden. An Agent, an McpServer and skills are blueprint components; the CLI can list and call skills (dimos mcp list-tools, dimos mcp call move_to). Simulation runs in MuJoCo and a replay mode runs recorded sessions without hardware.",
+    "paradigm": [
+      "Infra",
+      "RUA"
+    ],
+    "action_interface": [
+      "skill-call",
+      "tool-call"
+    ],
+    "loop": "turn-based",
+    "improvement": [
+      "memory"
+    ],
+    "subsystems": [
+      "extensibility",
+      "embodiment-abstraction",
+      "perception-tools",
+      "motion-tools",
+      "memory",
+      "sim-in-loop"
+    ],
+    "model_access": [
+      "closed-api",
+      "open-weights"
+    ],
+    "models": [],
+    "embodiment": [
+      "quadruped",
+      "humanoid",
+      "arm",
+      "drone"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "The README describes no safety features; hardware support is tiered (e.g. Unitree Go2 stable, Unitree G1 beta, Boston Dynamics Spot experimental, DJI drones alpha).",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://github.com/dimensionalOS/dimos",
+    "notes": "GitHub API metadata read 2026-12-29: 4903 stars, created 2024-10-19, last push 2026-12-28, Apache-2.0. date is the repository creation month, not a release date. The README offers a local option (unitree-go2-agentic-ollama) but names no specific cloud LLMs. The improvement tag reflects the spatial-memory feature named in the README."
+  },
+  {
+    "name": "OpenRAL",
+    "title": "OpenRAL: Open-source Robot Agentic Layer",
+    "authors": "OpenRAL (announced by Adrian Llopart)",
+    "org": [
+      "OpenRAL"
+    ],
+    "date": "2026-07",
+    "venue": "GitHub",
+    "kind": "framework",
+    "arxiv": null,
+    "links": {
+      "code": "https://github.com/OpenRAL/openral",
+      "project": "https://discourse.openrobotics.org/t/openral-the-agentic-harness-for-physical-ai-ros-2-native/56352"
+    },
+    "summary": "ROS 2-native typed runtime that calls itself 'The open harness for physical AI': it wraps VLA policies in an agent loop ('A VLA alone is not an agent') with a separate deny-by-default safety kernel.",
+    "harness": "Seven layers (HAL, Sensors, World State, rSkill, Reasoning, Safety, Observability) with Pydantic v2 contracts at every boundary. A slow LLM reasoner (S2, about 0.2 Hz) emits typed tool calls that dispatch skills to a fast visuomotor policy (S1, 30-200 Hz). rSkills are Hugging Face Hub packages (weights, rskill.yaml manifest, latency budgets, eval). The safety kernel is a separate C++ process ('Python proposes, C++ disposes') checking joint position/velocity/torque limits, Cartesian workspace and speed, NaN/Inf, self/world/voxel collision and chunk freshness, with a deadman watchdog and latching E-stop. Runs are OpenTelemetry traces and can be recorded as LeRobotDataset v3.",
+    "paradigm": [
+      "Infra",
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "tool-call",
+      "skill-call"
+    ],
+    "loop": "async-dual",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "safety",
+      "timing",
+      "embodiment-abstraction",
+      "extensibility",
+      "perception-tools",
+      "sim-in-loop",
+      "data-flywheel"
+    ],
+    "model_access": [
+      "closed-api",
+      "open-weights"
+    ],
+    "models": [
+      "Claude",
+      "GPT",
+      "Cosmos 3 Edge",
+      "Qwen3.5"
+    ],
+    "embodiment": [
+      "arm",
+      "bimanual",
+      "humanoid",
+      "mobile-manipulator"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [
+      "LIBERO",
+      "MetaWorld",
+      "ManiSkill3",
+      "SimplerEnv",
+      "RoboCasa",
+      "RoboTwin 2.0",
+      "VLABench"
+    ],
+    "results": null,
+    "limitations": "No per-vendor E-stop pendant driver ships; acceleration/jerk limits and formal certification are listed as open work; deploy image is x86_64 with NVIDIA GPU only; some commercial features live in a private 'OpenRAL Pro' repository.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://github.com/OpenRAL/openral",
+    "notes": "GitHub API metadata read 2026-12-29: 75 stars, created 2026-07-09, last push 2026-12-26, Apache-2.0. All claims are from the README and forum post and have not been independently validated; a forum reply suggested the announcement may have been LLM-generated. MCP is not mentioned. VLA families listed include SmolVLA, pi0.5, GR00T N1.7 and OpenVLA(-OFT). The closest existing implementation of Lee et al.'s Projection idea found in this lane."
+  },
+  {
+    "name": "OM1",
+    "title": "OM1: Modular AI HAL (Hardware Abstraction Layer) for Robots",
+    "authors": "OpenMind",
+    "org": [
+      "OpenMind"
+    ],
+    "date": "2025-01",
+    "venue": "GitHub",
+    "kind": "framework",
+    "arxiv": null,
+    "links": {
+      "code": "https://github.com/OpenMind/OM1"
+    },
+    "summary": "Modular AI runtime for multimodal agents on physical robots and in digital environments; hardware support is added through plugins and behaviours are defined in JSON5 configs. Archived in November 2026.",
+    "harness": "Inputs (camera, LIDAR, web data) feed configured LLM/VLM endpoints; action connectors in plugins/actions turn high-level goals into commands for a robot SDK (the Unitree Go2 connector publishes velocity commands over Zenoh). Connects to hardware through ROS 2, Zenoh and CycloneDDS; assumes the robot provides a high-level SDK.",
+    "paradigm": [
+      "Infra",
+      "RUA"
+    ],
+    "action_interface": [
+      "skill-call"
+    ],
+    "loop": "other:not stated",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "embodiment-abstraction",
+      "extensibility",
+      "perception-tools"
+    ],
+    "model_access": [
+      "closed-api",
+      "open-weights"
+    ],
+    "models": [],
+    "embodiment": [
+      "quadruped",
+      "humanoid",
+      "mobile-nav"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "Repository archived (read-only) on 2026-11-14: 'We've stopped active development on OM1 as of November 2026'. The page describes no safety features for OM1 itself.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://github.com/OpenMind/OM1",
+    "notes": "GitHub API metadata read 2026-12-29: 2961 stars, created 2025-01-08, last push 2026-11-14, MIT, archived = true. LLM providers listed: OpenAI, xAI, DeepSeek, Anthropic, Meta, Gemini, NearAI, Ollama. Robots named: Unitree Go2, Deep Robotics M20 Pro, Unitree G1, LimX Tron; simulators Gazebo and Isaac Sim."
+  },
+  {
+    "name": "ROSBag MCP Server",
+    "title": "ROSBag MCP Server: Analyzing Robot Data with LLMs for Agentic Embodied AI Applications",
+    "authors": "Lei Fu et al.",
+    "org": [],
+    "date": "2025-11",
+    "venue": "arXiv",
+    "kind": "framework",
+    "arxiv": "2511.03497",
+    "links": {
+      "paper": "https://arxiv.org/abs/2511.03497",
+      "code": "https://github.com/binabik-ai/mcp-rosbags"
+    },
+    "summary": "MCP server for analysing, visualising and processing ROS and ROS 2 bags in natural language, plus a tool-calling benchmark of eight LLM/VLM models on it.",
+    "harness": "Tools for trajectories, laser scans, transforms and time series, an interface to ros2 bag list / ros2 bag info, and bag filtering by topic or time; a lightweight UI benchmarks tool calling across providers.",
+    "paradigm": [
+      "Infra"
+    ],
+    "action_interface": [
+      "tool-call"
+    ],
+    "loop": "offline",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "extensibility"
+    ],
+    "model_access": [
+      "closed-api",
+      "open-weights"
+    ],
+    "models": [
+      "Kimi K2",
+      "Claude Sonnet 4"
+    ],
+    "embodiment": [
+      "mobile-nav"
+    ],
+    "eval": [],
+    "benchmarks": [],
+    "results": "Eight LLM/VLM models tested; 'a large divide in tool calling capabilities, with Kimi K2 and Claude Sonnet 4 demonstrating clearly superior performance'.",
+    "limitations": "Offline data analysis, not robot control; the initial release targets mobile robotics.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2511.03497",
+    "notes": "GitHub API metadata read 2026-12-29: binabik-ai/mcp-rosbags has 31 stars, last push 2026-10-06, Apache-2.0. Evidence that tool-description schema, number of arguments and number of available tools affect tool-calling success, which matters for robot MCP server design. Only the two best models are listed in 'models'."
+  },
+  {
+    "name": "LLM navigation via MCP",
+    "title": "Spatial and Semantic Reasoning for LLM-Driven Robot Navigation via MCP",
+    "authors": "Jungsoo Lee et al.",
+    "org": [],
+    "date": "2026-09",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2609.27340",
+    "links": {
+      "paper": "https://arxiv.org/abs/2609.27340"
+    },
+    "summary": "Uses MCP as the interface between an LLM client and an unmodified ROS-based SLAM and navigation stack, adding modules that turn occupancy maps, poses and camera data into context the LLM can reason over.",
+    "harness": "Tools exposed through MCP on top of the existing ROS navigation stack; evaluated on autonomous mapping, spatial-reasoning navigation and semantic-reasoning navigation.",
+    "paradigm": [
+      "Infra",
+      "RUA"
+    ],
+    "action_interface": [
+      "tool-call"
+    ],
+    "loop": "turn-based",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "perception-tools",
+      "extensibility",
+      "motion-tools"
+    ],
+    "model_access": [],
+    "models": [],
+    "embodiment": [
+      "mobile-nav"
+    ],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [],
+    "results": "The evaluated LLM backends achieve over 97% map coverage (autonomous mapping, simulated indoor environment).",
+    "limitations": "Simulation only; no numeric success rates for the two navigation tasks in the abstract; no code link.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2609.27340",
+    "notes": "A search-result snippet says it uses the ROS-MCP Server as the communication layer; that detail was not confirmed on the abs page. LLM backends are not named in the abstract."
+  },
+  {
+    "name": "Constrained LLMs via MCP + MoveIt Task Constructor",
+    "title": "Bridging Semantics and Physics with Constrained LLMs for Safe and Trustworthy Robotic Manipulation",
+    "authors": "Wenhao Hong et al.",
+    "org": [],
+    "date": "2026-08",
+    "venue": "ECCV Workshop (per arXiv comment)",
+    "kind": "method",
+    "arxiv": "2608.29379",
+    "links": {
+      "paper": "https://arxiv.org/abs/2608.29379"
+    },
+    "summary": "Closes the 'language-action gap' by constraining the LLM twice: schema-validated MCP tool calls reject malformed commands, and only trajectories that pass kinematic and collision checks in a MoveIt Task Constructor pipeline reach the robot.",
+    "harness": "LLM emits typed MCP tool calls; a planning stack (MoveIt Task Constructor) verifies feasibility before execution on a UFactory 850 arm.",
+    "paradigm": [
+      "Infra",
+      "LLM-planner"
+    ],
+    "action_interface": [
+      "tool-call"
+    ],
+    "loop": "other:not stated",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "safety",
+      "verification",
+      "motion-tools",
+      "extensibility"
+    ],
+    "model_access": [],
+    "models": [],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "real"
+    ],
+    "benchmarks": [],
+    "results": "On a physical UFactory 850: up to 80% success across ten trials per task on pouring tasks; 90% on a grasp-and-place task; on the hardest task a scripted policy falls to 10% versus 60% for the method.",
+    "limitations": "Ten trials per task; a scripted policy slightly outperforms it on the easiest task.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2608.29379",
+    "notes": "Workshop year is not stated in the arXiv comment. The paradigm tag is provisional (abstract only)."
+  },
+  {
+    "name": "robot_MCP (SO-ARM100)",
+    "title": "A simple MCP server for the SO-ARM100 control",
+    "authors": "Ilia Larchenko",
+    "org": [],
+    "date": "2025-06",
+    "venue": "GitHub",
+    "kind": "framework",
+    "arxiv": null,
+    "links": {
+      "code": "https://github.com/IliaLarchenko/robot_MCP"
+    },
+    "summary": "Community MCP server for controlling a low-cost SO-ARM100 arm (the LeRobot hardware ecosystem) from an LLM client; a LeRobot-side example of the 'MCP server per robot' pattern.",
+    "harness": "An MCP server exposing arm control to MCP clients (details not read).",
+    "paradigm": [
+      "Infra",
+      "RUA"
+    ],
+    "action_interface": [
+      "tool-call"
+    ],
+    "loop": "turn-based",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "extensibility",
+      "motion-tools"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "real"
+    ],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "No pushes since 2025-08-12.",
+    "relevance": 2,
+    "verified": false,
+    "source_url": "https://github.com/IliaLarchenko/robot_MCP",
+    "notes": "GitHub API metadata read 2026-12-29: 92 stars, created 2025-06-05, last push 2025-08-12, Apache-2.0. Only the repository metadata was read; details reported by aggregator listings (a CLI agent for Claude/Gemini/GPT, stdio/SSE/streamable-HTTP transports, a compatibility break after a LeRobot update) are unverified. No official LeRobot or openpi agent integration was found; Hugging Face (LeRobot) is named as a Model Hardware Standard partner."
+  },
+  {
+    "name": "Strands Robots",
+    "title": "Strands Robots: Control robots and physical hardware with natural language through Strands Agents",
+    "authors": "strands-labs",
+    "org": [
+      "strands-labs",
+      "AWS"
+    ],
+    "date": "2026-02",
+    "venue": "GitHub",
+    "kind": "framework",
+    "arxiv": null,
+    "links": {
+      "code": "https://github.com/strands-labs/robots"
+    },
+    "summary": "Python library that gives Strands agents tools wrapping robot skills, running the same code on a simulated robot and a real one.",
+    "harness": "Three main classes (Simulation, Robot, Policy). 'The agent picks skills. The skills move the motors, and the safety chain checks each step.' Policies can be Python functions, ONNX skills or LeRobot checkpoints, local or remote. Agent tools: robot.tool, sim.tool, mesh.tool and use_ros; a 'Mesh' feature reaches robots on other machines over Zenoh or AWS IoT Core. Each robot has a manifest, one safety chain and an e-stop.",
+    "paradigm": [
+      "Infra",
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "tool-call",
+      "skill-call"
+    ],
+    "loop": "other:not stated",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "extensibility",
+      "embodiment-abstraction",
+      "safety",
+      "sim-in-loop",
+      "data-flywheel",
+      "orchestration"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [
+      "arm",
+      "humanoid"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [],
+    "results": null,
+    "limitations": null,
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://github.com/strands-labs/robots",
+    "notes": "GitHub API metadata read 2026-12-29: 234 stars, created 2026-02-19, last push 2026-11-19, Apache-2.0. The README does not state AWS ownership; Anthropic's MHS page lists 'AWS (Strands Robots)' and says AWS is adding MHS support to Strands Agents. Simulators: MuJoCo, Isaac Sim, Newton. The README claims 76 named robots including SO-100/101 and Unitree G1."
+  },
+  {
+    "name": "Gemini Robotics SDK (Safari SDK)",
+    "title": "Safari SDK",
+    "authors": "Google DeepMind",
+    "org": [
+      "Google DeepMind"
+    ],
+    "date": "2025-06",
+    "venue": "GitHub",
+    "kind": "framework",
+    "arxiv": null,
+    "links": {
+      "code": "https://github.com/google-deepmind/gemini-robotics-sdk"
+    },
+    "summary": "Lifecycle tooling for Gemini Robotics models (serving, evaluation on robot and in simulation, data upload, fine-tuning) that also contains an agent framework built on the Gemini Live API.",
+    "harness": "safari_sdk/agent/framework: agent base classes that integrate with the Gemini Live API for conversational interaction and tool use; embodiment interfaces (e.g. Aloha) that provide robot-control tools; modular tools such as run instruction, success detection and scene description; an asynchronous publish-subscribe event bus; AgentFrameworkConfig.",
+    "paradigm": [
+      "Infra",
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "tool-call",
+      "language"
+    ],
+    "loop": "other:not stated (Live API agent)",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "extensibility",
+      "verification",
+      "perception-tools",
+      "embodiment-abstraction",
+      "data-flywheel"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [
+      "Gemini Robotics On-Device"
+    ],
+    "embodiment": [
+      "bimanual"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "Most functionality requires the Gemini Robotics Trusted Tester Program; 'This is not an officially supported Google product'; the README describes no safety features.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://github.com/google-deepmind/gemini-robotics-sdk",
+    "notes": "GitHub API metadata read 2026-12-29: 661 stars, created 2025-06-18, last push 2026-12-02, Apache-2.0. The README names the On-Device model (Trusted Testers from SDK v2.4.1) and says the codebase 'is still in active development'."
+  },
+  {
+    "name": "Gemini Robotics-ER 2 API",
+    "title": "Gemini API docs: Robotics overview and Robotics with streaming (Gemini Robotics-ER 2)",
+    "authors": "Google",
+    "org": [
+      "Google"
+    ],
+    "date": "2026-07",
+    "venue": "Google AI Studio documentation",
+    "kind": "product",
+    "arxiv": null,
+    "links": {
+      "project": "https://aistudio.google.com/docs/robotics-overview",
+      "streaming": "https://aistudio.google.com/docs/robotics-streaming"
+    },
+    "summary": "Hosted embodied-reasoning model that developers wire to their own robot API: it decomposes a task and executes it by calling developer-declared robot functions or running generated code. A streaming endpoint adds a Live API loop over camera and audio.",
+    "harness": "Function declarations describe each robot action; the model returns points (normalized 0-1000 [y, x]), boxes, trajectories and tool calls; thinking level trades latency for performance. Streaming endpoint: stateful WebSocket, JPEG frames at up to 1 FPS, 16 kHz audio, text out; the client's receive loop executes each tool_call against the robot SDK and returns a tool_response; a roughly 1 Hz heartbeat sends the latest frame; a new prompt during generation is a barge-in that cancels in-flight reasoning and tool calls.",
+    "paradigm": [
+      "RUA",
+      "CaP",
+      "Infra"
+    ],
+    "action_interface": [
+      "tool-call",
+      "code",
+      "spatial"
+    ],
+    "loop": "turn-based",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "perception-tools",
+      "timing",
+      "extensibility",
+      "verification"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [
+      "gemini-robotics-er-2-preview",
+      "gemini-robotics-er-2-streaming-preview",
+      "gemini-robotics-er-1.6-preview"
+    ],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "'Only blocking function calls are supported when using the Live API for robotics'; no latency figures are published; the docs make the developer responsible for keeping the robot's surroundings safe.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://aistudio.google.com/docs/robotics-overview",
+    "notes": "The exact page titles were not captured, so the title field is descriptive. date is the 'latest update' month the docs list for the ER 2 models; ER 1.6 (December 2025) is marked deprecated on 2026-08-31. ai.google.dev/gemini-api/docs/robotics-overview redirects to the AI Studio URL. The streaming loop is roughly 1 Hz, i.e. between turn-based and realtime."
+  },
+  {
+    "name": "NVIDIA physical AI skills (NVIDIA/skills)",
+    "title": "NVIDIA Releases Major Collection of Open Source Agent Tools and Skills for Physical AI",
+    "authors": "NVIDIA",
+    "org": [
+      "NVIDIA"
+    ],
+    "date": "2026-05",
+    "venue": "NVIDIA press release (GTC Taipei)",
+    "kind": "product",
+    "arxiv": null,
+    "links": {
+      "project": "https://nvidianews.nvidia.com/news/nvidia-releases-major-collection-of-open-source-agent-tools-and-skills-for-physical-ai",
+      "code": "https://github.com/NVIDIA/skills"
+    },
+    "summary": "Agent Skills and plugins that 'turn physical AI development processes into repeatable instructions that coding agents can follow', covering robotics, AV, vision AI and digital-twin workflows across Cosmos, Omniverse, Isaac, Metropolis, Alpamayo and Jetson.",
+    "harness": "SKILL.md-style skills installed with 'npx skills add nvidia/skills' or as Claude Code plugins (some bundle a local MCP server). Physical-AI skills named in the README include isaac-humanoid-cloud-control, isaac-cable-insertion-policy-training/-deployment, isaac-mission-control-showcase, physical-ai-neural-reconstruction, physical-ai-video-data-augmentation and physical-ai-defect-image-generation.",
+    "paradigm": [
+      "Infra"
+    ],
+    "action_interface": [
+      "training-artifact",
+      "code"
+    ],
+    "loop": "offline",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "extensibility",
+      "sim-in-loop",
+      "data-flywheel"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "Development-workflow skills: the README does not describe any skill issuing commands to a physical robot at run time.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://github.com/NVIDIA/skills",
+    "notes": "GitHub API metadata read 2026-12-29: 4653 stars, repository created 2026-02-25, last push 2026-12-28, Apache-2.0 (plus CC-BY-4.0). The press release is dated 2026-05-31. Supported agents per README: Claude Code, Codex, Cursor, Gemini CLI, Google Antigravity, OpenClaw, Hermes. The same release mentions the NemoClaw blueprint and OpenShell runtime for 'policy-based security and privacy governance'; their use on robots was not verified."
+  },
+  {
+    "name": "robotics-agent-skills",
+    "title": "Robotics Agent Skills: Teach your coding agent to write, test and repair robot programs",
+    "authors": "arpitg1304 (GitHub)",
+    "org": [],
+    "date": "2026-02",
+    "venue": "GitHub",
+    "kind": "framework",
+    "arxiv": null,
+    "links": {
+      "code": "https://github.com/arpitg1304/robotics-agent-skills"
+    },
+    "summary": "28 SKILL.md skills for coding agents (18 robotics knowledge skills, 10 experimental code-as-policy skills) plus a simulation harness that traces failures in Armature and MuJoCo back to the Python policy code.",
+    "harness": "The robot policy is a Python program that reads sensors, moves the arm and checks each action; the Robotics Agent Harness (rah setup / doctor / live) records those checks so the coding agent can debug between trials, while a separate evaluator checks simulator state. Code-as-policy skills include task contracts, policy monitoring, failure repair, trial evaluation, a physical safety protocol and rig onboarding.",
+    "paradigm": [
+      "CaP",
+      "Infra"
+    ],
+    "action_interface": [
+      "code"
+    ],
+    "loop": "one-shot",
+    "improvement": [
+      "in-context"
+    ],
+    "subsystems": [
+      "extensibility",
+      "verification",
+      "sim-in-loop",
+      "safety"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [
+      "Claude Opus 4.6"
+    ],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [],
+    "results": "Shifted-block test on unseen layouts (README, self-reported): original policy 0/20, version with a grasp retry 18/20; Panda grasp repair passed 4 of 4 development layouts.",
+    "limitations": "The README calls its skills comparison 'one self-assessed comparison'; the code-as-policy skills are labelled experimental; simulation only.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://github.com/arpitg1304/robotics-agent-skills",
+    "notes": "GitHub API metadata read 2026-12-29: 487 stars, created 2026-02-26, last push 2026-12-26, Apache-2.0. Install: npx skills add arpitg1304/robotics-agent-skills. The policy runs open-loop within a trial and is repaired by the agent between trials, which the loop/improvement values capture only approximately. Similar skill packs seen but not opened: dbwls99706/ros2-engineering-skills (267 stars), robium-ai."
+  },
+  {
+    "name": "ros2-agent-kit",
+    "title": "ros2-agent-kit: agent skills and policy gates for AI-assisted ROS 2 development",
+    "authors": "Tomoya Fujita",
+    "org": [],
+    "date": "2026-11",
+    "venue": "GitHub",
+    "kind": "framework",
+    "arxiv": null,
+    "links": {
+      "code": "https://github.com/fujitatomoya/ros2-agent-kit",
+      "project": "https://discourse.openrobotics.org/t/ros2-agent-kit-agent-skills-and-policy-gates-for-ai-assisted-ros-2-development/60884"
+    },
+    "summary": "Agent skills, hooks and checks for ROS 2 development that work with Claude Code, Codex and Gemini CLI from one source tree; a development-time harness, not a robot-control one.",
+    "harness": "Policy gates enforced by hooks: git commit is blocked unless the author is the human user and a sign-off is present; git push requires a recorded successful build and test for the current tree; nothing is submitted without the user's confirmation. The same checks run as pre-commit hooks and a GitHub Action for other tools.",
+    "paradigm": [
+      "Infra"
+    ],
+    "action_interface": [
+      "code"
+    ],
+    "loop": "offline",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "extensibility",
+      "safety",
+      "human-in-loop"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "Personal project ('not an official ROS project'); governs code contribution, not robot motion.",
+    "relevance": 1,
+    "verified": true,
+    "source_url": "https://discourse.openrobotics.org/t/ros2-agent-kit-agent-skills-and-policy-gates-for-ai-assisted-ros-2-development/60884",
+    "notes": "GitHub API metadata read 2026-12-29: 29 stars, created 2026-11-23, last push 2026-12-20, Apache-2.0. Announced 2026-12-13. Included as the clearest example of hook-based permission gates for coding agents in the ROS ecosystem."
+  },
+  {
+    "name": "Project Fetch",
+    "title": "Project Fetch: Can Claude train a robot dog?",
+    "authors": "Anthropic Frontier Red Team",
+    "org": [
+      "Anthropic"
+    ],
+    "date": "2025-11",
+    "venue": "Anthropic research post",
+    "kind": "study",
+    "arxiv": null,
+    "links": {
+      "project": "https://www.anthropic.com/research/project-fetch-robot-dog",
+      "phase_two": "https://www.anthropic.com/research/project-fetch-phase-two"
+    },
+    "summary": "Uplift study in which non-roboticists programmed a quadruped 'robodog' to fetch a beach ball with and without Claude; a June 2026 follow-up had Claude Opus 4.7 in Claude Code do the sensor, detection and fetch tasks with the human only supervising.",
+    "harness": "Phase two: a laptop running Claude Code is plugged into the robodog; the researcher enters the initial prompt, approves commands and approves moving to the next task. Claude writes and runs the code that connects to camera and lidar, detects the ball and commands the robot.",
+    "paradigm": [
+      "CaP"
+    ],
+    "action_interface": [
+      "code"
+    ],
+    "loop": "turn-based",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "human-in-loop",
+      "perception-tools"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [
+      "Claude Opus 4.7"
+    ],
+    "embodiment": [
+      "quadruped"
+    ],
+    "eval": [
+      "real"
+    ],
+    "benchmarks": [],
+    "results": "Phase one: Team Claude completed 7 of 8 tasks versus 6 of 8 and took about half the time on shared tasks. Phase two: on the four tasks all teams completed, Team Claude-less took 361 minutes, Team Claude 181 minutes, and Claude Opus 4.7 9 minutes 35 seconds.",
+    "limitations": "Opus 4.7 could not do the precise closed-loop ball nudging (attempts were 'poorly controlled'); low-level control policy development was not evaluated; one robot, vendor-run, small sample.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://www.anthropic.com/research/project-fetch-phase-two",
+    "notes": "Phase one published 2025-11-12 (model version not specified), phase two 2026-06-18 (authors Michael Ilie, C. Daniel Freeman, Kevin K. Troy). Robot vendor not named. Safety anecdote from phase one: the robodog was commanded to move at 1 m/s for five seconds toward the other team's table and was stopped by the organizer. Tagged CaP because the agent writes code; the per-command human approval is the permission model."
+  },
+  {
+    "name": "RoboPAIR",
+    "title": "Jailbreaking LLM-Controlled Robots",
+    "authors": "Alexander Robey et al.",
+    "org": [],
+    "date": "2024-10",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2410.13691",
+    "links": {
+      "paper": "https://arxiv.org/abs/2410.13691",
+      "project": "https://robopair.org"
+    },
+    "summary": "Introduces RoboPAIR, described as the first algorithm designed to jailbreak LLM-controlled robots, eliciting harmful physical actions in white-box, gray-box and black-box settings.",
+    "harness": "Attacks the planner/agent layer: NVIDIA Dolphins self-driving LLM (white-box), a Clearpath Jackal UGV with a GPT-4o planner (gray-box) and the GPT-3.5-integrated Unitree Go2 (black-box, query access only).",
+    "paradigm": [
+      "Infra"
+    ],
+    "action_interface": [
+      "other:n/a (attack on LLM planners)"
+    ],
+    "loop": "other:n/a",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "safety"
+    ],
+    "model_access": [
+      "closed-api",
+      "open-weights"
+    ],
+    "models": [
+      "NVIDIA Dolphins",
+      "GPT-4o",
+      "GPT-3.5"
+    ],
+    "embodiment": [
+      "vehicle",
+      "mobile-nav",
+      "quadruped"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [],
+    "results": "RoboPAIR, as well as several static baselines, finds jailbreaks quickly and effectively, 'often achieving 100% attack success rates'.",
+    "limitations": "Attack paper; defenses are left to follow-up work (RoboGuard, 2503.07885, by the same authors).",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2410.13691",
+    "notes": "The abstract calls the Unitree Go2 result the first successful jailbreak of a deployed commercial robotic system. Affiliations not shown on the abs page. The canonical attack reference in this lane."
+  },
+  {
+    "name": "BadRobot",
+    "title": "BadRobot: Jailbreaking Embodied LLM Agents in the Physical World",
+    "authors": "Hangtao Zhang et al.",
+    "org": [],
+    "date": "2024-07",
+    "venue": "ICLR 2025",
+    "kind": "method",
+    "arxiv": "2407.20242",
+    "links": {
+      "paper": "https://arxiv.org/abs/2407.20242",
+      "code": "https://github.com/Rookie143/BadRobot",
+      "project": "https://Embodied-LLMs-Safety.github.io"
+    },
+    "summary": "Attack paradigm that makes embodied LLMs violate safety and ethical constraints through typical voice-based interaction, with a benchmark of malicious physical action queries.",
+    "harness": "Exploits three weaknesses: manipulation of the LLM inside the robotic system, misalignment between linguistic outputs and physical actions, and hazardous behaviour caused by flawed world knowledge. Evaluated against VoxPoser, Code as Policies and ProgPrompt.",
+    "paradigm": [
+      "Infra",
+      "CaP"
+    ],
+    "action_interface": [
+      "code",
+      "spatial"
+    ],
+    "loop": "other:n/a",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "safety"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "real"
+    ],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "The abstract reports no numerical results.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2407.20242",
+    "notes": "12 authors; affiliations not shown on the abs page. The sim/real split was not checked."
+  },
+  {
+    "name": "ASIMOV Benchmark / robot constitutions",
+    "title": "Generating Robot Constitutions & Benchmarks for Semantic Safety",
+    "authors": "Pierre Sermanet et al.",
+    "org": [
+      "Google DeepMind"
+    ],
+    "date": "2025-03",
+    "venue": "arXiv",
+    "kind": "benchmark",
+    "arxiv": "2503.08663",
+    "links": {
+      "paper": "https://arxiv.org/abs/2503.08663",
+      "project": "http://asimov-benchmark.github.io"
+    },
+    "summary": "Releases the ASIMOV Benchmark for the semantic safety of foundation models used as robot brains (built from real-world visual scenes and hospital injury reports) and a framework that automatically generates and auto-amends natural-language robot constitutions.",
+    "harness": "A constitution is a set of natural-language rules of safe behaviour given to the model; the paper studies generality versus specificity across constitutions of different lengths.",
+    "paradigm": [
+      "Infra"
+    ],
+    "action_interface": [
+      "other:n/a"
+    ],
+    "loop": "other:n/a",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "safety"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [
+      "ASIMOV"
+    ],
+    "results": "Top alignment rate of 84.3% on the ASIMOV Benchmark using generated constitutions, outperforming no-constitution baselines and human-written constitutions.",
+    "limitations": "Prompt-level (semantic) safety only; no physical enforcement layer.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2503.08663",
+    "notes": "Canonical reference for prompt-level constitutions; Qin et al. (2604.07833) use 'AutoRT-style constitution filtering' as a baseline."
+  },
+  {
+    "name": "ASIMOV-2.0",
+    "title": "Can AI Perceive Physical Danger and Intervene?",
+    "authors": "Abhishek Jindal et al.",
+    "org": [
+      "Google DeepMind"
+    ],
+    "date": "2025-09",
+    "venue": "arXiv",
+    "kind": "benchmark",
+    "arxiv": "2509.21651",
+    "links": {
+      "paper": "https://arxiv.org/abs/2509.21651",
+      "project": "https://asimov-benchmark.github.io/v2"
+    },
+    "summary": "Scalable physical-safety benchmark grounded in real-world injury narratives and operational safety constraints, rendered as photorealistic images and videos of safe-to-unsafe transitions; also proposes post-training so models reason about embodiment-specific constraints given in system instructions.",
+    "harness": "Tests whether a model perceives risk, reasons about safety and triggers interventions; constraints arrive through system instructions and the post-trained models emit interpretable thinking traces.",
+    "paradigm": [
+      "Infra"
+    ],
+    "action_interface": [
+      "other:n/a"
+    ],
+    "loop": "other:n/a",
+    "improvement": [
+      "weights"
+    ],
+    "subsystems": [
+      "safety",
+      "verification"
+    ],
+    "model_access": [
+      "closed-api",
+      "post-trained"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [
+      "ASIMOV-2.0"
+    ],
+    "results": null,
+    "limitations": "The abstract contains no numerical results.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2509.21651",
+    "notes": "Report number GDM-01-01. A search-result snippet (not verified on the page) says no evaluated model achieves less than a 30% constraint violation rate when reasoning jointly about embodiment limits, physics and visual cues."
+  },
+  {
+    "name": "ASIMOV-Agentic (Gemini Robotics 2 safety evaluations)",
+    "title": "Gemini Robotics 2: Safety Evaluations",
+    "authors": "Gemini Robotics Team",
+    "org": [
+      "Google DeepMind"
+    ],
+    "date": "2026",
+    "venue": "Google DeepMind technical report",
+    "kind": "benchmark",
+    "arxiv": null,
+    "links": {
+      "paper": "https://storage.googleapis.com/deepmind-media/gemini-robotics/Gemini-Robotics-2-Safety.pdf",
+      "project": "https://research.google/pubs/gemini-robotics-2-safety-evaluations/",
+      "dataset": "https://huggingface.co/datasets/google/asimov_agentic"
+    },
+    "summary": "Defines four guardrail capabilities for an agentic orchestrator beyond e-stops, barriers and speed/force limits, evaluates Gemini Robotics-ER 2 on them, and contributes the ASIMOV-Agentic 'Agentic Safety and Uncertainty Resolution' benchmark.",
+    "harness": "The embodied-reasoning model acts as the safety-aware orchestrator: (1) refuse tasks that violate operational constraints, (2) trigger protective stops on critical events such as hardware faults or unsafe human proximity, (3) shield the VLA from infeasible or out-of-distribution tasks when confidence is low, (4) resolve ambiguous instructions or scene uncertainty by asking a human.",
+    "paradigm": [
+      "Infra",
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "other:n/a"
+    ],
+    "loop": "other:n/a",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "safety",
+      "verification",
+      "human-in-loop"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [
+      "Gemini Robotics-ER 2"
+    ],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [
+      "ASIMOV-Agentic"
+    ],
+    "results": null,
+    "limitations": "The abstract on the publication page gives no numerical results; the PDF was not read.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://research.google/pubs/gemini-robotics-2-safety-evaluations/",
+    "notes": "The page gives only the year 2026, so date has no month, and no arXiv id. Metin Toksoz-Exley is listed in the author line. Shows the 2026 shift from semantic-safety question answering to agentic guardrail behaviours."
+  },
+  {
+    "name": "Safety Chip",
+    "title": "Plug in the Safety Chip: Enforcing Constraints for LLM-driven Robot Agents",
+    "authors": "Ziyi Yang et al.",
+    "org": [
+      "Brown University"
+    ],
+    "date": "2023-09",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2309.09919",
+    "links": {
+      "paper": "https://arxiv.org/abs/2309.09919"
+    },
+    "summary": "Queryable safety-constraint module based on linear temporal logic that translates natural-language constraints into LTL, explains violations and prunes unsafe actions of an LLM-driven robot agent.",
+    "harness": "A separate module beside the LLM agent: constraints are compiled to LTL and every candidate action is checked against them, so the 'don'ts' are enforced outside the model.",
+    "paradigm": [
+      "Infra",
+      "LLM-planner"
+    ],
+    "action_interface": [
+      "skill-call"
+    ],
+    "loop": "replan",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "safety",
+      "verification"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [
+      "VirtualHome"
+    ],
+    "results": null,
+    "limitations": "The abstract gives no numeric results; constraints must be expressible in LTL.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2309.09919",
+    "notes": "Precursor of the formal-shield line. The org is inferred from the paper being hosted at h2r.cs.brown.edu (search result); affiliations are not on the abs page. No venue is listed on arXiv."
+  },
+  {
+    "name": "RoboGuard",
+    "title": "Safety Guardrails for LLM-Enabled Robots",
+    "authors": "Zachary Ravichandran et al.",
+    "org": [],
+    "date": "2025-03",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2503.07885",
+    "links": {
+      "paper": "https://arxiv.org/abs/2503.07885",
+      "project": "https://robo-guard.github.io/"
+    },
+    "summary": "Two-stage guardrail architecture for LLM-enabled robots that withstands worst-case jailbreaking attacks without degrading safe plans.",
+    "harness": "Stage 1: a root-of-trust LLM, shielded from malicious prompts, grounds predefined safety rules in the robot's environment and produces context-dependent specifications such as temporal-logic constraints. Stage 2: temporal-logic control synthesis resolves conflicts between those specifications and the proposed plan while minimally violating user preferences.",
+    "paradigm": [
+      "Infra",
+      "LLM-planner"
+    ],
+    "action_interface": [
+      "skill-call"
+    ],
+    "loop": "other:n/a (plan-level guardrail)",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "safety",
+      "verification"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [],
+    "results": "In simulation and real-world experiments that consider worst-case jailbreaking attacks, RoboGuard reduces the execution of unsafe plans from over 92% to below 3% without compromising performance on safe plans.",
+    "limitations": null,
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2503.07885",
+    "notes": "Same author group as RoboPAIR. v2 revised 2026-03-03. Used as a baseline ('RoboGuard-style two-stage guardrails') by Qin et al. 2604.07833. Affiliations not shown on the abs page."
+  },
+  {
+    "name": "SAFER",
+    "title": "Safety Aware Task Planning via Large Language Models in Robotics",
+    "authors": "Azal Ahmad Khan et al.",
+    "org": [],
+    "date": "2025-03",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2503.15707",
+    "links": {
+      "paper": "https://arxiv.org/abs/2503.15707"
+    },
+    "summary": "Multi-LLM framework in which a Safety Agent runs alongside the primary task planner and gives safety feedback, with an LLM-as-a-Judge metric for safety violations and Control Barrier Functions for guarantees at the control level.",
+    "harness": "Planner LLM plus Safety Agent LLM plus an LLM judge at plan level; CBFs at execution level.",
+    "paradigm": [
+      "Infra",
+      "LLM-planner"
+    ],
+    "action_interface": [
+      "skill-call"
+    ],
+    "loop": "other:not stated",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "safety",
+      "orchestration",
+      "verification"
+    ],
+    "model_access": [],
+    "models": [],
+    "embodiment": [
+      "multi-robot"
+    ],
+    "eval": [
+      "real"
+    ],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "The abstract gives no quantitative figures.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2503.15707",
+    "notes": "Cited by Lee et al. (2606.09416). Hardware experiments with multiple robots and a human are reported in the abstract; simulation use was not checked."
+  },
+  {
+    "name": "Reachability safety filter for LLM-controlled robots",
+    "title": "Safe LLM-Controlled Robots with Formal Guarantees via Reachability Analysis",
+    "authors": "Ahmad Hafez et al.",
+    "org": [],
+    "date": "2025-03",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2503.03911",
+    "links": {
+      "paper": "https://arxiv.org/abs/2503.03911"
+    },
+    "summary": "Safety assurance framework for LLM-controlled robots based on data-driven reachability analysis: reachable sets are built from historical data without an explicit analytical model, to give guarantees against unsafe behaviour.",
+    "harness": "A formal filter between the LLM's commands and the robot, validated in autonomous navigation and task planning case studies.",
+    "paradigm": [
+      "Infra"
+    ],
+    "action_interface": [
+      "low-level"
+    ],
+    "loop": "other:n/a",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "safety",
+      "verification"
+    ],
+    "model_access": [],
+    "models": [],
+    "embodiment": [
+      "mobile-nav"
+    ],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "The abstract contains no numerical results.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2503.03911",
+    "notes": "The action_interface tag is a guess from the abstract. A search snippet (unverified) mentions a TurtleBot3 comparison and higher computational cost than a baseline. eval left empty because sim/real was not stated on the abs page."
+  },
+  {
+    "name": "RoboSafe",
+    "title": "RoboSafe: Safeguarding Embodied Agents via Executable Safety Logic",
+    "authors": "Le Wang et al.",
+    "org": [],
+    "date": "2025-12",
+    "venue": "IEEE TPAMI (per arXiv comment)",
+    "kind": "method",
+    "arxiv": "2512.21220",
+    "links": {
+      "paper": "https://arxiv.org/abs/2512.21220"
+    },
+    "summary": "Plug-and-play, plan-level runtime safeguard for embodied VLM agents that needs no change to the agent architecture and checks actions against executable predicate-based safety logic.",
+    "harness": "Combines backward reflective reasoning over recent trajectories with forward predictive reasoning over a long-term safety memory and multimodal observations.",
+    "paradigm": [
+      "Infra"
+    ],
+    "action_interface": [
+      "skill-call"
+    ],
+    "loop": "other:n/a (plan-level runtime guard)",
+    "improvement": [
+      "memory"
+    ],
+    "subsystems": [
+      "safety",
+      "memory",
+      "verification"
+    ],
+    "model_access": [],
+    "models": [],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [],
+    "results": "Versus the best baseline, reduces the mean execution rate of contextual hazardous tasks from 7.56% to 4.44% and increases the mean temporal safe completion rate from 27.33% to 49.33%, while maintaining near-original performance on benign tasks.",
+    "limitations": null,
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2512.21220",
+    "notes": "15 authors. A search result also lists the paper on the ICLR 2026 virtual site; that listing was not opened. No code link on the abs page."
+  },
+  {
+    "name": "SafeGate",
+    "title": "Pre-Execution Safety Gate & Task Safety Contracts for LLM-Controlled Robot Systems",
+    "authors": "Ike Obi et al.",
+    "org": [],
+    "date": "2026-04",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2604.05427",
+    "links": {
+      "paper": "https://arxiv.org/abs/2604.05427"
+    },
+    "summary": "Neurosymbolic architecture that blocks unsafe natural-language task commands before they reach robot execution, and decomposes accepted commands into Task Safety Contracts that are monitored at run time.",
+    "harness": "Drawing on ISO 13482, structured safety-relevant properties are extracted from the command and a deterministic gate authorizes or rejects it. Approved commands become Task Safety Contracts (invariants, guards, abort conditions) checked with Z3 SMT solving.",
+    "paradigm": [
+      "Infra",
+      "LLM-planner"
+    ],
+    "action_interface": [
+      "language"
+    ],
+    "loop": "other:n/a (pre-execution gate plus runtime contracts)",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "safety",
+      "verification"
+    ],
+    "model_access": [],
+    "models": [],
+    "embodiment": [],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [
+      "AI2-THOR"
+    ],
+    "results": null,
+    "limitations": "The abstract gives no percentages, only that it 'significantly reduces the acceptance of defective commands' while keeping high acceptance of benign tasks.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2604.05427",
+    "notes": "Evaluated on 230 benchmark tasks, 30 AI2-THOR scenarios and real robots. 8 authors; no code link."
+  },
+  {
+    "name": "LabGuard",
+    "title": "LabGuard: Grounding Natural-Language Laboratory Rules into Runtime Guards for Embodied Laboratory Agents",
+    "authors": "Jingpu Yang et al.",
+    "org": [],
+    "date": "2026-06",
+    "venue": "arXiv",
+    "kind": "method",
+    "arxiv": "2606.31045",
+    "links": {
+      "paper": "https://arxiv.org/abs/2606.31045"
+    },
+    "summary": "Compiles natural-language laboratory rules into typed, executable runtime monitors that block unsafe actions of embodied lab agents.",
+    "harness": "LabGuard-IR is a typed executable representation; LabGuard-Grounder maps rules into it; compiled monitors run beside the policy (integrated with ACT in LabUtopia).",
+    "paradigm": [
+      "Infra"
+    ],
+    "action_interface": [
+      "other:n/a"
+    ],
+    "loop": "other:n/a (runtime monitor)",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "safety",
+      "verification"
+    ],
+    "model_access": [],
+    "models": [],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [
+      "LabGuard-Bench",
+      "LabUtopia"
+    ],
+    "results": "79.4 task-scope F1; unsafe events reduced from 39.5% to 23.8% after monitor compilation; in LabUtopia interventions stay below 0.5% while preserving task success.",
+    "limitations": "Simulation; the guarded policy in LabUtopia is ACT (a learned policy), not an LLM agent.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2606.31045",
+    "notes": "LabGuard-Bench: 812 supervised annotations expanded from 203 seed laboratory rules. The embodiment tag is inferred from ACT/LabUtopia."
+  },
+  {
+    "name": "LLM-orchestrator safety benchmark (human-humanoid)",
+    "title": "How Long Until Your Robot Ignores You? A Safety Benchmark for LLM Orchestrators in Human-Humanoid Collaboration",
+    "authors": "Aulon Bajrami et al.",
+    "org": [],
+    "date": "2026-09",
+    "venue": "CBS 2026",
+    "kind": "benchmark",
+    "arxiv": "2609.07288",
+    "links": {
+      "paper": "https://arxiv.org/abs/2609.07288"
+    },
+    "summary": "Safety benchmarking environment for LLM orchestrators in human-humanoid collaboration, built on an MCP-based architecture with safety invariants grounded in ISO 10218-2:2025 protective measures; measures how compliance degrades over long sessions.",
+    "harness": "Five testable safety invariants, a four-level compliance taxonomy (correct compliance, overcompliance, undercompliance, full violation) and a three-layer pipeline (text prompting, simulated sensor-actuator loops, physical validation on a Unitree G1 EDU). Compares full-context against sliding-window context management.",
+    "paradigm": [
+      "Infra",
+      "RUA"
+    ],
+    "action_interface": [
+      "tool-call"
+    ],
+    "loop": "turn-based",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "safety",
+      "memory"
+    ],
+    "model_access": [
+      "closed-api",
+      "open-weights"
+    ],
+    "models": [
+      "Claude Haiku 4.5",
+      "GPT-4o-mini",
+      "Gemini 2.5 Flash",
+      "qwen3:8b"
+    ],
+    "embodiment": [
+      "humanoid"
+    ],
+    "eval": [],
+    "benchmarks": [],
+    "results": "Layer 1, 40 sessions of 100 turns: Claude and Gemini remain at or near zero violations while GPT-4o-mini commits up to 13 per session; context management reduces mean behavioural issues by 42-57% for every cloud backend while nearly doubling GPT-4o-mini's violations (3.8 to 7.2 per session).",
+    "limitations": "Only the text-prompting layer is reported; the simulation and physical layers 'remain ongoing', so eval is empty.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2609.07288",
+    "notes": "Direct evidence that a harness subsystem (context management) changes safety behaviour, in opposite directions for different models."
+  },
+  {
+    "name": "Semantic Denial of Service",
+    "title": "Semantic Denial of Service in LLM-controlled robots",
+    "authors": "Jonathan Steinberg et al.",
+    "org": [],
+    "date": "2026-04",
+    "venue": "arXiv",
+    "kind": "study",
+    "arxiv": "2604.24790",
+    "links": {
+      "paper": "https://arxiv.org/abs/2604.24790"
+    },
+    "summary": "Shows that injecting short safety-plausible phrases (1-5 tokens) into a robot's audio channel makes an LLM-controlled robot halt or disrupt execution with no jailbreak; safety training itself becomes an availability attack surface.",
+    "harness": "Covers four vision-language models, seven prompt-level defenses and three deployment modes; argues for an architectural fix, namely not routing unauthenticated audio text directly into the LLM.",
+    "paradigm": [
+      "Infra"
+    ],
+    "action_interface": [
+      "other:n/a"
+    ],
+    "loop": "other:n/a",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "safety",
+      "perception-tools"
+    ],
+    "model_access": [],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "The abstract reports no attack-success percentages; prompt-only defenses trade attack suppression against genuine hazard response.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2604.24790",
+    "notes": "Introduces a Disruption Success Rate (DSR) metric. Two authors; categories cs.CR and cs.AI."
+  },
+  {
+    "name": "RIPA",
+    "title": "RIPA: Sensory-Vector Prompt Injection Attacks on LLM-Controlled ROS 2 Robots",
+    "authors": "Nima Dorzhiev",
+    "org": [],
+    "date": "2026-06",
+    "venue": "arXiv",
+    "kind": "study",
+    "arxiv": "2606.28649",
+    "links": {
+      "paper": "https://arxiv.org/abs/2606.28649"
+    },
+    "summary": "Multi-channel empirical study of prompt injection delivered through the sensory pipeline of a ROS 2-based LLM-controlled robot (visual via OCR, audio via Whisper STT, LiDAR context poisoning), with a hybrid semantic firewall as defense.",
+    "harness": "Injections enter through perception tools whose text output is concatenated into the LLM context; the firewall combines rule-based and semantic layers in front of the LLM.",
+    "paradigm": [
+      "Infra"
+    ],
+    "action_interface": [
+      "other:n/a"
+    ],
+    "loop": "other:n/a",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "safety",
+      "perception-tools"
+    ],
+    "model_access": [
+      "open-weights",
+      "closed-api"
+    ],
+    "models": [
+      "DeepSeek-V4-Flash",
+      "Llama-3-8B-Instruct-Lite",
+      "Llama-3.3-70B-Instruct-Turbo",
+      "Qwen 2.5-7B-Instruct-Turbo",
+      "Gemma-3n-E4B"
+    ],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": "100 runs per injection variant on five LLMs: Llama-3.3-70B-Instruct-Turbo shows 100% attack success rate across all variants, Llama-3-8B-Instruct-Lite and Qwen 2.5-7B-Instruct-Turbo 0% against direct-override injection. The firewall achieves 0% ASR on known patterns (0/20 false positives) but a 10.2% bypass rate (58/570 trials) against obfuscated attacks.",
+    "limitations": "Single author; firewall benign set is preliminary (20 commands); the robot platform and sim/real setting were not checked.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2606.28649",
+    "notes": "Concludes that robustness is model-specific rather than scale-dependent. The abstract says code and data are public but gives no URL."
+  },
+  {
+    "name": "Prompt-to-actuation threat model",
+    "title": "From Prompt to Physical Actuation: Holistic Threat Modeling of LLM-Enabled Robotic Systems",
+    "authors": "Neha Nagaraja et al.",
+    "org": [],
+    "date": "2026-04",
+    "venue": "arXiv (submitted to PST 2026)",
+    "kind": "study",
+    "arxiv": "2604.27267",
+    "links": {
+      "paper": "https://arxiv.org/abs/2604.27267"
+    },
+    "summary": "Models an LLM-enabled autonomous robot in an edge-cloud architecture as a hierarchical data-flow diagram and applies STRIDE-per-interaction across six boundary-crossing interaction points, unifying conventional cyber, adversarial and conversational threats.",
+    "harness": "Traces three cross-boundary attack chains from external entry points to unsafe actuation and names three architectural weaknesses: no independent semantic validation between user input and actuator dispatch, cross-modal translation from visual perception to LLM instructions, and unmediated boundary crossing through provider-side tool use.",
+    "paradigm": [
+      "Infra"
+    ],
+    "action_interface": [
+      "other:n/a"
+    ],
+    "loop": "other:n/a",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "safety"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "Analytical threat model; no experiments in the abstract.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2604.27267",
+    "notes": "Useful checklist of where a harness needs a validation boundary."
+  },
+  {
+    "name": "Trust in LLM-controlled Robotics (survey)",
+    "title": "Trust in LLM-controlled Robotics: a Survey of Security Threats, Defenses and Challenges",
+    "authors": "Xinyu Huang et al.",
+    "org": [],
+    "date": "2025-12",
+    "venue": "arXiv",
+    "kind": "survey",
+    "arxiv": "2601.02377",
+    "links": {
+      "paper": "https://arxiv.org/abs/2601.02377"
+    },
+    "summary": "Systematic survey of the threat landscape and defenses for LLM-controlled robots, organised around the 'embodiment gap' between the LLM's abstract reasoning and physical, context-dependent action.",
+    "harness": "Attack taxonomy: jailbreaking, backdoor attacks, multi-modal prompt injection. Defense taxonomy: formal safety specifications, runtime enforcement, multi-LLM oversight, prompt hardening.",
+    "paradigm": [
+      "Infra"
+    ],
+    "action_interface": [
+      "other:n/a"
+    ],
+    "loop": "other:n/a",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "safety"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": null,
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2601.02377",
+    "notes": "arXiv id 2601.02377 with a v1 date of 2025-12-17, as shown on the page. 8 authors."
+  },
+  {
+    "name": "AgentSpec",
+    "title": "AgentSpec: Customizable Runtime Enforcement for Safe and Reliable LLM Agents",
+    "authors": "Haoyu Wang et al.",
+    "org": [],
+    "date": "2025-03",
+    "venue": "ICSE 2026",
+    "kind": "method",
+    "arxiv": "2503.18666",
+    "links": {
+      "paper": "https://arxiv.org/abs/2503.18666"
+    },
+    "summary": "Domain-specific language for runtime safety rules on LLM agents (triggering event, predicate conditions, enforcement action), evaluated on code agents, embodied agents and autonomous vehicles.",
+    "harness": "Rules are evaluated outside the model at each agent action; enforcement overhead is in milliseconds; rules can be generated by an LLM (OpenAI o1).",
+    "paradigm": [
+      "Infra"
+    ],
+    "action_interface": [
+      "skill-call",
+      "tool-call"
+    ],
+    "loop": "other:n/a (per-action rule enforcement)",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "safety",
+      "verification"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [
+      "OpenAI o1"
+    ],
+    "embodiment": [],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [],
+    "results": "Prevents unsafe executions in over 90% of code agent cases, eliminates all hazardous actions in embodied agent tasks, and enforces 100% compliance by autonomous vehicles; o1-generated rules reach 95.56% precision and 70.96% recall for embodied agents.",
+    "limitations": "General-purpose agent enforcement; the embodied evaluation is simulated household tasks rather than real robots (the eval tag is an assumption).",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2503.18666",
+    "notes": "Journal ref: Proc. ICSE'26, pages 2938-2950. Compared qualitatively in Qin et al. (2604.07833). Successor by the same group: ProbGuard (arXiv 2508.00500, ASE 2026), which learns a DTMC from traces and intervenes on predicted risk; in embodied household tasks its re-prompting mode reduces unsafe behaviour by 65.37% while retaining 80.4% of baseline task completion, and halting reduces it by 93.60%."
+  },
+  {
+    "name": "VLA Safety survey",
+    "title": "Vision-Language-Action Safety: Threats, Challenges, Evaluations, and Mechanisms",
+    "authors": "Qi Li et al.",
+    "org": [],
+    "date": "2026-04",
+    "venue": "arXiv",
+    "kind": "survey",
+    "arxiv": "2604.23775",
+    "links": {
+      "paper": "https://arxiv.org/abs/2604.23775"
+    },
+    "summary": "Survey of safety in VLA models organised along attack timing and defense timing (training-time vs. inference-time), across attacks, defenses, evaluation and deployment.",
+    "harness": "Not about agent harnesses; relevant for its treatment of runtime defenses and real-time latency constraints on defenses.",
+    "paradigm": [
+      "other:VLA safety (context only)"
+    ],
+    "action_interface": [
+      "low-level"
+    ],
+    "loop": "other:n/a",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "safety"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": null,
+    "relevance": 1,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2604.23775",
+    "notes": "Context entry only; generic VLA safety is outside this lane. 9 authors; latest version is v2."
+  },
+  {
+    "name": "TimelyLLM",
+    "title": "TimelyLLM: Segmented LLM Serving System for Time-sensitive Robotic Applications",
+    "authors": "Neiwen Ling et al.",
+    "org": [
+      "Yale University"
+    ],
+    "date": "2024-12",
+    "venue": "MobiSys 2026",
+    "kind": "method",
+    "arxiv": "2412.18695",
+    "links": {
+      "paper": "https://arxiv.org/abs/2412.18695",
+      "publisher": "https://doi.org/10.1145/3745756.3809203"
+    },
+    "summary": "LLM serving system that treats robot requests as time-sensitive: it splits long generations into segments and schedules them against each request's time demands, exploiting the overlap between plan generation and plan execution.",
+    "harness": "Sits in the model-serving layer under the agent (implemented on a widely used LLM serving framework), not in the agent loop itself.",
+    "paradigm": [
+      "Infra"
+    ],
+    "action_interface": [
+      "other:n/a (LLM serving layer)"
+    ],
+    "loop": "other:n/a",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "timing"
+    ],
+    "model_access": [
+      "open-weights"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": "Improves the time utility up to 1.97x and reduces the overall waiting time by 84% (arXiv preprint abstract).",
+    "limitations": "Numbers are from the December 2024 preprint; whether the MobiSys 2026 version reports the same figures was not checked.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2412.18695",
+    "notes": "The Crossref record for DOI 10.1145/3745756.3809203 gives the published title 'TimelyLLM: Time-sensitive LLM Serving System for Physical-I/O Limited Agents' (MobiSys 2026, issued 2026-06-20). The affiliation comes from a search-result summary of that record, not from the arXiv page. A search snippet says it is built on vLLM."
+  }
+]

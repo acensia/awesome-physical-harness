@@ -1,0 +1,2844 @@
+[
+  {
+    "name": "Self-Improving Embodied Agents (EVA survey)",
+    "title": "Self-Improving Embodied Agents: Making the Leap from Virtual to Real Worlds",
+    "authors": "Chang Dong et al. (25 authors)",
+    "org": [],
+    "date": "2026-11",
+    "venue": "arXiv",
+    "kind": "survey",
+    "arxiv": "2611.39809",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.39809",
+      "project": "http://roboprobe.org/blog/self-improving-embodied-agents/"
+    },
+    "summary": "Survey organised around EVA (Embodied Virtual-to-Real Agents), a proposed path in which an embodied agent self-improves in progressively more realistic environments before entering the real world. Three trunks: Environment Construction, Embodied Agents, Towards Recursive Self-Improvement.",
+    "harness": "Defines an embodied agent as A = (foundation model, harness H, embodiment B) and the harness as all software outside the foundation model (following Barbaste et al.), made of tools, orchestration and memory. Splits robot control into three levels: Agent as System 2, Code as Policy, LLM as Policy. RSI routes: environment, foundation model, harness (context; tool and orchestration; policy model), embodiment.",
+    "paradigm": [
+      "CaP",
+      "RUA",
+      "RSI",
+      "VLA-harness"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [
+      "memory",
+      "skill-library",
+      "harness-edit",
+      "weights",
+      "policy-training",
+      "meta"
+    ],
+    "subsystems": [
+      "memory",
+      "orchestration",
+      "motion-tools",
+      "perception-tools",
+      "verification",
+      "sim-in-loop"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [
+      "LIBERO",
+      "SIMPLER",
+      "RoboTwin 2.0",
+      "EmbodiedBench",
+      "RoboCasa365",
+      "CaP-X",
+      "RoboDojo",
+      "RoboLab",
+      "RoboMemArena",
+      "PARTNR",
+      "EmbodiedSWE",
+      "LADDER",
+      "KinDER",
+      "RobotWorld"
+    ],
+    "results": null,
+    "limitations": "EVA is described by the authors as an early-stage concept; a change is 'kept' only if success on later tasks does not fall, and the survey notes many systems use a weaker gate.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2611.39809v2",
+    "notes": "Closest existing source to the CaP / RUA / RSI split: its three control levels are Agent-as-System-2 / Code-as-Policy / LLM-as-Policy, with RSI as a separate trunk. 'RUA' is not defined in the text read. Strict RSI is defined as improvement that also reaches the improvement process. Only the first ~100k characters and part of the second half of the HTML were read; Sections 4.3-6 body text not read. Tags here mean 'topics covered', not properties of one system."
+  },
+  {
+    "name": "Towards Agentic Robots (MDEH survey)",
+    "title": "Towards Agentic Robots: Model, Data, Environment, and Harness",
+    "authors": "Chonghan Qin et al. (16 authors)",
+    "org": [
+      "MMLab (CUHK)",
+      "FDU",
+      "NovaXBot",
+      "THU"
+    ],
+    "date": "2026-10",
+    "venue": "arXiv",
+    "kind": "survey",
+    "arxiv": "2610.20442",
+    "links": {
+      "paper": "https://arxiv.org/abs/2610.20442",
+      "code": "https://github.com/chonghanqin/Awesome-Agentic-Robots"
+    },
+    "summary": "Survey that sorts agentic-robot research into seventeen categories under four domains (Model, Data, Environment, Harness), after tracing the path from conventional policies to VLAs, world(-action) models and agentic systems.",
+    "harness": "Harness domain = how agents coordinate models, tools and robot skills to execute tasks, using memory and execution feedback to monitor progress and recover. Six harness categories: Orchestration, Memory, Monitoring and Recovery, Skills, Infrastructure, Layered Systems.",
+    "paradigm": [
+      "VLA-harness",
+      "CaP",
+      "RUA",
+      "Infra"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [],
+    "subsystems": [
+      "orchestration",
+      "memory",
+      "verification",
+      "extensibility",
+      "timing",
+      "data-flywheel",
+      "sim-in-loop"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "Organised by function of the agent, not by action interface or loop; the terms 'robot-use agent' and 'recursive self-improvement' were not found in the text read.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2610.20442v2",
+    "notes": "Top-level categories exactly: Model {Training, Perception, Planning, Robot Control, Adaptation}; Data {Collection, Annotation, Refinement}; Environment {Reconstruction, Task Generation, Benchmarking}; Harness {Orchestration, Memory, Monitoring and Recovery, Skills, Infrastructure, Layered Systems}. Section 8 open problems (headings): Fair Benchmarking, Real-robot Agentic Robotics, Efficient Robot Use, Cross-Embodiment Generalization. Companion repo: 250 stars, last push 2026-12-25 (GitHub API, 2026-12-29); repo README says v2 (2026-12-03) adds 55 works."
+  },
+  {
+    "name": "Towards Agentic Embodied Intelligence (AEI survey)",
+    "title": "Towards Agentic Embodied Intelligence",
+    "authors": "Shengjun Zhang et al. (13 authors)",
+    "org": [],
+    "date": "2026-11",
+    "venue": "arXiv",
+    "kind": "survey",
+    "arxiv": "2611.40518",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.40518",
+      "project": "https://agenticei.github.io/AEI-Survey-page/"
+    },
+    "summary": "Survey arguing that mapping foundation-model outputs directly to motor actions suffers compounding drift and no in-situ recovery, and proposing 'Agentic Embodied Intelligence' built on a cognitive closed loop of grounding, planning, execution and reflection.",
+    "harness": "Does not define 'harness' (cites Harness VLA / RoboHarness as examples). Organises the system by function: Perception and Grounding; Reasoning and Planning; Action Execution; Closed-Loop Evolution; then Safety and Trustworthiness, Computing Infrastructure (incl. 'Agent Runtimes and Interfaces'), Data Ecosystem, Simulators/Benchmarks/Evaluation Protocols.",
+    "paradigm": [
+      "CaP",
+      "VLA-harness",
+      "LLM-planner",
+      "RSI",
+      "Infra"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [
+      "in-context",
+      "memory",
+      "skill-library",
+      "policy-training"
+    ],
+    "subsystems": [
+      "perception-tools",
+      "motion-tools",
+      "safety",
+      "timing",
+      "data-flywheel"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "States that no surveyed evidence establishes sustained, unattended L4 operation across a broad validated domain.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2611.40518",
+    "notes": "Has a 'Ladder of Embodied Autonomy' (levels table: Level, Level Name, Capability Definition, Human Role). Defines Code as Policies as programmatic code synthesis orchestrating perception tools and motor primitives. Abstract names six areas: models, infrastructure, safety, data, environments, evaluation. Only first ~100k of 366k characters read; benchmark section not read."
+  },
+  {
+    "name": "Agentic Robotics: A Functional Perspective",
+    "title": "Agentic Robotics: A Functional Perspective",
+    "authors": "Shaoli Hu et al. (25 authors)",
+    "org": [
+      "HKUST",
+      "MIT",
+      "Harvard University",
+      "University of Washington"
+    ],
+    "date": "2026-11",
+    "venue": "arXiv",
+    "kind": "survey",
+    "arxiv": "2611.39572",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.39572",
+      "code": "https://github.com/Agentic-Robotics/Agentic-Robotics"
+    },
+    "summary": "Survey organising agentic robotics by four functions (perception and state; action interfaces; decision-making, planning and coordination; closed-loop feedback and capability improvement) and assessing how existing evaluations measure agentic execution and capability improvement.",
+    "harness": "No formal harness definition in the text read. Its control-handoff table labels the agent-to-executor interface as Lang (language), Spatial (spatial target), Tool (tool call) or Chunk (action chunk), with columns System, Interface, Trigger, Completion evidence, Invocation, Evaluation. Separates three timescales: primitive execution steps, high-level decision times, persistent capability-update rounds.",
+    "paradigm": [
+      "RUA",
+      "CaP",
+      "VLA-harness",
+      "RSI"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [
+      "in-context",
+      "memory",
+      "skill-library",
+      "harness-edit",
+      "weights",
+      "meta"
+    ],
+    "subsystems": [
+      "perception-tools",
+      "motion-tools",
+      "memory",
+      "verification",
+      "orchestration",
+      "world-model"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "Does not use the term 'robot-use agent'; benchmark section not visible in the portion read.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2611.39572",
+    "notes": "Top-level functions exactly: (3) Perception and State Representation; (4) Agentic Action Interfaces and Execution Requirements; (5) Agentic Decision-Making, Planning and Coordination; (6) Closed-Loop Feedback and Capability Improvement (6.4 'Learning Harnesses and Recursive Self-Improvement'). States that RSI should be distinguished from better task performance. Definition: robotic systems that autonomously organize and adapt physical behavior toward specified goals."
+  },
+  {
+    "name": "RoboAgentLab",
+    "title": "RoboAgentLab: A Taxonomy and Open Research Platform for Agentic Robotics Across Acting, Building, and Evolving",
+    "authors": "Jingxiang Guo et al. (51 authors)",
+    "org": [],
+    "date": "2026-11",
+    "venue": "arXiv",
+    "kind": "survey",
+    "arxiv": "2611.39431",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.39431",
+      "code": "https://github.com/RoboAgentLab/RoboAgentLab"
+    },
+    "summary": "Taxonomy plus open platform for agentic robotics in which coding agents write and refine robot code. Three complementary roles: Agent as Actor (directs robot behaviour during execution), Agent as Infrastructure (builds resources and directs development workflows), Agent as Evolver (revises the system and keeps changes that prove useful).",
+    "harness": "Compares the three roles by observation access, action authority, and what execution can reuse. The platform records robot execution, memory reuse and feedback-informed software revision.",
+    "paradigm": [
+      "CaP",
+      "RUA",
+      "RSI",
+      "Infra"
+    ],
+    "action_interface": [
+      "code"
+    ],
+    "loop": "other:n/a",
+    "improvement": [
+      "memory",
+      "skill-library",
+      "harness-edit"
+    ],
+    "subsystems": [
+      "memory",
+      "extensibility",
+      "data-flywheel"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "Only the abstract page was read (arXiv HTML returned 404); 78 pages, submitted to a journal.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2611.39431",
+    "notes": "Role taxonomy (actor / infrastructure / evolver) is a candidate top-level axis ('agent role'). A community list (ZitongBo/awesome-agentic-robot-self-improvement) reports that the paper crosses action authority (fixed executor / tool orchestration / code synthesis) with an observation grid (raw sensors / supplied perception tools / privileged state); that detail is second-hand. Kind is hybrid survey+framework. Repo: 25 stars (GitHub API, 2026-12-29)."
+  },
+  {
+    "name": "When the World Is the Test Suite",
+    "title": "When the World Is the Test Suite: Agentic Intelligence for the Physical World",
+    "authors": "Kaixin Li et al. (12 authors)",
+    "org": [],
+    "date": "2026-11",
+    "venue": "arXiv",
+    "kind": "survey",
+    "arxiv": "2611.22291",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.22291",
+      "project": "https://physicalworldagent.github.io",
+      "code": "https://github.com/PhysicalWorldAgent/Awesome-PhysicalWorldAgent"
+    },
+    "summary": "Survey of coding agents that write or edit programs whose effects are judged by physical execution (robot, physics simulator, or a policy trained with the program's output). Thesis: programs are cheap to write but trustworthy evidence about them is costly, so progress depends on cheap, reliable verification.",
+    "harness": "Defines the harness as the software around the model that assembles context, exposes the primitive API, executes programs, records outcomes, and decides what is kept between model calls. Two organising axes: program role (action program, orchestration program, objective program, world program) and evaluation source (simulator-state predicates, model-written checks, learned judges, formal checks, human judgments, checks of the physical outcome).",
+    "paradigm": [
+      "CaP",
+      "RSI",
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "code",
+      "skill-call",
+      "training-artifact"
+    ],
+    "loop": "other:n/a",
+    "improvement": [
+      "skill-library",
+      "weights",
+      "policy-training"
+    ],
+    "subsystems": [
+      "verification",
+      "sim-in-loop",
+      "safety",
+      "memory"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [
+      "LIBERO",
+      "LIBERO-PRO",
+      "CaP-Bench",
+      "RoboCasa365",
+      "RoboDojo",
+      "Embodied First Exam",
+      "BEHAVIOR-1K",
+      "VLABench",
+      "RoboLab",
+      "RoboTwin 2.0",
+      "CodeActionBench",
+      "RoboBugBench",
+      "RoboArena"
+    ],
+    "results": null,
+    "limitations": "Does not use 'robot-use agent'; RSI only discussed via other surveys. Author affiliations not seen (contact domains suggest NUS).",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2611.22291",
+    "notes": "Structure: Writing Programs (programs as robot policies; programs for policy learning), Testing Programs Against the Physical World, Learning from the Physical World (skill libraries; distillation into weights), Benchmarks. Lists quantities rarely reported: cost, variance, judge visibility, judge error, simulation-reality link. The 'evaluation source' axis is the strongest precedent for an evidence/judge field."
+  },
+  {
+    "name": "Envisioning Agentic Robotics",
+    "title": "Envisioning Agentic Robotics: A New Era of Robotic Systems",
+    "authors": "Grid Robotics (Qingfeng Lan et al., 14 listed authors)",
+    "org": [
+      "Grid Robotics"
+    ],
+    "date": "2026-11",
+    "venue": "arXiv",
+    "kind": "position",
+    "arxiv": "2611.18359",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.18359"
+    },
+    "summary": "Position paper: a foundation model plus an embodied harness forms 'Embodied System 2', the decision core of agentic robotics; proposes an evaluation framework and a roadmap of delegable-work levels (L1 executing primitives, L2 completing tasks, L3 coordinating workflows, L4 fulfilling standing roles).",
+    "harness": "Embodied harness = the components outside the foundation model that assemble context for S2 and execute its decisions. Core components: context manager, tool interface, planner, memory, verifier; augmentations: safety gate, budget control, self-improvement. Three execution paths: layered (S2 orchestrates S1 skills such as VLAs/WAMs), direct control (S2 sends targets to S0), and Code as Policy (S2 writes code that a runtime executes in the role of S1).",
+    "paradigm": [
+      "RUA",
+      "CaP",
+      "VLA-harness",
+      "RSI"
+    ],
+    "action_interface": [
+      "tool-call",
+      "skill-call",
+      "code",
+      "spatial"
+    ],
+    "loop": "other:n/a",
+    "improvement": [
+      "harness-edit",
+      "skill-library"
+    ],
+    "subsystems": [
+      "memory",
+      "verification",
+      "safety",
+      "timing",
+      "orchestration"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "Position/roadmap from one company; project URL not visible in the portion read.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2611.18359",
+    "notes": "Evaluation framework: model level vs system level; 9 dimensions (Knowledge, Understanding, Reasoning, Tool use, Memory, Cross-embodiment, Safety, Efficiency and cost, User intent), 53 sub-dimensions of which 29 embodiment-related; principles: independent outcome verification, transparent reporting, evaluation on the world's clock. Its 'evolution loop' revises harness components (tools, skills, context rules, recovery policies) rather than weights and requires held-out tasks, regression checks and versioned rollback."
+  },
+  {
+    "name": "Multimodal Embodied Agents (PAPAV survey)",
+    "title": "Multimodal Embodied Agents: A Unified Capability-centric Perspective from Computer-Use to Robot-Use",
+    "authors": "Yanzhe Chen et al. (17 authors)",
+    "org": [],
+    "date": "2026-10",
+    "venue": "arXiv",
+    "kind": "survey",
+    "arxiv": "2610.30108",
+    "links": {
+      "paper": "https://arxiv.org/abs/2610.30108",
+      "code": "https://github.com/showlab/Awesome-Multimodal-Embodied-Agent"
+    },
+    "summary": "Survey comparing computer-use and robot-use agents through five capabilities (Perceive, Anticipate, Plan, Act, Verify) and five physical constraints (partial observability, limited simulatability, irreversibility, real-time coupling, unverifiable outcomes). Of 64 benchmarks (10 MMEA, 23 multimodal-agent, 31 robotic-system), only 5 assess Anticipate and 3 assess Verify.",
+    "harness": "Calls the coordinating substrate of memory and orchestration that keeps the five functions connected over time the 'agentic harness'; it is explicitly not a sixth capability.",
+    "paradigm": [
+      "RUA",
+      "VLA-harness",
+      "LLM-planner"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [],
+    "subsystems": [
+      "verification",
+      "world-model",
+      "memory",
+      "orchestration"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [
+      "TEACh",
+      "RoCoBench",
+      "PARTNR",
+      "EmbodiedBench",
+      "RoboCerebra",
+      "Habitat-MAS",
+      "IS-Bench",
+      "ESI-Bench",
+      "AgenticLab",
+      "CaP-Bench"
+    ],
+    "results": null,
+    "limitations": "Capability-centric; defines 'robot-use' broadly (any setup where multimodal task reasoning acts through a robot body, including end-to-end policies), which is wider than the RUA definition used elsewhere.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2610.30108",
+    "notes": "Open challenges OC1-OC5: persistent physical belief; decision-relevant prediction; adaptive commitment (when to replan); uncertainty-conditioned control (act, observe or ask); learning from verification. Benchmark corpus last updated 2026-09-08. Repo 273 stars, last push 2026-12-15 (GitHub API)."
+  },
+  {
+    "name": "Where Thought Meets the World",
+    "title": "Where Thought Meets the World: Anatomy of Embodied Agent Harnesses",
+    "authors": "Runyang Xia et al. (32 authors)",
+    "org": [
+      "Southeast University",
+      "Institute of Automation, Chinese Academy of Sciences",
+      "UESTC",
+      "USTC"
+    ],
+    "date": "2026-12",
+    "venue": "arXiv",
+    "kind": "survey",
+    "arxiv": "2612.33998",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.33998",
+      "code": "https://github.com/xiarunyang/awesome-Rua-Harness"
+    },
+    "summary": "Review and analytical framework that treats the embodied agent harness as a first-class architectural object linking deliberative reasoning to low-level control.",
+    "harness": "Harness = the runtime system that coordinates capability invocation, execution state and physical feedback across System 2 (task-level reasoning and verification), System 1 (callable capabilities) and System 0 (real-time local control); it is not an extra tier. Three harness operators: context construction, capability dispatch, state update. Three gaps: action grounding, continuous interaction, experience transformation. Six action-abstraction levels: L6 user goals, L5 symbolic/planning specifications, L4 skills, L3 geometric motion specifications, L2 control targets, L1 hardware actuation.",
+    "paradigm": [
+      "RUA",
+      "CaP",
+      "VLA-harness",
+      "Infra"
+    ],
+    "action_interface": [
+      "code",
+      "tool-call",
+      "skill-call",
+      "spatial",
+      "low-level"
+    ],
+    "loop": "other:n/a",
+    "improvement": [
+      "harness-edit",
+      "memory",
+      "policy-training"
+    ],
+    "subsystems": [
+      "orchestration",
+      "memory",
+      "verification",
+      "safety",
+      "timing",
+      "embodiment-abstraction",
+      "data-flywheel"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "Abstract states the field cannot yet separate model and harness contributions to closed-loop performance and that benchmark coverage is incomplete; no per-system count is given.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2612.33998",
+    "notes": "A harness-specific survey (posted 2026-12-21, eight days before this note). Does not cite the coding-agent anatomy of Barbaste et al. in the text read; describes code as a carrier spanning L2-L5 whose effective abstraction is set by the APIs the harness exposes. Open problems: verifiable physical safety, fair and modular evaluation, large-scale deployment, cross-model and cross-embodiment interfaces, lifelong learning. Companion list: 24 stars (GitHub API)."
+  },
+  {
+    "name": "Beyond the Model (embodied harness survey)",
+    "title": "Beyond the Model: A Survey of Harness Software for Embodied Agents",
+    "authors": "Hongwei Xue et al. (9 authors)",
+    "org": [],
+    "date": "2026-11",
+    "venue": "Preprints.org (not peer-reviewed)",
+    "kind": "survey",
+    "arxiv": null,
+    "links": {
+      "paper": "https://www.preprints.org/manuscript/202611.1642",
+      "doi": "https://doi.org/10.20944/preprints202611.1642.v1"
+    },
+    "summary": "Survey of the software outside the model that long, complex embodied tasks depend on (the abstract likens this to the transition from ChatGPT to Codex). Covers robotics, ML and embodied-AI papers from 2022-2026.",
+    "harness": "Names that software the 'embodied agent harness' and divides it into five responsibilities: planning, skill acquisition, memory, monitoring, self-evolution.",
+    "paradigm": [
+      "VLA-harness",
+      "RUA",
+      "RSI",
+      "LLM-planner"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [
+      "memory",
+      "skill-library",
+      "harness-edit"
+    ],
+    "subsystems": [
+      "orchestration",
+      "memory",
+      "verification"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "Abstract says about a fifth of the citations are preprints or non-archival manuscripts. Open problems listed: efficiency, robustness, generalizability, model availability, multi-robot orchestration, evaluation.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://api.crossref.org/works/10.20944/preprints202611.1642.v1",
+    "notes": "Harness-specific survey. The preprints.org page was blocked by bot protection; title, authors, posting date (2026-11-17) and abstract were taken from the publisher-deposited Crossref DOI record, so 'verified' covers only those fields. Full taxonomy below the five top-level responsibilities was not read."
+  },
+  {
+    "name": "RSI for Embodied Agents (survey)",
+    "title": "Recursive Self Improvement for Embodied Agents—A Survey of Mechanisms Evaluation and Open Challenges",
+    "authors": "Yu Huang, Yue Chen, Zijiang Yang",
+    "org": [],
+    "date": "2026-10",
+    "venue": "Preprints.org (not peer-reviewed)",
+    "kind": "survey",
+    "arxiv": null,
+    "links": {
+      "paper": "https://www.preprints.org/manuscript/202610.2080/v1",
+      "doi": "https://doi.org/10.20944/preprints202610.2080.v1"
+    },
+    "summary": "Embodied-RSI survey that separates within-episode correction, persistent self-improvement, successive version inheritance, and meta-level improvement, and argues that capability gains, improvement autonomy and demonstrated recursive gains need different evidence.",
+    "harness": "Compares general agent harnesses with their embodied counterparts. Four-axis framework: improvement targets, update mechanisms, autonomy over improvement decisions, evidence conditions. Method families examined: reflection and knowledge revision, executable-program evolution, adaptive experience acquisition, parameter learning, world-model revision, cross-layer intervention selection.",
+    "paradigm": [
+      "RSI"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [
+      "in-context",
+      "memory",
+      "skill-library",
+      "harness-edit",
+      "weights",
+      "policy-training",
+      "meta"
+    ],
+    "subsystems": [
+      "memory",
+      "world-model",
+      "verification",
+      "data-flywheel"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "Research priorities named: failure attribution, reliable feedback, physical reset, competence preservation, independent evaluation of revised improvers.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://api.crossref.org/works/10.20944/preprints202610.2080.v1",
+    "notes": "Page blocked by bot protection; metadata and abstract from the Crossref DOI record (posted 2026-10-21). Its four axes are direct precedent for splitting the draft 'improvement' field into target / mechanism / autonomy / evidence."
+  },
+  {
+    "name": "Who Improves the Robot? (Physical RSI survey)",
+    "title": "Who Improves the Robot? Toward Physical Recursive Self-Improvement",
+    "authors": "Hai Zhou et al. (30 authors)",
+    "org": [
+      "Shanghai Jiao Tong University",
+      "Google",
+      "Microsoft",
+      "UC Berkeley"
+    ],
+    "date": "2026-10",
+    "venue": "arXiv",
+    "kind": "survey",
+    "arxiv": "2610.18842",
+    "links": {
+      "paper": "https://arxiv.org/abs/2610.18842",
+      "code": "https://github.com/SAIL-Research-Lab/Physical-RSI"
+    },
+    "summary": "Survey defining Physical RSI: physical experience guides lasting updates to both a robot's capabilities and its improvement procedure. Presents an L0-L5 framework separating capability-level from meta-level updates and within-task from across-task gains, with L5 reserved for independently verified recursive gain. Conclusion: the surveyed literature does not yet demonstrate Physical RSI as defined.",
+    "harness": "Harness = the components outside the learned models, such as prompts, memory, skills and tools (also task decomposition, recovery logic, interface and controller code). Methods split into two pathways: Harness Adaptation (feedback interpretation and update-target identification; memory, skill and workflow adaptation; adoption and improvement history; meta-improvement) and Model Training (data preparation; training methods; learning models; knowledge transfer and training-procedure improvement).",
+    "paradigm": [
+      "RSI",
+      "CaP",
+      "VLA-harness"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [
+      "memory",
+      "skill-library",
+      "harness-edit",
+      "weights",
+      "policy-training",
+      "meta"
+    ],
+    "subsystems": [
+      "memory",
+      "safety",
+      "verification",
+      "data-flywheel"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "Does not use the term 'robot-use agent'. Section 6.3 (benchmarks) not in the portion read.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2610.18842",
+    "notes": "Levels: L0 no retained self-made change; L1 capability-level updates on a single task; L2 adds meta-level updates on the same task; L3 extends L1 to multiple tasks; L4 extends L2 to multiple tasks; L5 requires independent controlled evidence of increasing gain per update. Challenges: causal attribution across harness components, non-stationarity, reward hacking and evaluation leakage, safety across recursive updates, benchmarking verified recursive gain. Repo 83 stars (GitHub API)."
+  },
+  {
+    "name": "Towards Embodied Agentic AI",
+    "title": "Towards Embodied Agentic AI: Review and Classification of LLM- and VLM-Driven Robot Autonomy and Interaction",
+    "authors": "Sahar Salimpour et al. (11 authors)",
+    "org": [
+      "Zurich University of Applied Sciences",
+      "Warsaw University of Technology",
+      "Robotec.ai",
+      "ETH Zürich"
+    ],
+    "date": "2025-08",
+    "venue": "arXiv",
+    "kind": "survey",
+    "arxiv": "2508.05294",
+    "links": {
+      "paper": "https://arxiv.org/abs/2508.05294"
+    },
+    "summary": "Review of LLM/VLM agents that sit between the user and the robot stack (including community ROS packages and industrial frameworks) rather than replacing it, with a two-axis taxonomy.",
+    "harness": "Axis 1, model integration approach: Protocol integration (LLM translates input into predefined tool/API calls), Interface integration (user-facing agent whose tool outputs affect later commands), Orchestration-oriented integration (model manages tools/subsystems), Direct/embedded integration (model is a control policy or perception module). Axis 2, agent role: Planner, Orchestration, Task-Specific, Model-Centric, Generalist, Generalist Systemic agents.",
+    "paradigm": [
+      "Infra",
+      "LLM-planner",
+      "RUA"
+    ],
+    "action_interface": [
+      "tool-call",
+      "skill-call",
+      "code"
+    ],
+    "loop": "other:n/a",
+    "improvement": [],
+    "subsystems": [
+      "extensibility",
+      "orchestration",
+      "memory",
+      "world-model"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "Pre-dates the 2026 RUA/harness vocabulary; latest version v4 is 2025-11-12.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2508.05294v4",
+    "notes": "Project comparison table columns: Project, Description, Year, Integration Approach, Toolset/skillset, Memory, Multi-modal, World model, Open-source, Adaptation. Reviews ROSA, RAI, ROS-LLM, ros-mcp servers, EmbodiedAgents, OpenMind OM1, Code as Policies, SayCan, AutoRT and others."
+  },
+  {
+    "name": "World-Action Models survey",
+    "title": "World-Action Models for Robot Learning and Control: A Survey",
+    "authors": "Zuxing Lu et al. (16 authors)",
+    "org": [
+      "MBZUAI",
+      "Caltech",
+      "Amazon FAR",
+      "Georgia Tech"
+    ],
+    "date": "2026-09",
+    "venue": "arXiv",
+    "kind": "survey",
+    "arxiv": "2609.16074",
+    "links": {
+      "paper": "https://arxiv.org/abs/2609.16074",
+      "project": "https://rcl-robotics.github.io/Awesome-World-Action-Models",
+      "code": "https://github.com/RCL-Robotics/Awesome-World-Action-Models"
+    },
+    "summary": "Robotics-oriented review of World-Action Models (WAMs), which couple future world prediction with executable action generation; taxonomy over representations, transition modeling, action interfaces, architectures, training pipelines, data modalities and scaling strategies.",
+    "harness": "Not about agent harnesses. Relevant hooks: architecture split 'end-to-end systems' vs 'dual systems', and an open-challenge subsection titled 'Memory-Augmented Agentic Harnesses' under Long-Horizon Memory (title only seen).",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [],
+    "subsystems": [
+      "world-model",
+      "timing"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [
+      "LIBERO",
+      "CALVIN",
+      "MetaWorld",
+      "RoboTwin 2.0",
+      "RoboCasa",
+      "RLBench",
+      "ManiSkill",
+      "SimplerEnv",
+      "RoboDojo"
+    ],
+    "results": null,
+    "limitations": "Model-centric; argues video realism alone is insufficient and evaluations should report both predictive quality and downstream control utility.",
+    "relevance": 1,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2609.16074",
+    "notes": "Section III categories: Model Components; Transition Modeling Paradigms (joint prediction; inverse dynamics model); Architecture Structures (end-to-end; dual systems); Policy Training Pipeline (pre-training; post-training); Data Modality, Scaling, and Mixture. Companion repo 85 stars, last push 2026-09-16 (GitHub API)."
+  },
+  {
+    "name": "VLA Safety survey",
+    "title": "Vision-Language-Action Safety: Threats, Challenges, Evaluations, and Mechanisms",
+    "authors": "Qi Li et al. (9 authors)",
+    "org": [],
+    "date": "2026-04",
+    "venue": "arXiv",
+    "kind": "survey",
+    "arxiv": "2604.23775",
+    "links": {
+      "paper": "https://arxiv.org/abs/2604.23775"
+    },
+    "summary": "Survey of safety for VLA models organised along two timing axes: attack timing (training-time vs inference-time) and defense timing (training-time vs inference-time), examined through four lenses: Attacks, Defenses, Evaluation, Deployment.",
+    "harness": "Not harness-centric. Relevant because it names 'unified runtime safety architectures' and 'real-time latency constraints on defense' as open problems, which are harness-level concerns.",
+    "paradigm": [
+      "VLA-harness",
+      "Infra"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [],
+    "subsystems": [
+      "safety"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "Covers VLA models rather than LLM/VLM agent harnesses; only the abstract was read.",
+    "relevance": 1,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2604.23775",
+    "notes": "Abstract-level verification only. Lists six deployment domains (not enumerated in the abstract)."
+  },
+  {
+    "name": "Beyond Static Policies (VLA deployment-time survey)",
+    "title": "Beyond Static Policies: Deployment-Time Intelligence Across the Execution Timeline of Vision-Language-Action Models",
+    "authors": "Xuan Dong et al. (5 authors)",
+    "org": [],
+    "date": "2026-12",
+    "venue": "arXiv",
+    "kind": "survey",
+    "arxiv": "2612.03897",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.03897"
+    },
+    "summary": "VLA survey arguing that reliable closed-loop deployment depends on how a policy is invoked, guided, evaluated and updated, which existing VLA surveys do not treat in a unified way. Five families of 'deployment-time intelligence': Thinking; Inference steering and decoding; Verification; Adaptation; Deployment-state reuse.",
+    "harness": "Frames the mechanisms around a fixed VLA at deployment time as the object of study and closes with future directions on robust VLA harnesses and self-evolving VLA agents.",
+    "paradigm": [
+      "VLA-harness",
+      "RSI"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [
+      "in-context",
+      "memory",
+      "skill-library"
+    ],
+    "subsystems": [
+      "verification",
+      "memory",
+      "timing"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "Only the abstract was read; number of papers covered not stated there.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2612.03897",
+    "notes": "This is the 'VLA survey with a deployment axis' asked about in the brief. Cited by 'Where Thought Meets the World' as a survey of VLA deployment-time mechanisms."
+  },
+  {
+    "name": "VLA survey (Ma et al.)",
+    "title": "A Survey on Vision-Language-Action Models for Embodied AI",
+    "authors": "Yueen Ma et al. (5 authors)",
+    "org": [],
+    "date": "2024-05",
+    "venue": "IEEE TNNLS (Early Access) 2026",
+    "kind": "survey",
+    "arxiv": "2405.14093",
+    "links": {
+      "paper": "https://arxiv.org/abs/2405.14093",
+      "code": "https://github.com/yueen-ma/Awesome-VLA"
+    },
+    "summary": "VLA survey that groups work into three lines: individual components of VLAs; VLA-based control policies that predict low-level actions; and high-level task planners that break long-horizon tasks into subtasks.",
+    "harness": "Precursor of the hierarchy axis: its 'low-level control policy' vs 'high-level task planner' split is the earliest survey-level version of today's System 1 / System 2 distinction.",
+    "paradigm": [
+      "LLM-planner",
+      "VLA-harness"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [],
+    "subsystems": [],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "Predates agent harnesses; only the abstract was read.",
+    "relevance": 1,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2405.14093",
+    "notes": "Companion list yueen-ma/Awesome-VLA: 713 stars, last push 2026-12-28 (GitHub API)."
+  },
+  {
+    "name": "Weights or Skills?",
+    "title": "Weights or Skills? A Survey of Robot-Learning Techniques: from Action-Predicting Weights to Robots that Write their Own Skills",
+    "authors": "Gaytri Jena et al. (6 authors)",
+    "org": [],
+    "date": "2026-08",
+    "venue": "arXiv",
+    "kind": "survey",
+    "arxiv": "2608.01851",
+    "links": {
+      "paper": "https://arxiv.org/abs/2608.01851"
+    },
+    "summary": "Focused survey (77 systems, six technique families) organised around one axis: competence baked into frozen weights (VLAs) versus agents that write and refine executable skills as code. Arranges code-as-policy methods by degree of self-improvement, from zero-shot program synthesis through closed-loop self-repair and persistent skill memory to an open-ended loop combining execution feedback, skill memory and evolutionary search.",
+    "harness": "Treats code-as-policy as the non-gradient self-improving pole; notes that 'skill' is used in at least five distinct senses, of which only the code sense self-improves without gradient updates.",
+    "paradigm": [
+      "CaP",
+      "RSI"
+    ],
+    "action_interface": [
+      "code"
+    ],
+    "loop": "other:n/a",
+    "improvement": [
+      "in-context",
+      "skill-library"
+    ],
+    "subsystems": [],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "Deliberately focused rather than exhaustive; only the abstract was read.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2608.01851",
+    "notes": "Evidence that CaP and self-improvement are treated as two crossed axes (CaP systems ordered by improvement degree), not as sibling categories. Names ASPIRE, ENPIRE and RoboClaw as occupying the top cell."
+  },
+  {
+    "name": "Harness Engineering (coding agents anatomy)",
+    "title": "Harness Engineering: Anatomy, Architecture, and Evolution of Coding Agents -- A Source-Code Study of Eleven Systems",
+    "authors": "Paul Barbaste et al. (4 authors)",
+    "org": [
+      "Inclusive Brains",
+      "Wavestone AI Lab"
+    ],
+    "date": "2026-07",
+    "venue": "arXiv",
+    "kind": "study",
+    "arxiv": "2609.00006",
+    "links": {
+      "paper": "https://arxiv.org/abs/2609.00006"
+    },
+    "summary": "Source-code anatomy of eleven production coding harnesses (Claude Code, Codex CLI, Gemini CLI, Mistral Vibe, OpenHands, Aider, Mini-SWE-Agent, Hermes, Pi, OpenCode, OpenClaw) plus the meta-harness Omnigent; 13 cross-cutting observations, 29 design patterns, 18 recommendations.",
+    "harness": "'An agent is a model plus a harness': the harness is the runtime that couples an LLM to the world. Seven canonical subsystems: agent loop, LLM integration, tools & actions, memory & context, safety & permissions, orchestration, extensibility.",
+    "paradigm": [
+      "Infra"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [],
+    "subsystems": [
+      "memory",
+      "safety",
+      "orchestration",
+      "extensibility"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "No robotics, physical or embodied content in the portion read; only the first ~100k of ~296k characters read.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2609.00006v1",
+    "notes": "Reference decomposition from the software side; the 'Self-Improving Embodied Agents' survey adopts its harness definition. Attributes the term to Mitchell Hashimoto (February 2026) and the 'Agent = Model + Harness' formula to Trivedy (LangChain). arXiv API lists the v1 date as 2026-07-15 although the identifier is 2609.00006."
+  },
+  {
+    "name": "Harness Engineering for Physical AI",
+    "title": "Harness Engineering for Physical AI: Robot Middleware Is the Harness Layer",
+    "authors": "Sanghoon Lee et al. (3 authors)",
+    "org": [
+      "DGIST"
+    ],
+    "date": "2026-06",
+    "venue": "arXiv (submitted to Middleware 2026 Big Ideas track)",
+    "kind": "position",
+    "arxiv": "2606.09416",
+    "links": {
+      "paper": "https://arxiv.org/abs/2606.09416"
+    },
+    "summary": "Position paper proposing that robot middleware is the harness layer for learned policies, planners and VLAs on the control path, and that it lacks enforcement functions for AI models.",
+    "harness": "A software harness mediates at tool-call boundaries; a Physical AI harness must mediate control, computing and communication simultaneously. Three missing enforcement functions: Projection (gate each output at emission), Isolation (bound the model's execution and transmission slot), Transfer (fall back to a verified baseline). Six harness components mapped to ROS 2 surfaces: Role, Stage, State, Contract, Adapter, Recovery. Sketches a 'ROS 2 Harness Profile' (declared output region, inference budget, operating regime).",
+    "paradigm": [
+      "Infra",
+      "VLA-harness"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [],
+    "subsystems": [
+      "safety",
+      "timing",
+      "extensibility",
+      "embodiment-abstraction"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "6-page position paper without experiments; addresses learned policies and VLAs, not LLM agent loops; Code as Policies and robot-use agents are not mentioned.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2606.09416v1",
+    "notes": "States that the robotics community has not yet adopted the harness framing (June 2026); by November-December 2026 several surveys use it."
+  },
+  {
+    "name": "Agentic Policies: A Tutorial",
+    "title": "Agentic Policies: A Tutorial",
+    "authors": "Benjamin A. Christie, Simon Stepputtis, Dylan P. Losey",
+    "org": [],
+    "date": "2026-12",
+    "venue": "arXiv",
+    "kind": "other:tutorial",
+    "arxiv": "2612.06301",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.06301",
+      "project": "https://agenticpolicies.org"
+    },
+    "summary": "Tutorial that formalises the 'agentic policy' (an existing language or vision-language model paired with a designer-built harness, never trained on the robot or task) and walks through a minimal implementation on a simulated Push-T task.",
+    "harness": "Harness = tools + prompt + runtime. The agentic policy runs a closed loop in which the model decides what to sense or how to move, observes the result and decides again. Three challenges structure the extensions: grounding the model in the physical world, learning over time without retraining, improving the safety of black-box systems.",
+    "paradigm": [
+      "RUA"
+    ],
+    "action_interface": [
+      "tool-call"
+    ],
+    "loop": "turn-based",
+    "improvement": [
+      "memory"
+    ],
+    "subsystems": [
+      "perception-tools",
+      "motion-tools",
+      "memory",
+      "safety"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [
+      "Push-T"
+    ],
+    "results": null,
+    "limitations": "Tutorial on one simulated task; only the abstract was read.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2612.06301",
+    "notes": "Gives the most compact harness decomposition found (tools, prompt, runtime). Uses 'agentic policy' rather than 'robot-use agent'."
+  },
+  {
+    "name": "Robot-Use Agents (essay)",
+    "title": "Robot-Use Agents",
+    "authors": "Phillip Isola",
+    "org": [
+      "MIT"
+    ],
+    "date": "2026-09",
+    "venue": "Personal essay (web.mit.edu)",
+    "kind": "position",
+    "arxiv": null,
+    "links": {
+      "paper": "https://web.mit.edu/phillipi/www/writing/robot-use-agents.html"
+    },
+    "summary": "Essay (dated September 7th, 2026) that community lists credit with introducing the term 'robot-use agent': an LLM uses a robot as a tool, the physical parallel of computer use ('Claude acting as the puppeteer of a robot body').",
+    "harness": "Does not mention a harness. Contrasts on-device, per-robot intelligence with cloud-hosted, robot-agnostic intelligence that can diffuse through the robot ecosystem by software update.",
+    "paradigm": [
+      "RUA"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [],
+    "subsystems": [],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": null,
+    "limitations": "No formal definition, taxonomy or benchmark; states that individual LLM-controlled robots are still far less capable than dedicated systems and flags latency, reliability and safety.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://web.mit.edu/phillipi/www/writing/robot-use-agents.html",
+    "notes": "Cites Code as Policies only as earlier research on LLMs for embodied control; does not mention VLAs. Origin attribution comes from DravenALG/awesome-rua-vla-wam and visitworld123/Awesome-Robot-Use-Agent."
+  },
+  {
+    "name": "X-Harness study (Toward Agentic Robotics)",
+    "title": "Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents",
+    "authors": "Yuxiang Lai et al. (14 authors)",
+    "org": [
+      "Emory University",
+      "University of Southern California",
+      "UC Santa Barbara",
+      "University of Florida"
+    ],
+    "date": "2026-11",
+    "venue": "arXiv",
+    "kind": "study",
+    "arxiv": "2611.34778",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.34778",
+      "code": "https://github.com/google-research/x-as-policies"
+    },
+    "summary": "Largest controlled study of harness design found: over 470,000 rollouts across eight simulation benchmarks (267 tasks), six VLMs and 15 VLA/WAM checkpoints, in seven controlled studies. Conclusion: effective harnesses must adapt to both VLM and VLA/WAM capabilities; the reference recipe X-Harness composes the findings without weight updates.",
+    "harness": "Defines the 'policy harness' as the interface connecting VLM reasoning/perception with VLA/WAM control and motion primitives, with five components: context, tools, policy code, pre-test evolution, run-time tier. Varied dimensions: action level (3D gripper poses, VLA language sub-goals with/without 2D marks, 3D target code); context and perception (two frames vs full video, task notes, pre-coding vs run-time detection, depth source); call timing (in-loop VLM calls vs closed-loop policy code, open-loop plans, guards); code form (free-form Python vs coroutines, condition-action rules, behavior trees, PDDL, ReKep templates); where harnesses help VLAs; pre-test evolution (none, one-shot, multi-round with regression gate; code vs shared tool bank); test-time VLM involvement (Offline, Semi-online, Full-online).",
+    "paradigm": [
+      "RUA",
+      "CaP",
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "code",
+      "skill-call",
+      "language",
+      "spatial"
+    ],
+    "loop": "other:pre-test-evolved closed-loop policy code; VLM re-invoked only when a guard fires (semi-online)",
+    "improvement": [
+      "skill-library"
+    ],
+    "subsystems": [
+      "perception-tools",
+      "motion-tools",
+      "orchestration",
+      "verification",
+      "timing"
+    ],
+    "model_access": [
+      "closed-api",
+      "open-weights"
+    ],
+    "models": [
+      "Gemini 3.8 Flash",
+      "Claude Sonnet 5.5",
+      "Claude Opus 5.5",
+      "Gemini 4 Argon",
+      "GPT-6 Astra",
+      "Gemini 3.5 Flash-Lite",
+      "Qwen3.6 (quantized, edge validation)",
+      "pi0.5",
+      "pi0",
+      "MME-VLA",
+      "RLDX-1",
+      "Xiaomi-Robotics-1",
+      "DM0.5",
+      "WALL-OSS-1.0-lite",
+      "Awomo-0.5I"
+    ],
+    "embodiment": [
+      "arm",
+      "bimanual",
+      "mobile-manipulator"
+    ],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [
+      "RoboMME",
+      "LIBERO",
+      "LIBERO-PRO",
+      "ManiSkill3",
+      "RoboTwin 2.0",
+      "RoboCasa365",
+      "RoboDojo",
+      "SimplerEnv",
+      "VLABench"
+    ],
+    "results": "X-Harness (Claude Opus 5.5) vs VLA rerun: RoboMME 50.0 -> 89.7 (+39.7); LIBERO-PRO (four shifts pooled) 58.6 -> 95.4 (+36.8); RoboTwin 2.0 76.6 -> 88.6 (+12.0); VLABench 25.5 -> 68.3 (+42.8); SimplerEnv 57.5 -> 82.5 (+25.0); standard LIBERO 96.6 rerun vs 96.1 (-1.1 against the official 97.2). Abstract: 'up to +42.8 points'.",
+    "limitations": "All eight benchmarks are simulation; no single quantified harness-vs-model decomposition is given; the term 'recursive self-improvement' is not used (closest analogue is pre-test policy-code evolution).",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2611.34778v2",
+    "notes": "Task counts per benchmark: RoboMME 16, LIBERO 40 (+LIBERO-PRO shifts), ManiSkill3 14, RoboTwin 2.0 50, RoboCasa365 50 (37 fixed-base, 13 mobile), RoboDojo 42, SimplerEnv 6, VLABench 49. Selected findings: sub-goals beat direct poses (Gemini Flash 17.3 -> 51.9); templates help Flash (+7.6) but hurt Sonnet (-5.9) and Opus (-3.0); evolution gains plateau by round 8 (50.3 -> 88.9 -> 91.7); Semi-online rescue matches Full-online at much lower cost (tokens per episode on RoboCasa365/RoboDojo: Offline 0/0, Semi-online 33.5k/177.4k, Full-online 561.5k/748.6k). The draft 'loop' vocabulary has no exact value for this recipe (closed-loop policy code written and evolved before the test, zero model calls at run time on six of eight suites, VLM called by a guard on the other two); 'one-shot' is defined as open-loop, which this code is not. Repo is under google-research although the affiliations seen on the page are universities. Repo 152 stars (GitHub API, 2026-12-29)."
+  },
+  {
+    "name": "JustRUA",
+    "title": "JustRUA: A Controlled Study of GPT-6 Robot-Use Agents",
+    "authors": "Zefan Wang et al. (12 authors)",
+    "org": [
+      "Huazhong University of Science and Technology",
+      "Tsinghua University",
+      "Peking University",
+      "ModelBest"
+    ],
+    "date": "2026-11",
+    "venue": "arXiv",
+    "kind": "study",
+    "arxiv": "2611.16009",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.16009",
+      "project": "https://zefanw.github.io/JustRUA",
+      "code": "https://github.com/ZefanW/JustRUA"
+    },
+    "summary": "Controlled study of GPT-6 Astra driving a bimanual robot through a software harness with no VLA in between, starting from the official RoboDojo L3 harness and adding designs one at a time along four axes.",
+    "harness": "RUA = a frontier multimodal model controls a robot through a harness that turns its decisions into end-effector targets for a motion planner (explicit analogy to computer-use agents). Axes varied: harness (full episode history, reasoning effort); action interface (20-step motion cap, model-chosen step counts, relative targets, semantic operations, move sequences); experience reuse (visual demonstration, text trajectory, self-built skill library); scene geometry (compact robot readings, predicted depth, simulator depth, affordances, coordinate solving in code).",
+    "paradigm": [
+      "RUA"
+    ],
+    "action_interface": [
+      "spatial",
+      "code"
+    ],
+    "loop": "turn-based",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "perception-tools",
+      "motion-tools",
+      "memory"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [
+      "GPT-6 Astra"
+    ],
+    "embodiment": [
+      "bimanual"
+    ],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [
+      "RoboDojo"
+    ],
+    "results": "RoboDojo evaluation-set score (111 episodes covering all 42 tasks) rises from 29.7 (official harness) to 50.3 (JustRUA) with the same GPT-6 Astra; full history plus the 20-step cap alone gives 38.0; depth images cut empty grasps from 41 to 16 in the first round.",
+    "limitations": "Designs are added along one path, not full factorial; own 111-episode evaluation set rather than the official 2,100 episodes; one model; simulation only.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2611.16009",
+    "notes": "Authors' reading: much of the reported weakness lay in the harness rather than the model, and layers that restructure actions or pre-digest observations mostly add cost. Relative targets (33.9), semantic operations (34.6) and model-chosen step counts (37.9) did not beat plain absolute targets; experience reuse (visual demo 39.9, text trajectory 35.2, self-built library 37.0) did not clearly beat the 38.0 default. Repo 31 stars (GitHub API)."
+  },
+  {
+    "name": "Embo-Harness",
+    "title": "Embo-Harness: Towards Understanding Frontier-Model-as-Policy Harness",
+    "authors": "Xiao-Ming Wu et al. (15 authors)",
+    "org": [
+      "S-Lab, Nanyang Technological University",
+      "ACE Robotics",
+      "SenseTime Research",
+      "Xiamen University"
+    ],
+    "date": "2026-11",
+    "venue": "arXiv",
+    "kind": "study",
+    "arxiv": "2611.31201",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.31201",
+      "project": "https://dravenalg.github.io/projects/Embo-Harness/"
+    },
+    "summary": "Framework for systematically studying 'frontier-model-as-policy' harnesses, in which the frontier model itself plans and generates robot actions in a closed loop. Studies four components (prompting, planning, action execution, tool use) and distils six findings into a recipe.",
+    "harness": "Robotic harness = the software loop linking observations and instructions to planning, tool use, action generation, execution and feedback. Options compared: notice reminders, one vs two camera views, image resolution; reasoning effort and model variant, implicit vs explicit planning, visual-history length; joint vs end-effector and absolute vs delta actions, chunk sizes 4/8/15/30, synchronous vs asynchronous execution; single action vs short multi-action sequences, VLA selection vs VLA refinement.",
+    "paradigm": [
+      "RUA",
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "low-level",
+      "skill-call"
+    ],
+    "loop": "turn-based",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "motion-tools",
+      "perception-tools",
+      "timing"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [
+      "GPT-6-Astra",
+      "GPT-6.1-Sol",
+      "GPT-6.1-Terra",
+      "pi0.5"
+    ],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [
+      "RoboLab-120"
+    ],
+    "results": "RoboLab-120: 83.3% success rate (score 89.2), 26.2 points above the strongest reported baseline (SenseNova-RoboRSI 57.1%); 15 of 20 zero-shot real-world trials across four tasks.",
+    "limitations": "Authors note the findings depend on current frontier models and may change as models improve; ablations use a 20-task subset.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2611.31201",
+    "notes": "Ablation numbers on the subset: two views 65.0% vs one view 30.0%; chunk 8 58.3% vs chunk 15 43.3% vs chunk 30 21.7%; explicit planning 61.7% vs implicit 65.0%; multi-action sequences 90.0%; VLA refinement 96.7% vs VLA selection 58.3%. The recipe prefers interfaces that exploit the model's native visual reasoning and tool use over handcrafted plans, skills or action priors."
+  },
+  {
+    "name": "EBench profiling of GPT-6-Astra",
+    "title": "Profiling a Frontier Agent with EBench: From Direct Control to Harness with Policy",
+    "authors": "Yifei Yao et al. (15 authors)",
+    "org": [],
+    "date": "2026-10",
+    "venue": "arXiv",
+    "kind": "study",
+    "arxiv": "2610.35832",
+    "links": {
+      "paper": "https://arxiv.org/abs/2610.35832",
+      "project": "https://internrobotics.github.io/EBench-Astra-Tech-Report/"
+    },
+    "summary": "Technical report evaluating GPT-6-Astra on EBench as the core of an agent harness under the same visual and proprioceptive observation protocol as post-trained VLA/WAM policies, in two configurations: direct control and harness with policy.",
+    "harness": "Direct control: the agent generates waypoint commands itself. Harness with policy: it can also invoke a post-trained VLA or WAM for action execution. Same model, same observations, two harness configurations.",
+    "paradigm": [
+      "RUA",
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "spatial",
+      "skill-call"
+    ],
+    "loop": "turn-based",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "motion-tools",
+      "orchestration"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [
+      "GPT-6-Astra"
+    ],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [
+      "EBench"
+    ],
+    "results": null,
+    "limitations": "Harness-with-policy stays below the per-task upper bound of the standalone components because of suboptimal policy invocation, fixed-instruction execution without subgoals, and grasp disruption when the agent resumes control.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2610.35832",
+    "notes": "Qualitative result from the abstract: direct control is competitive overall, leads on short-horizon tasks and varies least across generalization dimensions, but underperforms post-trained policies on long-horizon, tabletop and high-precision contact-rich tasks; invoking a VLA/WAM raises success to the level of the strongest post-trained policies while substantially reducing token cost. No numbers in the abstract; embodiment and sim/real tags are assumptions from the abstract wording."
+  },
+  {
+    "name": "OpenCaP audit",
+    "title": "What Does the Success Rate Hide? Auditing Open-Weight Code-as-Policy Benchmarks for Deployment",
+    "authors": "Sajjad Pakdamansavoji",
+    "org": [],
+    "date": "2026-12",
+    "venue": "arXiv",
+    "kind": "study",
+    "arxiv": "2612.02930",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.02930",
+      "project": "https://forall-labs.github.io/OpenCaP/"
+    },
+    "summary": "Re-runs a published code-as-policy benchmark with 21 open-weight models (0.6B-32B parameters) at API levels from a privileged API that reads simulator object poses to a sensor API offering only what a real robot provides, and identifies three gaps in what the success rate reports.",
+    "harness": "Varies the API level exposed to the code-writing model (privileged state vs sensor-only) and separates programs that raise errors from programs that fail silently.",
+    "paradigm": [
+      "CaP"
+    ],
+    "action_interface": [
+      "code"
+    ],
+    "loop": "replan",
+    "improvement": [
+      "in-context"
+    ],
+    "subsystems": [
+      "verification",
+      "perception-tools"
+    ],
+    "model_access": [
+      "open-weights"
+    ],
+    "models": [],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [],
+    "results": "Privileged-API scores do not transfer to the sensor API, where success falls from 26.5% to 2.8%; seventeen bugs in the authors' own pipeline produced plausible scores instead of errors.",
+    "limitations": "Single-author audit of one benchmark (not named in the abstract); only the abstract was read.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2612.02930",
+    "notes": "Evidence for an 'information level / privileged state' evaluation field. Loop and embodiment tags are inferred from the abstract (retry loop mentioned)."
+  },
+  {
+    "name": "CaP-X / CaP-Gym / CaP-Bench",
+    "title": "CaP-X: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation",
+    "authors": "Letian Fu et al. (16 authors)",
+    "org": [
+      "NVIDIA",
+      "UC Berkeley",
+      "Stanford University",
+      "Carnegie Mellon University"
+    ],
+    "date": "2026-03",
+    "venue": "ICML 2026",
+    "kind": "benchmark",
+    "arxiv": "2603.22435",
+    "links": {
+      "paper": "https://arxiv.org/abs/2603.22435",
+      "project": "https://capgym.github.io",
+      "code": "https://github.com/capgym/cap-x"
+    },
+    "summary": "Open framework for studying Code-as-Policy agents: CaP-Gym (agents control robots by synthesising and executing programs over perception and control primitives; 187 tasks: 7 Robosuite, 130 LIBERO-PRO, 50 BEHAVIOR), CaP-Bench (frontier models evaluated across abstraction, interaction and perceptual grounding), CaP-Agent0 (training-free agent) and CaP-RL (RL with verifiable rewards).",
+    "harness": "Gymnasium-style environment with a stateful code executor exposed as a REPL. CaP-Bench tiers: S1 high-level privileged, S2 high-level non-privileged, S3 low-level with usage examples, S4 low-level with signatures only; M1 multi-turn text feedback, M2 multi-turn with raw images, M3 multi-turn with a Visual Differencing Module, M4 low-level primitives with VDM. CaP-Agent0 adds VDM, a persistent auto-synthesised skill library, parallel (ensembled) reasoning and multi-turn debugging.",
+    "paradigm": [
+      "CaP",
+      "RUA",
+      "RSI"
+    ],
+    "action_interface": [
+      "code"
+    ],
+    "loop": "turn-based",
+    "improvement": [
+      "in-context",
+      "skill-library",
+      "weights"
+    ],
+    "subsystems": [
+      "perception-tools",
+      "motion-tools",
+      "verification"
+    ],
+    "model_access": [
+      "closed-api",
+      "open-weights",
+      "post-trained"
+    ],
+    "models": [
+      "Gemini-3-Pro",
+      "GPT-5.2",
+      "Claude Opus 4.5",
+      "OpenAI o1",
+      "o4-mini",
+      "GPT-5.1",
+      "Claude Haiku 4.5",
+      "GPT-OSS-120B",
+      "Qwen-2.5-Coder-7B-Instruct"
+    ],
+    "embodiment": [
+      "arm",
+      "bimanual"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [
+      "CaP-Bench",
+      "Robosuite",
+      "LIBERO-PRO",
+      "BEHAVIOR"
+    ],
+    "results": "Human expert baseline on CaP-Bench: 88.5% average single-turn success; no model matches it zero-shot at S4. CaP-RL (Qwen2.5-Coder-7B, simulation): Cube Lift 25% -> 80%, Cube Stack 4% -> 44%, Spill Wipe 30% -> 93%; real Franka (25 trials): Cube Lift 84%, Cube Stack 76%.",
+    "limitations": "Primary analysis covers 7 tasks; performance degrades as human-crafted abstractions are removed, exposing dependence on designer scaffolding.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2603.22435v2",
+    "notes": "Reports same-model, different-harness ablations (Gemini-3-Pro across tiers; CaP-Agent0 components). Finding: text feedback helps, raw image interleaving reduces success, the VDM improves on both. Abstract says 12 models; the page text names 13. Venue from the official repo description. Repo 985 stars, last push 2026-12-17 (GitHub API). Uses the terms 'embodied coding agents' and 'Code-as-Policy agents'."
+  },
+  {
+    "name": "RUIBench",
+    "title": "RUIBench: What Makes a Good Robot-Use Interface?",
+    "authors": "Yanzhe Chen et al. (11 authors)",
+    "org": [],
+    "date": "2026-11",
+    "venue": "arXiv",
+    "kind": "benchmark",
+    "arxiv": "2611.31115",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.31115"
+    },
+    "summary": "Benchmark that crosses action abstractions with interaction forms under shared infrastructure to isolate the effect of the robot-use interface. 30 manipulation tasks in 5 suites (world knowledge, in-context learning, discovery, dynamic interaction, contact-rich), Isaac Sim/Isaac Lab, plus a real-robot study (Franka, 5 tasks, 650 episodes).",
+    "harness": "Robot-use interface (RUI) = the actions an agent can command and how they are organised for execution. RUIKit: six action abstractions (Joint, Delta, Step, Pose, Point, Skill) x two interaction forms (Per-action: one action per arm per reply; Program: one Python program per reply over the same primitives) = 12 fixed RUIs, plus RUI-Free (agent chooses).",
+    "paradigm": [
+      "RUA",
+      "CaP"
+    ],
+    "action_interface": [
+      "low-level",
+      "spatial",
+      "skill-call",
+      "code",
+      "tool-call"
+    ],
+    "loop": "turn-based",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "motion-tools",
+      "verification"
+    ],
+    "model_access": [
+      "closed-api",
+      "open-weights",
+      "post-trained"
+    ],
+    "models": [
+      "Claude Code (Claude Opus 5.5)",
+      "Codex (GPT-6 Astra)",
+      "Qwen3.5-4B"
+    ],
+    "embodiment": [
+      "arm",
+      "bimanual"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [
+      "RUIBench"
+    ],
+    "results": "Changing only the RUI moves Claude Code from 45.3% (per-action Step) to 80.7% (program-Delta); averaged over RUIs the two frontier agents differ by 2.1 points (70.1% vs 72.2%). Programs raise Claude Code's average from 64.0% to 75.0% and cut mean cost from $1.40 to $0.77. On the real robot the order reverses: programs 36.0% vs per-action 42.0%.",
+    "limitations": "Sim-to-real reversal; RUI-Free drops from 100.0% in simulation to 44.0% on the real robot; 82.1% (Claude Code) and 70.9% (Codex) of failed episodes end in a false completion claim.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2611.31115",
+    "notes": "The cleanest harness-vs-model result found: interface effect (about 35 points) far exceeds model effect (2.1 points). Its two crossed factors (abstraction level x interaction form) are direct evidence for splitting the draft 'action_interface' field into two axes. Fine-tuning Qwen3.5-4B on 300 trajectories per RUI raises 1.9% zero-shot to 27.3% average."
+  },
+  {
+    "name": "RUABench",
+    "title": "RUABench: A Real-Time Dynamic Manipulation Benchmark for Robot-Use Agents",
+    "authors": "RUABench Team (Yixian Zhang et al., 48 authors)",
+    "org": [],
+    "date": "2026-12",
+    "venue": "arXiv",
+    "kind": "benchmark",
+    "arxiv": "2612.25287",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.25287",
+      "project": "https://ruabench.github.io/",
+      "code": "https://github.com/RLinf/RUABench"
+    },
+    "summary": "Benchmark of 73 dynamic task configurations (household, logistics, laboratory) over four embodiments (single or dual arms with grippers or dexterous hands) and five core manipulation capabilities, with four progressive timing modes from offline execution to real-time pacing.",
+    "harness": "Binds physical simulation time to wall-clock inference latency so that action timing becomes a criterion for success; unified non-blocking interface. Evaluates both robot-use agents and end-to-end policies.",
+    "paradigm": [
+      "RUA",
+      "VLA-harness"
+    ],
+    "action_interface": [],
+    "loop": "realtime",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "timing"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [
+      "GPT-6.3 Astra"
+    ],
+    "embodiment": [
+      "arm",
+      "bimanual",
+      "dexterous-hand"
+    ],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [
+      "RUABench"
+    ],
+    "results": null,
+    "limitations": "Simulation only; abstract gives no headline numbers.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2612.25287",
+    "notes": "Findings from the abstract: steep real-time degradation; complementary trade-offs between generalization and responsiveness across paradigms; the advantage of deeper reasoning over low-effort reasoning narrows sharply under real-time deadlines because synchronous turn-based execution leaves most online time blocked on inference. Evidence for treating timing as its own axis. Repo 133 stars (GitHub API). Model list incomplete (only the v2 comment names GPT-6.3 Astra)."
+  },
+  {
+    "name": "RoboRSIBench",
+    "title": "RoboRSIBench: Benchmarking Recursive Self-Improvement in Embodied Agents",
+    "authors": "Weiye Hu et al. (15 authors)",
+    "org": [
+      "Shanghai Jiao Tong University",
+      "Zhejiang University",
+      "National University of Singapore",
+      "Shenzhen University"
+    ],
+    "date": "2026-12",
+    "venue": "arXiv",
+    "kind": "benchmark",
+    "arxiv": "2612.25122",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.25122",
+      "project": "https://scalelab-evolve.github.io/roborsibench.github.io"
+    },
+    "summary": "Benchmark and evaluation framework for embodied RSI that separates transferable capability growth from single-task overfitting: 30 dynamic, time-critical and mobile manipulation tasks (kitchen, biological laboratory, supermarket) in a three-tier skill-dependency DAG, under a Playground-Exam protocol.",
+    "harness": "RSI defined as agents iteratively refining their own code, skills or memory with model weights fixed. Playground: 6,000-control-step practice budget per task with graded reset feedback; the workspace is then frozen as a versioned snapshot; Exam: isolated single attempt per held-out seed with a 2,000-step budget. Conditions: Zero-Shot, Direct Practice, DAG Transfer. Agents run in an OS sandbox.",
+    "paradigm": [
+      "RSI",
+      "CaP",
+      "VLA-harness"
+    ],
+    "action_interface": [
+      "code",
+      "skill-call"
+    ],
+    "loop": "other:n/a",
+    "improvement": [
+      "memory",
+      "skill-library"
+    ],
+    "subsystems": [
+      "verification",
+      "memory",
+      "sim-in-loop"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [
+      "EmbodiedEvo",
+      "RPent"
+    ],
+    "embodiment": [
+      "mobile-manipulator",
+      "arm"
+    ],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [
+      "RoboRSIBench"
+    ],
+    "results": "DAG Transfer on 15 Level B/C targets: success rate +5.3 pp for both agents (EmbodiedEvo 10.7% -> 16.0%; RPent 18.7% -> 24.0%). Direct Practice (Supermarket): EmbodiedEvo 8.0% -> 24.0%, RPent 12.0% -> 20.0%. Eight targets stay at 0% under both regimes.",
+    "limitations": "Authors conclude current gains reflect task-level self-improvement within fixed workflows, not full recursive self-improvement; two agents only; simulation (NVIDIA Isaac Sim).",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/html/2612.25122v1",
+    "notes": "Metrics: settled progress score, autonomous success rate, direct gain, transfer gain, skill transfer rate STR = transfer gain / direct gain. Its related-work table compares LIBERO, CALVIN, RoboTwin 2.0, RoboDojo, CaP-Bench, EmbodiedCLBench, Embodied First Exam, RUIBench and RUABench."
+  },
+  {
+    "name": "Flex-RSI",
+    "title": "Flex-RSI: Benchmarking Recursive Self-Improvement of Frontier Agents",
+    "authors": "Jingdong Zhang et al. (22 authors)",
+    "org": [],
+    "date": "2026-11",
+    "venue": "arXiv",
+    "kind": "benchmark",
+    "arxiv": "2611.08946",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.08946",
+      "project": "https://flex-rsi.github.io"
+    },
+    "summary": "Benchmark for recursive self-improvement of agents on vision and robotics tasks under a fixed budget, spanning perception, reasoning, robot action, 3D reconstruction, visual creation and infrastructure. Final solutions are scored on hidden test data.",
+    "harness": "Harness = the prompts, tools, memory and control loop through which the model acts. Each round an executor improves the task solution (kept only if it scores higher on held-out validation data) and an improver then revises the harness, including the executor and itself. Every run starts from the same general-purpose harness.",
+    "paradigm": [
+      "RSI"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [
+      "harness-edit",
+      "meta"
+    ],
+    "subsystems": [
+      "verification"
+    ],
+    "model_access": [
+      "closed-api",
+      "open-weights"
+    ],
+    "models": [],
+    "embodiment": [
+      "other"
+    ],
+    "eval": [],
+    "benchmarks": [
+      "Flex-RSI"
+    ],
+    "results": null,
+    "limitations": "Not robot-control-only; whether robot-action tasks are simulated or real is not stated in the abstract; only the abstract was read.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2611.08946",
+    "notes": "Findings: self-improvement helps most when the agent builds its own solution; success/failure-only feedback holds back open-weight models; paired runs show that editing the harness itself contributes to the gains (a harness-level ablation). One of few benchmarks where the improver may edit itself (meta level)."
+  },
+  {
+    "name": "Robot Daily Exam",
+    "title": "Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work",
+    "authors": "Jiaji Deng et al. (5 authors)",
+    "org": [],
+    "date": "2026-12",
+    "venue": "arXiv",
+    "kind": "benchmark",
+    "arxiv": "2612.15352",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.15352",
+      "project": "http://www.robot-daily-exam.com"
+    },
+    "summary": "Benchmark in which an LLM-based agent controls a robot over 10 consecutive workdays in each of six workplaces (Home, Office, Hospital, Library, Restaurant, Supermarket), each with a stateful user simulator modelling daily routines and human-robot collaboration.",
+    "harness": "Agents must carry lessons across days as workspace notes and control code. Includes a low-level motor-only mode and settings where workplace constraints are hidden or disclosed up front.",
+    "paradigm": [
+      "RUA",
+      "RSI",
+      "CaP"
+    ],
+    "action_interface": [
+      "code",
+      "low-level"
+    ],
+    "loop": "turn-based",
+    "improvement": [
+      "memory",
+      "skill-library"
+    ],
+    "subsystems": [
+      "memory",
+      "verification",
+      "human-in-loop"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [],
+    "embodiment": [
+      "mobile-manipulator"
+    ],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [
+      "Robot Daily Exam"
+    ],
+    "results": null,
+    "limitations": "Using the user simulator as a verifier roughly tracks physical verification in model rankings but overestimates subtask completion; only the abstract was read.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2612.15352",
+    "notes": "Findings: in motor-only mode two top models substantially outperform the rest and the top five show positive cross-day gains; cross-day memory helps across model tiers; hidden constraints lower Day-1 scores but overtake disclosed constraints by Days 6-10. Embodiment and sim tags are assumptions from the abstract."
+  },
+  {
+    "name": "e2RUA",
+    "title": "e2RUA: Evaluating and Evolving Vision-Language Robot-Use Agents",
+    "authors": "Bohua Zhang et al. (19 authors)",
+    "org": [],
+    "date": "2026-12",
+    "venue": "arXiv",
+    "kind": "benchmark",
+    "arxiv": "2612.10501",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.10501",
+      "project": "https://bbbbhua1.github.io/e2RUA-page/",
+      "code": "https://github.com/roboquiz/roboquiz"
+    },
+    "summary": "Benchmark and agentic evaluation framework for VLM-driven robot control: 24 bimanual manipulation tasks under several kinds of shift with failure recovery, interleaving visual questions with online execution and scoring both capabilities and task progress.",
+    "harness": "An agentic evaluator revises the execution harness from capability profiles and execution traces. Finds that models understand more than they can execute and that accurate 2D pointing does not guarantee usable 3D grasp localisation.",
+    "paradigm": [
+      "RUA",
+      "RSI"
+    ],
+    "action_interface": [],
+    "loop": "turn-based",
+    "improvement": [
+      "harness-edit"
+    ],
+    "subsystems": [
+      "verification",
+      "perception-tools"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [
+      "bimanual"
+    ],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [
+      "e2RUA"
+    ],
+    "results": "After five rounds of harness refinement, three executors gained 13.8-18.9 points in task progress and their success rates rose from 0% to 11-19%; the final harness also improves results on tasks excluded from refinement.",
+    "limitations": "Five VLMs; absolute success rates remain low (11-19%); only the abstract was read.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2612.10501",
+    "notes": "A benchmark that itself performs harness-level improvement (same executor model, revised harness). Repo 478 stars (GitHub API). Sim tag is an assumption."
+  },
+  {
+    "name": "RobotWorld",
+    "title": "RobotWorld: Benchmarking Multimodal Agents for Robot Use Across Diverse Tasks and Embodiments",
+    "authors": "Zhiqin Yang et al. (33 authors)",
+    "org": [],
+    "date": "2026-10",
+    "venue": "arXiv",
+    "kind": "benchmark",
+    "arxiv": "2610.10409",
+    "links": {
+      "paper": "https://arxiv.org/abs/2610.10409"
+    },
+    "summary": "Simulation testbed with 84 tasks spanning manipulation, mobile manipulation, locomotion, driving and aerial control, with interaction budgets and executable success checks.",
+    "harness": "Agents build their own perception and control workflows under an interaction budget; success is judged by executable checks.",
+    "paradigm": [
+      "RUA",
+      "CaP"
+    ],
+    "action_interface": [
+      "code",
+      "tool-call"
+    ],
+    "loop": "turn-based",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "verification",
+      "embodiment-abstraction"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [
+      "Astra",
+      "Opus 5.5"
+    ],
+    "embodiment": [
+      "arm",
+      "mobile-manipulator",
+      "vehicle",
+      "drone",
+      "other"
+    ],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [
+      "RobotWorld"
+    ],
+    "results": null,
+    "limitations": "Simulation only; only the abstract was read (62-page paper).",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2610.10409",
+    "notes": "Reported failure modes: losing track of task-relevant object states, not correcting ineffective actions, recovering too late, mistaking unfinished tasks for completed ones. Model-dependent strengths: Astra on spatial and constrained-contact goals, Opus 5.5 on continuous-balance and timed-interaction goals. Action-interface tags are inferred."
+  },
+  {
+    "name": "Embodied Playground",
+    "title": "Embodied Playground: A Long-Horizon Agentic Robotics Benchmark for Physical, Strategic, and Spatial Reasoning",
+    "authors": "Feng Chen et al. (10 authors)",
+    "org": [],
+    "date": "2026-10",
+    "venue": "arXiv",
+    "kind": "benchmark",
+    "arxiv": "2610.27039",
+    "links": {
+      "paper": "https://arxiv.org/abs/2610.27039",
+      "project": "https://winniechen2002.github.io/Agent-bench-website/"
+    },
+    "summary": "Benchmark of 410 task environments from basic manipulation to sequential puzzles and multi-stage household activities, with curated EP-100 (100 tasks, five suites, 16 task types), EP-Easy, EP-Hard and EP-20 selections.",
+    "harness": "Shared evaluation protocol covering observation and tool access, resource budgets, repeated trials, and independent checks of goal completion, rule compliance and physical validity.",
+    "paradigm": [
+      "RUA",
+      "CaP"
+    ],
+    "action_interface": [
+      "code"
+    ],
+    "loop": "turn-based",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "verification"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [
+      "Embodied Playground (EP-100)"
+    ],
+    "results": null,
+    "limitations": "Only the abstract was read; headline numbers not in the abstract.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2610.27039",
+    "notes": "A secondary list (benchflow-ai/awesome-embodied-agents) describes observation access levels from RGB and proprioception only (L0) to read-only simulator state (L3); not checked against the paper. Action-interface and embodiment tags are inferred."
+  },
+  {
+    "name": "Embodied First Exam",
+    "title": "Embodied First Exam",
+    "authors": "Kangrui Wang et al. (30 authors)",
+    "org": [],
+    "date": "2026-11",
+    "venue": "arXiv",
+    "kind": "benchmark",
+    "arxiv": "2611.12177",
+    "links": {
+      "paper": "https://arxiv.org/abs/2611.12177"
+    },
+    "summary": "Agent-native evaluation framework for coding agents controlling robots: 1,156 tasks in 35 suites on 47 robots, including 9 new suites (spatial puzzles, dexterous manipulation, multi-robot interaction, dynamic whole-body control, sim-to-sim engineering).",
+    "harness": "The coding agent chooses its own control approach: direct control, code to control, or train a policy to control. Three settings: Standard (sensor observations only, no resets by default), its Realtime variant (environment keeps running while the agent reasons), and Privileged (full simulator state and unlimited resets, an approximate upper bound).",
+    "paradigm": [
+      "RUA",
+      "CaP"
+    ],
+    "action_interface": [
+      "low-level",
+      "code",
+      "training-artifact"
+    ],
+    "loop": "turn-based",
+    "improvement": [
+      "none"
+    ],
+    "subsystems": [
+      "timing",
+      "verification",
+      "embodiment-abstraction"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [
+      "GPT-6 Astra (Codex)"
+    ],
+    "embodiment": [
+      "arm",
+      "dexterous-hand",
+      "humanoid",
+      "multi-robot",
+      "other"
+    ],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [
+      "Embodied First Exam"
+    ],
+    "results": "On the 456 core tasks, the strongest of eight agents, GPT-6 Astra in Codex, achieves a success rate of 34% in the Standard Setting.",
+    "limitations": "Simulation only; only the abstract was read.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2611.12177",
+    "notes": "Its three control approaches (direct / code / train a policy) and three settings (standard / realtime / privileged) map onto the action, timing and information-level axes. Embodiment tags inferred from suite descriptions."
+  },
+  {
+    "name": "RobotAgentBench",
+    "title": "RobotAgentBench: Towards Open-world Robot Autonomy",
+    "authors": "Lingjun Mao et al. (25 authors)",
+    "org": [],
+    "date": "2026-10",
+    "venue": "arXiv",
+    "kind": "benchmark",
+    "arxiv": "2610.34649",
+    "links": {
+      "paper": "https://arxiv.org/abs/2610.34649",
+      "project": "https://aetherlabsai.github.io/RobotAgentBench/"
+    },
+    "summary": "Benchmark for robot agents in open-world household environments: 50 layouts built with an agent-assisted, human-in-the-loop real-to-sim pipeline; 90 atomic tasks, 18 short-horizon tasks, 8 long-horizon tasks and 4 open-ended scenarios.",
+    "harness": "Task-level assessment along five dimensions (task discovery, context reasoning, manipulation, failure recovery, robustness) plus scenario-level evaluation; compares standalone VLA/WAM models and robot-agent architectures under a unified planning-execution-verification framework.",
+    "paradigm": [
+      "RUA",
+      "VLA-harness",
+      "RSI"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [
+      "memory"
+    ],
+    "subsystems": [
+      "verification",
+      "orchestration"
+    ],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [
+      "mobile-manipulator"
+    ],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [
+      "RobotAgentBench"
+    ],
+    "results": null,
+    "limitations": "Only the abstract was read; no headline numbers there.",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2610.34649",
+    "notes": "Abstract claims experiments demonstrate the advantages of agentic architectures and recursive self-improvement. Embodiment and improvement tags are inferred."
+  },
+  {
+    "name": "CodeActionBench",
+    "title": "CodeActionBench: Evaluating Agentic Code-as-Policy for Embodied Manipulation",
+    "authors": "Yiheng Lyu et al. (5 authors)",
+    "org": [],
+    "date": "2026-09",
+    "venue": "arXiv",
+    "kind": "benchmark",
+    "arxiv": "2609.33807",
+    "links": {
+      "paper": "https://arxiv.org/abs/2609.33807",
+      "project": "https://codeactionbench.org"
+    },
+    "summary": "Benchmark of 25 manipulation tasks evaluating 'agentic Code-as-Policy' with no task-specific fine-tuning, demonstrations, external specialist perception or grasp modules, privileged scene state or predefined task policies.",
+    "harness": "A shared robot API provides RGB observations, calibrated geometric operations, robot feedback and bounded motion; fixed task instances, resource budgets and a hidden physical-outcome verifier support controlled comparisons across models and harness configurations.",
+    "paradigm": [
+      "CaP",
+      "RUA"
+    ],
+    "action_interface": [
+      "code"
+    ],
+    "loop": "turn-based",
+    "improvement": [
+      "in-context"
+    ],
+    "subsystems": [
+      "verification",
+      "perception-tools"
+    ],
+    "model_access": [
+      "closed-api"
+    ],
+    "models": [
+      "GPT-6 Astra (Codex CLI)"
+    ],
+    "embodiment": [
+      "bimanual"
+    ],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [
+      "CodeActionBench"
+    ],
+    "results": "Nine configurations and 675 attempts achieve success rates ranging from 2.7% to 73.3%; the strongest configuration, GPT-6 Astra with Codex CLI, solves 22 of 25 tasks at least once in three attempts.",
+    "limitations": "25 tasks; trajectory analyses show task failures despite successfully completed motions (completion judgment).",
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2609.33807",
+    "notes": "Compares model+harness configurations rather than models alone. Embodiment tag from a secondary description (dual-arm RoboTwin 2.0 robot); not confirmed in the abstract."
+  },
+  {
+    "name": "RoboDojo",
+    "title": "RoboDojo: A Unified Sim-and-Real Benchmark for Comprehensive Evaluation of Generalist Robot Manipulation Policies",
+    "authors": "Tianxing Chen et al. (44 authors)",
+    "org": [],
+    "date": "2026-07",
+    "venue": "arXiv",
+    "kind": "benchmark",
+    "arxiv": "2607.04434",
+    "links": {
+      "paper": "https://arxiv.org/abs/2607.04434",
+      "project": "https://robodojo-benchmark.com/",
+      "code": "https://github.com/RoboDojo-Benchmark/RoboDojo"
+    },
+    "summary": "Unified sim-and-real benchmark with 42 simulation tasks and 18 real-world tasks. Simulation evaluates five dimensions: generalization, memory, precision, long-horizon execution, open-vocabulary instruction following. Includes RoboDojo-RealEval (remote real-world evaluation) and a public leaderboard; 30 policies integrated through XPolicyLab.",
+    "harness": "Built for generalist manipulation policies, but used as the default leaderboard for robot-use agents (JustRUA, X-Harness, and others report on it).",
+    "paradigm": [
+      "VLA-harness",
+      "RUA"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [],
+    "subsystems": [],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [
+      "bimanual"
+    ],
+    "eval": [
+      "sim",
+      "real"
+    ],
+    "benchmarks": [
+      "RoboDojo"
+    ],
+    "results": null,
+    "limitations": "Designed for policies, so harness details are not part of the protocol; agent entries on the leaderboard differ in what skills, prompts or privileged inputs they receive.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2607.04434",
+    "notes": "Repo 1,052 stars, last push 2026-12-27 (GitHub API). Community list nssmd/awesome-robot-use-agents reproduces an official leaderboard in which agent systems and frontier-model baselines are ranked together; those numbers were not checked on the official site."
+  },
+  {
+    "name": "RoboLab / RoboLab-120",
+    "title": "RoboLab: A High-Fidelity Simulation Benchmark for Analysis of Task Generalist Policies",
+    "authors": "Jenai Xuning Yang et al. (8 authors)",
+    "org": [
+      "NVIDIA"
+    ],
+    "date": "2026-04",
+    "venue": "RSS 2026",
+    "kind": "benchmark",
+    "arxiv": "2604.09860",
+    "links": {
+      "paper": "https://arxiv.org/abs/2604.09860",
+      "project": "https://research.nvidia.com/labs/srl/projects/robolab/",
+      "code": "https://github.com/NVlabs/RoboLab"
+    },
+    "summary": "Simulation benchmarking framework (robot- and policy-agnostic) supporting human-authored and LLM-assisted scene and task generation. RoboLab-120: 120 tasks grouped into three competency axes (visual, procedural, relational) and three difficulty levels.",
+    "harness": "A policy benchmark used by agent papers (Embo-Harness reports 83.3% on RoboLab-120 with a 7-DoF Franka and Robotiq gripper in Isaac Lab).",
+    "paradigm": [
+      "VLA-harness",
+      "RUA"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [],
+    "subsystems": [],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [
+      "RoboLab-120"
+    ],
+    "results": null,
+    "limitations": "Abstract reports a 'significant performance gap' for state-of-the-art models without numbers.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2604.09860",
+    "notes": "Repo 695 stars, last push 2026-12-11 (GitHub API). The Self-Improving Embodied Agents survey says RoboLab orders policies as the real RoboArena does."
+  },
+  {
+    "name": "LIBERO",
+    "title": "LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning",
+    "authors": "Bo Liu et al. (7 authors)",
+    "org": [],
+    "date": "2023-06",
+    "venue": "arXiv",
+    "kind": "benchmark",
+    "arxiv": "2306.03310",
+    "links": {
+      "paper": "https://arxiv.org/abs/2306.03310",
+      "code": "https://github.com/Lifelong-Robot-Learning/LIBERO"
+    },
+    "summary": "Lifelong-learning benchmark for robot manipulation that became the most widely reported VLA suite; later variants (LIBERO-PRO, LIBERO-Plus, LIBERO-Para, LIBERO-RECOVER, LIBERO-Agent, LIBERO-Pro2.0) add perturbations, recovery and agent-native interaction.",
+    "harness": "Not agent-specific. Agent papers report it mainly to show that a harness does not hurt in-distribution performance.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [],
+    "subsystems": [],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [
+      "LIBERO"
+    ],
+    "results": null,
+    "limitations": "Saturated for fine-tuned VLAs: the X-Harness study reports an official 97.2 for the base VLA on standard LIBERO and a slight loss (-1.1) from adding the harness.",
+    "relevance": 1,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2306.03310",
+    "notes": "Repo 2,650 stars (GitHub API). Variant names taken from the benchmark index of nssmd/awesome-robot-use-agents; only LIBERO, LIBERO-PRO and LIBERO-Agent were opened."
+  },
+  {
+    "name": "LIBERO-PRO",
+    "title": "LIBERO-PRO: Towards Robust and Fair Evaluation of Vision-Language-Action Models Beyond Memorization",
+    "authors": "Xueyang Zhou et al. (8 authors)",
+    "org": [],
+    "date": "2025-10",
+    "venue": "arXiv",
+    "kind": "benchmark",
+    "arxiv": "2510.03827",
+    "links": {
+      "paper": "https://arxiv.org/abs/2510.03827",
+      "code": "https://github.com/Zxy-MLlab/LIBERO-PRO"
+    },
+    "summary": "Extension of LIBERO that evaluates models under perturbations across four dimensions: manipulated objects, initial states, task instructions and environments.",
+    "harness": "The domain-shift suite on which agent harnesses show their largest gains over VLAs; wrapped by CaP-Gym (130 tasks) and used by the X-Harness study.",
+    "paradigm": [
+      "VLA-harness",
+      "CaP",
+      "RUA"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [],
+    "subsystems": [],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [
+      "LIBERO-PRO"
+    ],
+    "results": "Models that achieve over 90% accuracy under standard LIBERO evaluation collapse to 0.0% under the generalized setting.",
+    "limitations": "Simulation only.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2510.03827",
+    "notes": "Repo 385 stars (GitHub API). The X-Harness study reports 58.6 -> 95.4 on LIBERO-PRO (four shifts pooled)."
+  },
+  {
+    "name": "SIMPLER / SimplerEnv",
+    "title": "Evaluating Real-World Robot Manipulation Policies in Simulation",
+    "authors": "Xuanlin Li et al. (16 authors)",
+    "org": [],
+    "date": "2024-05",
+    "venue": "arXiv",
+    "kind": "benchmark",
+    "arxiv": "2405.05941",
+    "links": {
+      "paper": "https://arxiv.org/abs/2405.05941",
+      "code": "https://github.com/simpler-env/SimplerEnv"
+    },
+    "summary": "Collection of simulated environments for manipulation policy evaluation on common real robot setups, built to mitigate control and visual gaps; paired sim-and-real evaluations show strong correlation between SIMPLER and real-world performance.",
+    "harness": "Not agent-specific; one of the eight suites in the X-Harness study (6 visual-matching tasks on WidowX Bridge and Google robot).",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [],
+    "subsystems": [],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [
+      "SimplerEnv"
+    ],
+    "results": null,
+    "limitations": null,
+    "relevance": 1,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2405.05941",
+    "notes": "Repo 1,203 stars (GitHub API). X-Harness reports 57.5 -> 82.5 on SimplerEnv."
+  },
+  {
+    "name": "RoboCasa365",
+    "title": "RoboCasa365: A Large-Scale Simulation Framework for Training and Benchmarking Generalist Robots",
+    "authors": "Soroush Nasiriany et al. (4 authors)",
+    "org": [],
+    "date": "2026-03",
+    "venue": "ICLR 2026",
+    "kind": "benchmark",
+    "arxiv": "2603.04356",
+    "links": {
+      "paper": "https://arxiv.org/abs/2603.04356"
+    },
+    "summary": "Simulation benchmark for household mobile manipulation: 365 everyday tasks across 2,500 kitchen environments, with over 600 hours of human demonstration data and over 1,600 hours of synthetic demonstrations.",
+    "harness": "Not agent-specific; used in the X-Harness study (50 tasks: 37 fixed-base, 13 mobile-base) as a long-horizon suite where semi-online VLM rescue is added.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [],
+    "subsystems": [],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [
+      "mobile-manipulator",
+      "arm"
+    ],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [
+      "RoboCasa365"
+    ],
+    "results": null,
+    "limitations": null,
+    "relevance": 1,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2603.04356",
+    "notes": "Predecessor RoboCasa is arXiv 2406.02523 (id seen in a secondary list, not opened)."
+  },
+  {
+    "name": "BEHAVIOR-1K",
+    "title": "BEHAVIOR-1K: A Human-Centered, Embodied AI Benchmark with 1,000 Everyday Activities and Realistic Simulation",
+    "authors": "Chengshu Li et al. (35 authors)",
+    "org": [],
+    "date": "2024-03",
+    "venue": "arXiv (preliminary version at CoRL 2022)",
+    "kind": "benchmark",
+    "arxiv": "2403.09227",
+    "links": {
+      "paper": "https://arxiv.org/abs/2403.09227"
+    },
+    "summary": "Simulation benchmark defining 1,000 everyday activities grounded in 50 scenes with more than 9,000 annotated objects, on the OmniGibson simulator.",
+    "harness": "Not agent-specific; CaP-Gym wraps 50 BEHAVIOR tasks and CaP-Agent0 is evaluated on two of them.",
+    "paradigm": [
+      "VLA-harness",
+      "CaP"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [],
+    "subsystems": [],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [
+      "mobile-manipulator"
+    ],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [
+      "BEHAVIOR-1K"
+    ],
+    "results": null,
+    "limitations": "Activities are long-horizon and depend on complex manipulation skills that remain a challenge for state-of-the-art solutions (abstract).",
+    "relevance": 1,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2403.09227",
+    "notes": "Embodiment tag is an assumption."
+  },
+  {
+    "name": "VLABench",
+    "title": "VLABench: A Large-Scale Benchmark for Language-Conditioned Robotics Manipulation with Long-Horizon Reasoning Tasks",
+    "authors": "Shiduo Zhang et al. (11 authors)",
+    "org": [],
+    "date": "2024-12",
+    "venue": "arXiv",
+    "kind": "benchmark",
+    "arxiv": "2412.18194",
+    "links": {
+      "paper": "https://arxiv.org/abs/2412.18194"
+    },
+    "summary": "Open-source benchmark for language-conditioned manipulation with 100 task categories, strong randomisation and 2,000+ objects, including tasks that require world knowledge and common sense.",
+    "harness": "Not agent-specific; the suite with the largest harness gain in the X-Harness study (49 tasks, five tracks).",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [],
+    "subsystems": [],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [
+      "VLABench"
+    ],
+    "results": null,
+    "limitations": null,
+    "relevance": 1,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2412.18194",
+    "notes": "X-Harness reports 25.5 -> 68.3 (+42.8) on VLABench."
+  },
+  {
+    "name": "EmbodiedBench",
+    "title": "EmbodiedBench: Comprehensive Benchmarking Multi-modal Large Language Models for Vision-Driven Embodied Agents",
+    "authors": "Rui Yang et al. (13 authors)",
+    "org": [],
+    "date": "2025-02",
+    "venue": "ICML 2025",
+    "kind": "benchmark",
+    "arxiv": "2502.09560",
+    "links": {
+      "paper": "https://arxiv.org/abs/2502.09560"
+    },
+    "summary": "Benchmark for MLLM-based embodied agents: 1,128 testing tasks across four environments, from high-level semantic tasks (e.g. household) to low-level atomic actions (navigation and manipulation), with six capability-oriented subsets (commonsense reasoning, complex instruction understanding, spatial awareness, visual perception, long-term planning among them).",
+    "harness": "Model-comparison benchmark with a fixed agent pipeline; listed by later surveys under planning evaluation for agent-driven robots.",
+    "paradigm": [
+      "LLM-planner",
+      "RUA"
+    ],
+    "action_interface": [
+      "skill-call",
+      "low-level"
+    ],
+    "loop": "turn-based",
+    "improvement": [],
+    "subsystems": [],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [
+      "arm",
+      "mobile-nav"
+    ],
+    "eval": [
+      "sim"
+    ],
+    "benchmarks": [
+      "EmbodiedBench"
+    ],
+    "results": null,
+    "limitations": "Compares models, not harnesses.",
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2502.09560",
+    "notes": "Action-interface, loop and embodiment tags are inferred from the abstract."
+  },
+  {
+    "name": "ERQA",
+    "title": "Gemini Robotics: Bringing AI into the Physical World",
+    "authors": "Gemini Robotics Team (118 listed authors)",
+    "org": [
+      "Google DeepMind"
+    ],
+    "date": "2025-03",
+    "venue": "arXiv",
+    "kind": "benchmark",
+    "arxiv": "2503.20020",
+    "links": {
+      "paper": "https://arxiv.org/abs/2503.20020",
+      "code": "https://github.com/embodiedreasoning/ERQA"
+    },
+    "summary": "ERQA (Embodied Reasoning Question Answer) is the multiple-choice benchmark of multimodal embodied-reasoning questions (interleaved images and text; spatial reasoning and world knowledge in robotics scenarios) open-sourced with the Gemini Robotics release.",
+    "harness": "Model-only VQA evaluation: no robot, no control loop, no harness beyond an API-querying script. Measures the embodied-reasoning prerequisite, not agentic control.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [],
+    "subsystems": [],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [
+      "ERQA"
+    ],
+    "results": null,
+    "limitations": "Does not test closed-loop control; several 2026 studies report that models 'understand more than they can execute' (e2RUA) and that valid region estimates need not identify usable action points (Embodied Agent Arena).",
+    "relevance": 1,
+    "verified": true,
+    "source_url": "https://github.com/embodiedreasoning/ERQA",
+    "notes": "ERQA is not named in the arXiv abstract; the dataset description comes from the official repo README (348 stars, last push 2025-03-12, GitHub API). Question count not stated in what was read."
+  },
+  {
+    "name": "RoboArena",
+    "title": "RoboArena: Distributed Real-World Evaluation of Generalist Robot Policies",
+    "authors": "Pranav Atreya et al. (32 authors)",
+    "org": [],
+    "date": "2025-06",
+    "venue": "arXiv",
+    "kind": "benchmark",
+    "arxiv": "2506.18123",
+    "links": {
+      "paper": "https://arxiv.org/abs/2506.18123",
+      "project": "https://robo-arena.github.io/"
+    },
+    "summary": "Real-world evaluation approach that crowd-sources double-blind pairwise comparisons of generalist policies across a distributed network of evaluators who choose their own tasks and environments.",
+    "harness": "Not agent-specific; a real-world ranking reference against which simulated suites are validated.",
+    "paradigm": [
+      "VLA-harness"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [],
+    "subsystems": [],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [
+      "arm"
+    ],
+    "eval": [
+      "real"
+    ],
+    "benchmarks": [
+      "RoboArena"
+    ],
+    "results": null,
+    "limitations": null,
+    "relevance": 1,
+    "verified": true,
+    "source_url": "https://arxiv.org/abs/2506.18123",
+    "notes": "A secondary list (benchflow-ai/awesome-embodied-agents) reports that in June 2026 the team saw 'some evidence of benchmark manipulation' and restricted who may submit evaluations; not checked at the primary source."
+  },
+  {
+    "name": "Awesome-LLM-Robotics",
+    "title": "GT-RIPL/Awesome-LLM-Robotics",
+    "authors": "GT-RIPL",
+    "org": [],
+    "date": "2022-08",
+    "venue": "GitHub",
+    "kind": "other:curated-list",
+    "arxiv": null,
+    "links": {
+      "code": "https://github.com/GT-RIPL/Awesome-LLM-Robotics"
+    },
+    "summary": "Long-running list of papers using large language/multimodal models for robotics and RL, in reverse chronological order.",
+    "harness": "Categorises by task, not by harness: Surveys; Reasoning; Planning; Manipulation; Instructions and Navigation; Simulation Frameworks; Safety, Risks, Red Teaming, and Adversarial Testing; Libraries and Tools.",
+    "paradigm": [
+      "LLM-planner",
+      "CaP"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [],
+    "subsystems": [],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": "4,523 stars, 370 forks, last push 2026-12-22 (GitHub API, 2026-12-29).",
+    "limitations": null,
+    "relevance": 1,
+    "verified": true,
+    "source_url": "https://github.com/GT-RIPL/Awesome-LLM-Robotics",
+    "notes": "No harness, RUA or RSI category."
+  },
+  {
+    "name": "Awesome-Embodied-Robotics-and-Agent",
+    "title": "zchoi/Awesome-Embodied-Robotics-and-Agent",
+    "authors": "zchoi",
+    "org": [],
+    "date": "2023-07",
+    "venue": "GitHub",
+    "kind": "other:curated-list",
+    "arxiv": null,
+    "links": {
+      "code": "https://github.com/zchoi/Awesome-Embodied-Robotics-and-Agent"
+    },
+    "summary": "Curated list of embodied robotics/agent research with VLMs and LLMs (formerly Awesome-Embodied-Agent-with-LLMs; the old URL redirects).",
+    "harness": "Categories: Survey; Vision-Language-Action Model; Self-Evolving Agents; Advanced Agent Applications; LLMs with RL or World Model; Planning and Manipulation or Pretraining; Multi-Agent Learning and Coordination; Vision and Language Navigation; Detection; 3D Grounding; Interactive Embodied Learning; Rearrangement; Benchmark; Simulator; Others.",
+    "paradigm": [
+      "LLM-planner",
+      "VLA-harness",
+      "RSI"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [],
+    "subsystems": [],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": "1,939 stars, 121 forks, last push 2026-12-28 (GitHub API, 2026-12-29).",
+    "limitations": null,
+    "relevance": 1,
+    "verified": true,
+    "source_url": "https://github.com/zchoi/Awesome-Embodied-Robotics-and-Agent",
+    "notes": "Has a 'Self-Evolving Agents' category but no harness or RUA category."
+  },
+  {
+    "name": "awesome-rua-vla-wam",
+    "title": "DravenALG/awesome-rua-vla-wam",
+    "authors": "DravenALG",
+    "org": [],
+    "date": "2026-02",
+    "venue": "GitHub",
+    "kind": "other:curated-list",
+    "arxiv": null,
+    "links": {
+      "code": "https://github.com/DravenALG/awesome-rua-vla-wam"
+    },
+    "summary": "Curated list treating Robot-Use Agents, VLAs and World Action Models as three peer families, with definitions for each.",
+    "harness": "Defines RUAs as general-purpose foundation models operating robots through software interfaces, where an agent harness gives the model observations and control tools; the agent can invoke skills, issue control commands, or generate and execute code. Sections: Robot-Use Agents; VLA Models; World Models; World Action Models; Policies; Locomotion; Latent Action Models; Human Action Pretraining; Survey; datasets; Benchmark / Environment; Physics Engine; Software; Hardware.",
+    "paradigm": [
+      "RUA",
+      "VLA-harness",
+      "CaP"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [],
+    "subsystems": [],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": "1,136 stars, 69 forks, last push 2026-12-28 (GitHub API, 2026-12-29).",
+    "limitations": null,
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://github.com/DravenALG/awesome-rua-vla-wam",
+    "notes": "States that the term RUA 'was recently introduced by Phillip Isola, while the underlying concept has been extensively explored in prior Code as Policies work'. The RUA section is flat (about 65 items), not sub-categorised."
+  },
+  {
+    "name": "Awesome Robot Use Agent (kairunwen)",
+    "title": "kairunwen/Awesome-Robot-Use-Agent",
+    "authors": "kairunwen",
+    "org": [],
+    "date": "2026-09",
+    "venue": "GitHub",
+    "kind": "other:curated-list",
+    "arxiv": null,
+    "links": {
+      "code": "https://github.com/kairunwen/Awesome-Robot-Use-Agent"
+    },
+    "summary": "Curated collection of articles, papers, open-source projects, benchmarks and community demos for robot-use agents.",
+    "harness": "Defines an RUA as an AI system that reasons about user goals, plans, and acts in the physical world by using robots as tools through available skills and perception/control interfaces, using observations and execution feedback to assess progress and recover. Sections: Taxonomy (image only); Landscape; Articles; Papers (Surveys; Methods & Frameworks); Open Source; Benchmarks; Social Demos; Learning Resources; Blogs.",
+    "paradigm": [
+      "RUA"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [],
+    "subsystems": [],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": "435 stars, 24 forks, last push 2026-12-28 (GitHub API, 2026-12-29).",
+    "limitations": null,
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://github.com/kairunwen/Awesome-Robot-Use-Agent",
+    "notes": "Its Surveys table lists 18 surveys as of 2026-12-28, including several not opened for this note."
+  },
+  {
+    "name": "awesome-robot-use-agents (five-axis taxonomy)",
+    "title": "nssmd/awesome-robot-use-agents",
+    "authors": "nssmd",
+    "org": [],
+    "date": "2026-12",
+    "venue": "GitHub",
+    "kind": "other:curated-list",
+    "arxiv": null,
+    "links": {
+      "code": "https://github.com/nssmd/awesome-robot-use-agents"
+    },
+    "summary": "List of 608 papers and technical reports, 77 open-source projects, 38 open checkpoints and 61 community demonstrations on robot-use agents, organised by a five-axis taxonomy, with leaderboards and a result-reporting card.",
+    "harness": "Defines an RUA as a tuple (M, H, I, W): foundation model M in harness H acting through interface I and closing the loop on what world W returns, with four properties (actions are programs; the loop closes over returns; the agent chooses what to observe; improvement can live outside the weights). Axes: A1 action interface (tool call, code, native stack, learned-skill invocation); A2 perception and grounding (returned images, perception tools, metric geometry, touch); A3 control hierarchy (S2 only, S2->S1, S1->S2, S2 reviews S1) with A3g control granularity (Skill, Program, Motion); A4 memory and context (episode history, demonstrations, experience, skill or code library); A5 improvement locus (nothing, context or store, harness, weights, model and harness co-evolve).",
+    "paradigm": [
+      "RUA",
+      "CaP",
+      "RSI",
+      "VLA-harness"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [],
+    "subsystems": [],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": "88 stars, 4 forks, last push 2026-12-06 (GitHub API, 2026-12-29).",
+    "limitations": null,
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://github.com/nssmd/awesome-robot-use-agents",
+    "notes": "The closest existing work to the planned survey: a tagged catalogue with almost the same axes as the draft schema. Its 3x3 grid (granularity x feedback: open loop / checkpoint feedback / step feedback) places 'Code as policies' in one cell (Program x Open loop). Paper counts by A5: nothing 217, context 152, harness 36, weights 131, co-evolve 9, n/a 63. Proposes information levels I0-I3 for reporting. A community list (not peer-reviewed), created 2026-12-04."
+  },
+  {
+    "name": "awesome-rsi",
+    "title": "lobehub/awesome-rsi",
+    "authors": "lobehub",
+    "org": [],
+    "date": "2026-08",
+    "venue": "GitHub",
+    "kind": "other:curated-list",
+    "arxiv": null,
+    "links": {
+      "code": "https://github.com/lobehub/awesome-rsi"
+    },
+    "summary": "Research map of Recursive Self-Improvement across models, agents, harnesses, embodied systems, automated AI R&D and benchmarks.",
+    "harness": "Splits RSI by where the improvement lands: Model-level RSI; Harness-level RSI (prompt and program optimisation; context and memory evolution; harness and scaffold evolution; extensible harness substrates; self-verification); Multi-Agent; Coding/SWE; Automated AI R&D; Infrastructure-level RSI; Embodied & Physical Self-Improvement; Evolutionary & Open-Ended RSI.",
+    "paradigm": [
+      "RSI"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [],
+    "subsystems": [],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": "1,378 stars, 122 forks, last push 2026-12-27 (GitHub API, 2026-12-29).",
+    "limitations": null,
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://github.com/lobehub/awesome-rsi",
+    "notes": "General-AI scope; embodied work is one section. Defines RSI as systems that improve their own capabilities and can also improve the mechanisms that generate subsequent improvements."
+  },
+  {
+    "name": "awesome-embodied-rsi",
+    "title": "cocacola-lab/awesome-embodied-rsi",
+    "authors": "cocacola-lab",
+    "org": [],
+    "date": "2026-08",
+    "venue": "GitHub",
+    "kind": "other:curated-list",
+    "arxiv": null,
+    "links": {
+      "code": "https://github.com/cocacola-lab/awesome-embodied-rsi"
+    },
+    "summary": "Curated list of Embodied RSI research, systems, benchmarks and industry updates, with an L0-L4 level scale.",
+    "harness": "Levels: L0 Embodied (no persistent improvement); L1 Adaptive (in-task only); L2 Self-Improving (persistent capability changes, improvement procedure fixed); L3 Recursive (the improvement procedure also changes); L4 Open-Ended & Lifelong. Self-improvement mechanisms are sorted by target: Model & Policy; Memory & Knowledge; Skills & Behaviors; Harness & System; Embodiment.",
+    "paradigm": [
+      "RSI"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [],
+    "subsystems": [],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": "285 stars, 5 forks, last push 2026-12-18 (GitHub API, 2026-12-29).",
+    "limitations": null,
+    "relevance": 3,
+    "verified": true,
+    "source_url": "https://github.com/cocacola-lab/awesome-embodied-rsi",
+    "notes": "Its five improvement targets match the draft 'improvement' vocabulary except for 'Embodiment', which the draft lacks."
+  },
+  {
+    "name": "awesome-code-as-x",
+    "title": "kkakkkka/awesome-code-as-x",
+    "authors": "kkakkkka",
+    "org": [],
+    "date": "2026-09",
+    "venue": "GitHub",
+    "kind": "other:curated-list",
+    "arxiv": null,
+    "links": {
+      "code": "https://github.com/kkakkkka/awesome-code-as-x"
+    },
+    "summary": "List of coding-agent papers that treat a program as the executable intermediate representation.",
+    "harness": "Categories: Code as Policy (with 'Robot-use agents (RUA)' as a sub-section); Code as Memory; Code as World; Code as Engine; Code as Creator; Benchmark (policy programs, world programs, edit programs, robot evaluation infrastructure).",
+    "paradigm": [
+      "CaP",
+      "RUA"
+    ],
+    "action_interface": [],
+    "loop": "other:n/a",
+    "improvement": [],
+    "subsystems": [],
+    "model_access": [
+      "n/a"
+    ],
+    "models": [],
+    "embodiment": [],
+    "eval": [],
+    "benchmarks": [],
+    "results": "149 stars, 2 forks, last push 2026-12-27 (GitHub API, 2026-12-29).",
+    "limitations": null,
+    "relevance": 2,
+    "verified": true,
+    "source_url": "https://github.com/kkakkkka/awesome-code-as-x",
+    "notes": "Places RUA under Code as Policy, the reverse containment of lists that treat CaP as one RUA action interface. Defines Code as Policy broadly: an agent can write a control program or call skills and issue pose commands through a robot interface."
+  }
+]

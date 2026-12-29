@@ -1,0 +1,1040 @@
+{
+  "Physical AI Harness (Projection / Isolation / Transfer)": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "safety",
+      "verification",
+      "recovery",
+      "timing"
+    ],
+    "kind": "position",
+    "tag_confidence": "high"
+  },
+  "Harness Engineering (coding-agent source-code study)": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "context",
+      "memory",
+      "skills",
+      "safety",
+      "orchestration",
+      "extensibility"
+    ],
+    "kind": "study",
+    "tag_confidence": "high",
+    "paradigm": [
+      "Infra"
+    ]
+  },
+  "Runtime Governance Layer (Qin et al.)": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "safety",
+      "verification",
+      "recovery",
+      "skills",
+      "human-in-loop",
+      "observability"
+    ],
+    "kind": "method",
+    "tag_confidence": "high"
+  },
+  "Federated Trust (capability marketplaces)": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "safety",
+      "skills",
+      "extensibility"
+    ],
+    "kind": "method",
+    "tag_confidence": "medium"
+  },
+  "Modular Safety Guardrails (position)": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "safety",
+      "verification"
+    ],
+    "kind": "position",
+    "tag_confidence": "medium"
+  },
+  "Runtime Action Authorization review": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "safety",
+      "verification"
+    ],
+    "kind": "survey",
+    "tag_confidence": "medium"
+  },
+  "RCP": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "extensibility",
+      "embodiment-abstraction"
+    ],
+    "kind": "standard",
+    "tag_confidence": "medium"
+  },
+  "Model Hardware Standard (MHS)": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "extensibility",
+      "embodiment-abstraction",
+      "safety"
+    ],
+    "kind": "standard",
+    "tag_confidence": "medium"
+  },
+  "OSRA Physical AI SIG - Embodied Agentic AI WG": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "extensibility",
+      "skills",
+      "orchestration"
+    ],
+    "kind": "standard",
+    "tag_confidence": "medium"
+  },
+  "RoboNeuron": {
+    "form": "per-action",
+    "level": [
+      "cartesian",
+      "skill"
+    ],
+    "hierarchy": "agent-over-policy",
+    "coupling": "step",
+    "clock": "unknown",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "none",
+    "subsystems": [
+      "extensibility",
+      "embodiment-abstraction",
+      "orchestration",
+      "motion-tools"
+    ],
+    "kind": "framework",
+    "tag_confidence": "medium"
+  },
+  "ROSClaw": {
+    "form": "per-action",
+    "level": [
+      "cartesian",
+      "skill"
+    ],
+    "hierarchy": "agent-only",
+    "coupling": "step",
+    "clock": "paused",
+    "grounding": [
+      "raw-images"
+    ],
+    "improvement_target": [],
+    "improvement_depth": "within-episode",
+    "subsystems": [
+      "extensibility",
+      "safety",
+      "verification",
+      "embodiment-abstraction",
+      "perception-tools",
+      "motion-tools",
+      "context",
+      "observability"
+    ],
+    "kind": "framework",
+    "tag_confidence": "high"
+  },
+  "XR-Harness (Robot Agent Protocol)": {
+    "form": "per-action",
+    "level": [
+      "skill"
+    ],
+    "hierarchy": "unknown",
+    "coupling": "async",
+    "clock": "unknown",
+    "grounding": [],
+    "improvement_target": [
+      "context-memory"
+    ],
+    "improvement_depth": "persistent",
+    "subsystems": [
+      "embodiment-abstraction",
+      "extensibility",
+      "timing",
+      "verification",
+      "human-in-loop",
+      "observability"
+    ],
+    "kind": "framework",
+    "tag_confidence": "low"
+  },
+  "OpenRoIS": {
+    "form": "per-action",
+    "level": [
+      "skill"
+    ],
+    "hierarchy": "agent-only",
+    "coupling": "step",
+    "clock": "unknown",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "none",
+    "subsystems": [
+      "extensibility",
+      "embodiment-abstraction"
+    ],
+    "kind": "framework",
+    "tag_confidence": "low"
+  },
+  "ROSA": {
+    "form": "per-action",
+    "level": [
+      "cartesian",
+      "skill"
+    ],
+    "hierarchy": "agent-only",
+    "coupling": "step",
+    "clock": "unknown",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "none",
+    "subsystems": [
+      "extensibility",
+      "motion-tools",
+      "safety",
+      "context"
+    ],
+    "kind": "framework",
+    "tag_confidence": "medium"
+  },
+  "RAI": {
+    "form": "per-action",
+    "level": [
+      "skill"
+    ],
+    "hierarchy": "agent-only",
+    "coupling": "step",
+    "clock": "unknown",
+    "grounding": [
+      "perception-tools"
+    ],
+    "improvement_target": [],
+    "improvement_depth": "none",
+    "subsystems": [
+      "extensibility",
+      "orchestration",
+      "perception-tools",
+      "motion-tools",
+      "context",
+      "sim-in-loop",
+      "embodiment-abstraction"
+    ],
+    "kind": "framework",
+    "tag_confidence": "medium"
+  },
+  "ROS-LLM": {
+    "form": "program",
+    "level": [
+      "skill"
+    ],
+    "hierarchy": "agent-over-policy",
+    "coupling": "checkpoint",
+    "clock": "unknown",
+    "grounding": [],
+    "improvement_target": [
+      "skill-library",
+      "policy-weights"
+    ],
+    "improvement_depth": "persistent",
+    "subsystems": [
+      "extensibility",
+      "skills",
+      "motion-tools",
+      "human-in-loop"
+    ],
+    "kind": "framework",
+    "tag_confidence": "medium"
+  },
+  "ros-mcp-server": {
+    "form": "per-action",
+    "level": [
+      "cartesian",
+      "skill"
+    ],
+    "hierarchy": "agent-only",
+    "coupling": "step",
+    "clock": "unknown",
+    "grounding": [
+      "raw-images",
+      "metric-3d"
+    ],
+    "improvement_target": [],
+    "improvement_depth": "none",
+    "subsystems": [
+      "extensibility",
+      "motion-tools",
+      "perception-tools",
+      "embodiment-abstraction"
+    ],
+    "kind": "framework",
+    "tag_confidence": "high"
+  },
+  "ROS2 MCP (WiseVision)": {
+    "form": "per-action",
+    "level": [
+      "cartesian",
+      "skill"
+    ],
+    "hierarchy": "agent-only",
+    "coupling": "step",
+    "clock": "unknown",
+    "grounding": [
+      "raw-images",
+      "metric-3d"
+    ],
+    "improvement_target": [],
+    "improvement_depth": "none",
+    "subsystems": [
+      "extensibility",
+      "perception-tools",
+      "motion-tools",
+      "safety",
+      "observability"
+    ],
+    "kind": "framework",
+    "tag_confidence": "high"
+  },
+  "Corebrum Synapse (formerly AgenticROS)": {
+    "form": "per-action",
+    "level": [
+      "cartesian",
+      "skill"
+    ],
+    "hierarchy": "agent-only",
+    "coupling": "step",
+    "clock": "unknown",
+    "grounding": [
+      "raw-images",
+      "perception-tools",
+      "metric-3d"
+    ],
+    "improvement_target": [
+      "context-memory"
+    ],
+    "improvement_depth": "persistent",
+    "subsystems": [
+      "extensibility",
+      "motion-tools",
+      "perception-tools",
+      "memory",
+      "skills",
+      "orchestration"
+    ],
+    "kind": "framework",
+    "tag_confidence": "medium"
+  },
+  "DimOS": {
+    "form": "per-action",
+    "level": [
+      "skill"
+    ],
+    "hierarchy": "agent-only",
+    "coupling": "step",
+    "clock": "unknown",
+    "grounding": [
+      "raw-images",
+      "metric-3d"
+    ],
+    "improvement_target": [
+      "context-memory"
+    ],
+    "improvement_depth": "persistent",
+    "subsystems": [
+      "extensibility",
+      "embodiment-abstraction",
+      "perception-tools",
+      "motion-tools",
+      "memory",
+      "skills",
+      "orchestration",
+      "observability"
+    ],
+    "kind": "framework",
+    "tag_confidence": "medium"
+  },
+  "OpenRAL": {
+    "form": "per-action",
+    "level": [
+      "skill"
+    ],
+    "hierarchy": "agent-over-policy",
+    "coupling": "async",
+    "clock": "wall-clock",
+    "grounding": [
+      "perception-tools",
+      "metric-3d"
+    ],
+    "improvement_target": [],
+    "improvement_depth": "none",
+    "subsystems": [
+      "safety",
+      "timing",
+      "embodiment-abstraction",
+      "extensibility",
+      "skills",
+      "perception-tools",
+      "memory",
+      "orchestration",
+      "verification",
+      "observability",
+      "data-flywheel"
+    ],
+    "kind": "framework",
+    "tag_confidence": "medium"
+  },
+  "OM1": {
+    "form": "per-action",
+    "level": [
+      "skill"
+    ],
+    "hierarchy": "agent-only",
+    "coupling": "step",
+    "clock": "unknown",
+    "grounding": [
+      "perception-tools"
+    ],
+    "improvement_target": [],
+    "improvement_depth": "none",
+    "subsystems": [
+      "embodiment-abstraction",
+      "extensibility",
+      "perception-tools"
+    ],
+    "kind": "framework",
+    "tag_confidence": "low"
+  },
+  "ROSBag MCP Server": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "offline",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "none",
+    "subsystems": [
+      "extensibility",
+      "observability"
+    ],
+    "kind": "framework",
+    "tag_confidence": "medium"
+  },
+  "LLM navigation via MCP": {
+    "form": "per-action",
+    "level": [
+      "cartesian",
+      "skill"
+    ],
+    "hierarchy": "agent-only",
+    "coupling": "step",
+    "clock": "unknown",
+    "grounding": [
+      "raw-images",
+      "metric-3d"
+    ],
+    "improvement_target": [],
+    "improvement_depth": "none",
+    "subsystems": [
+      "perception-tools",
+      "motion-tools",
+      "extensibility",
+      "context"
+    ],
+    "kind": "method",
+    "tag_confidence": "medium"
+  },
+  "Constrained LLMs via MCP + MoveIt Task Constructor": {
+    "form": "per-action",
+    "level": [
+      "skill"
+    ],
+    "hierarchy": "agent-only",
+    "coupling": "unknown",
+    "clock": "unknown",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "none",
+    "subsystems": [
+      "safety",
+      "verification",
+      "motion-tools",
+      "extensibility"
+    ],
+    "kind": "method",
+    "tag_confidence": "medium"
+  },
+  "robot_MCP (SO-ARM100)": {
+    "form": "per-action",
+    "level": [],
+    "hierarchy": "agent-only",
+    "coupling": "step",
+    "clock": "unknown",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "none",
+    "subsystems": [
+      "extensibility",
+      "motion-tools"
+    ],
+    "kind": "framework",
+    "tag_confidence": "low"
+  },
+  "Strands Robots": {
+    "form": "per-action",
+    "level": [
+      "skill"
+    ],
+    "hierarchy": "agent-over-policy",
+    "coupling": "step",
+    "clock": "unknown",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "none",
+    "subsystems": [
+      "extensibility",
+      "embodiment-abstraction",
+      "safety",
+      "skills",
+      "motion-tools",
+      "sim-in-loop",
+      "data-flywheel",
+      "orchestration"
+    ],
+    "kind": "framework",
+    "tag_confidence": "medium"
+  },
+  "Gemini Robotics SDK (Safari SDK)": {
+    "form": "per-action",
+    "level": [
+      "skill"
+    ],
+    "hierarchy": "agent-over-policy",
+    "coupling": "unknown",
+    "clock": "unknown",
+    "grounding": [
+      "raw-images",
+      "perception-tools"
+    ],
+    "improvement_target": [],
+    "improvement_depth": "none",
+    "subsystems": [
+      "extensibility",
+      "verification",
+      "perception-tools",
+      "embodiment-abstraction",
+      "orchestration",
+      "data-flywheel"
+    ],
+    "kind": "framework",
+    "tag_confidence": "medium"
+  },
+  "Gemini Robotics-ER 2 API": {
+    "form": "per-action",
+    "level": [
+      "spatial-target",
+      "cartesian",
+      "skill"
+    ],
+    "hierarchy": "unknown",
+    "coupling": "step",
+    "clock": "wall-clock",
+    "grounding": [
+      "raw-images"
+    ],
+    "improvement_target": [],
+    "improvement_depth": "none",
+    "subsystems": [
+      "perception-tools",
+      "timing",
+      "extensibility",
+      "verification",
+      "context"
+    ],
+    "kind": "product",
+    "tag_confidence": "medium"
+  },
+  "NVIDIA physical AI skills (NVIDIA/skills)": {
+    "form": "n/a",
+    "level": [
+      "artifact"
+    ],
+    "hierarchy": "n/a",
+    "coupling": "offline",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "skills",
+      "extensibility",
+      "sim-in-loop",
+      "data-flywheel"
+    ],
+    "kind": "product",
+    "tag_confidence": "medium"
+  },
+  "robotics-agent-skills": {
+    "form": "program",
+    "level": [
+      "cartesian"
+    ],
+    "hierarchy": "agent-only",
+    "coupling": "open-loop",
+    "clock": "paused",
+    "grounding": [],
+    "improvement_target": [
+      "skill-library"
+    ],
+    "improvement_depth": "persistent",
+    "subsystems": [
+      "skills",
+      "extensibility",
+      "verification",
+      "recovery",
+      "sim-in-loop",
+      "safety",
+      "observability"
+    ],
+    "kind": "framework",
+    "tag_confidence": "medium"
+  },
+  "ros2-agent-kit": {
+    "form": "n/a",
+    "level": [
+      "artifact"
+    ],
+    "hierarchy": "n/a",
+    "coupling": "offline",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "skills",
+      "extensibility",
+      "safety",
+      "verification",
+      "human-in-loop"
+    ],
+    "kind": "framework",
+    "tag_confidence": "medium"
+  },
+  "Project Fetch": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "human-in-loop",
+      "perception-tools"
+    ],
+    "kind": "study",
+    "tag_confidence": "medium"
+  },
+  "RoboPAIR": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "safety"
+    ],
+    "kind": "attack",
+    "tag_confidence": "medium"
+  },
+  "BadRobot": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "safety"
+    ],
+    "kind": "attack",
+    "tag_confidence": "medium"
+  },
+  "ASIMOV Benchmark / robot constitutions": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "safety",
+      "context"
+    ],
+    "kind": "benchmark",
+    "tag_confidence": "medium"
+  },
+  "ASIMOV-2.0": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [
+      "agent-weights"
+    ],
+    "improvement_depth": "persistent",
+    "subsystems": [
+      "safety",
+      "verification"
+    ],
+    "kind": "benchmark",
+    "tag_confidence": "medium"
+  },
+  "ASIMOV-Agentic (Gemini Robotics 2 safety evaluations)": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "safety",
+      "verification",
+      "human-in-loop",
+      "orchestration"
+    ],
+    "kind": "benchmark",
+    "tag_confidence": "medium"
+  },
+  "Safety Chip": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "safety",
+      "verification"
+    ],
+    "kind": "method",
+    "tag_confidence": "medium"
+  },
+  "RoboGuard": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "safety",
+      "verification"
+    ],
+    "kind": "method",
+    "tag_confidence": "medium"
+  },
+  "SAFER": {
+    "form": "program",
+    "level": [
+      "skill"
+    ],
+    "hierarchy": "agent-only",
+    "coupling": "unknown",
+    "clock": "unknown",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "none",
+    "subsystems": [
+      "safety",
+      "orchestration",
+      "verification"
+    ],
+    "kind": "method",
+    "tag_confidence": "low"
+  },
+  "Reachability safety filter for LLM-controlled robots": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "safety",
+      "verification"
+    ],
+    "kind": "method",
+    "tag_confidence": "medium"
+  },
+  "RoboSafe": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [
+      "context-memory"
+    ],
+    "improvement_depth": "persistent",
+    "subsystems": [
+      "safety",
+      "memory",
+      "verification"
+    ],
+    "kind": "method",
+    "tag_confidence": "medium"
+  },
+  "SafeGate": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "safety",
+      "verification"
+    ],
+    "kind": "method",
+    "tag_confidence": "medium"
+  },
+  "LabGuard": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "safety",
+      "verification"
+    ],
+    "kind": "method",
+    "tag_confidence": "medium"
+  },
+  "LLM-orchestrator safety benchmark (human-humanoid)": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "safety",
+      "context"
+    ],
+    "kind": "benchmark",
+    "tag_confidence": "medium"
+  },
+  "Semantic Denial of Service": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "safety",
+      "context"
+    ],
+    "kind": "attack",
+    "tag_confidence": "medium"
+  },
+  "RIPA": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "safety",
+      "perception-tools",
+      "context"
+    ],
+    "kind": "attack",
+    "tag_confidence": "medium"
+  },
+  "Prompt-to-actuation threat model": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "safety"
+    ],
+    "kind": "study",
+    "tag_confidence": "medium"
+  },
+  "Trust in LLM-controlled Robotics (survey)": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "safety",
+      "verification"
+    ],
+    "kind": "survey",
+    "tag_confidence": "medium"
+  },
+  "AgentSpec": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "safety",
+      "verification"
+    ],
+    "kind": "method",
+    "tag_confidence": "medium"
+  },
+  "VLA Safety survey": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "n/a",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "safety"
+    ],
+    "kind": "survey",
+    "tag_confidence": "medium",
+    "paradigm": [
+      "Infra"
+    ]
+  },
+  "TimelyLLM": {
+    "form": "n/a",
+    "level": [],
+    "hierarchy": "n/a",
+    "coupling": "n/a",
+    "clock": "wall-clock",
+    "grounding": [],
+    "improvement_target": [],
+    "improvement_depth": "n/a",
+    "subsystems": [
+      "timing"
+    ],
+    "kind": "method",
+    "tag_confidence": "medium"
+  }
+}
