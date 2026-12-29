@@ -10,6 +10,8 @@ CaP, RUA and RSI are kept as keywords, not as exclusive bins, because they are n
 
 The axes below came out of the survey itself. The first draft had one field for what the model emits, one for the loop and one for improvement; every research lane reported the same collisions, so each was split in two. Form is separate from level, the moment the model is called is separate from whether the world waits for it, and what gets improved is separate from how deep the improvement loop goes.
 
+The written survey, with the state of each line of work, the evidence and the case for the axes, is in [reports/Agentic harnesses for robot control.md](reports/Agentic%20harnesses%20for%20robot%20control.md).
+
 ## Keywords
 
 | Keyword | Meaning | Entries |
